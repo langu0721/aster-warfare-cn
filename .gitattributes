@@ -1,0 +1,3 @@
+# 保留脚本原始的 CRLF 换行，避免 GitHub 自动归一化导致字节差异
+*.luau -text
+*.lua -text
