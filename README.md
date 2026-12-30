@@ -21,6 +21,8 @@
 
 脚本为单文件 Luau，体积约 1.9 MB，需用执行器（Executor）运行。
 
+> 仓库通过 `.gitattributes` 保留了脚本的 CRLF 原始换行，下载后与本地文件逐字节一致。
+
 ### 方式一：直接执行本地文件
 
 ```luau
@@ -60,6 +62,7 @@ aster-warfare-cn.luau   # 完整单文件脚本（内嵌 AsterUI 库）
 loadstring.lua           # 一键 loadstring 脚本
 README.md                # 本文件
 LICENSE                  # MIT
+.gitattributes           # 保留 CRLF 换行
 ```
 
 ## 说明
