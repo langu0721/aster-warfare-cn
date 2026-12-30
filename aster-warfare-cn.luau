@@ -24004,3 +24004,15747 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             end
             row.Size = UDim2.fromOffset(math.max(0, math.floor(rowWidth + 0.5)), topData.Height - windowBuildMiniBarPill.Pad)
             state.Size = UDim2.fromOffset(pillWidth, topData.Height)
+            if locked then
+                windowBuildMiniBarPill.LockedWidth = pillWidth
+            else
+                windowBuildMiniBarPill.ActivityWidth = pillWidth
+            end
+        end
+
+        local windowBuildMiniBarCompactData = {
+            Compact = windowBuildMiniBarCompactCanvasGroup,
+            Expanded = windowBuildMiniBarStateValue,
+            Activity = windowBuildMiniBarStateValue2,
+            Locked = windowBuildMiniBarLockedState,
+        }
+        local windowBuildMiniBarCompactText = "Compact"
+        local windowBuildMiniBarOffset = 0
+        local windowBuildMiniBarStateValue3, windowBuildMiniBarStateValue4
+        local windowBuildMiniBarEnabled, windowBuildMiniBarEnabled2 = false, false
+        local windowBuildMiniBarStateValue5, windowBuildMiniBarStateValue6, windowBuildMiniBarEnabled3, windowBuildMiniBarEnabled4 =
+            nil, nil, false, false
+        local windowBuildMiniBarOffset2 = 0
+        local windowBuildMiniBarEnabled5 = false
+        local windowBuildMiniBarLockActive = false
+        local windowBuildMiniBarLockSignature = ""
+
+        local function resolveWindowBuildMiniBarValue(resolveWindowBuildMiniBarValueValue)
+            if resolveWindowBuildMiniBarValueValue == "Expanded" then
+                return Vector2.new(topData.Wide, math.floor(windowBuildMiniBarFrame4.AbsoluteSize.Y + 28 + 0.5)), 24
+            elseif resolveWindowBuildMiniBarValueValue == "Activity" then
+                return Vector2.new(windowBuildMiniBarPill.ActivityWidth, topData.Height), topData.Height / 2
+            elseif resolveWindowBuildMiniBarValueValue == "Locked" then
+                return Vector2.new(windowBuildMiniBarPill.LockedWidth, topData.Height), topData.Height / 2
+            end
+            return Vector2.new(topData.Width, topData.Height), topData.Height / 2
+        end
+
+        local windowBuildMiniBarIslandPosition = self:_readConfigSettings().IslandPosition
+        if
+            type(windowBuildMiniBarIslandPosition) == "table"
+            and tonumber(windowBuildMiniBarIslandPosition.X)
+            and tonumber(windowBuildMiniBarIslandPosition.Y)
+        then
+            self._islandAnchor = Vector2.new(
+                math.clamp(tonumber(windowBuildMiniBarIslandPosition.X), 0, 1),
+                math.clamp(tonumber(windowBuildMiniBarIslandPosition.Y), 0, 1)
+            )
+        end
+        local windowBuildMiniBarStateValue7
+        local function resolveWindowBuildMiniBarValue2()
+            local resolveWindowBuildMiniBarValueAbsoluteSize = windowBuildMiniBarGui.AbsoluteSize
+            local resolveWindowBuildMiniBarValueIslandAnchor = self._islandAnchor
+            if not resolveWindowBuildMiniBarValueIslandAnchor then
+                return Vector2.new(resolveWindowBuildMiniBarValueAbsoluteSize.X / 2, topData.Top)
+            end
+            return Vector2.new(
+                resolveWindowBuildMiniBarValueIslandAnchor.X * resolveWindowBuildMiniBarValueAbsoluteSize.X,
+                resolveWindowBuildMiniBarValueIslandAnchor.Y * resolveWindowBuildMiniBarValueAbsoluteSize.Y
+            )
+        end
+        local function resolveWindowBuildMiniBarValue3(
+            resolveWindowBuildMiniBarValuePosition,
+            resolveWindowBuildMiniBarValueArgument
+        )
+            local resolveWindowBuildMiniBarValueAbsoluteSize2 = windowBuildMiniBarGui.AbsoluteSize
+            local resolveWindowBuildMiniBarValuePosition2 = resolveWindowBuildMiniBarValueArgument
+                or resolveWindowBuildMiniBarValue2()
+            local resolveWindowBuildMiniBarValueOffset = 6
+            local resolveWindowBuildMiniBarValueClampedValue = math.clamp(
+                resolveWindowBuildMiniBarValuePosition2.X,
+                resolveWindowBuildMiniBarValuePosition.X / 2 + resolveWindowBuildMiniBarValueOffset,
+                math.max(
+                    resolveWindowBuildMiniBarValueAbsoluteSize2.X
+                        - resolveWindowBuildMiniBarValuePosition.X / 2
+                        - resolveWindowBuildMiniBarValueOffset,
+                    resolveWindowBuildMiniBarValuePosition.X / 2 + resolveWindowBuildMiniBarValueOffset
+                )
+            )
+            local resolveWindowBuildMiniBarValueClampedValue2 = math.clamp(
+                resolveWindowBuildMiniBarValuePosition2.Y,
+                resolveWindowBuildMiniBarValueOffset,
+                math.max(
+                    resolveWindowBuildMiniBarValueAbsoluteSize2.Y
+                        - resolveWindowBuildMiniBarValuePosition.Y
+                        - resolveWindowBuildMiniBarValueOffset,
+                    resolveWindowBuildMiniBarValueOffset
+                )
+            )
+            return Vector2.new(resolveWindowBuildMiniBarValueClampedValue, resolveWindowBuildMiniBarValueClampedValue2)
+        end
+        local function updateWindowBuildMiniBarLayout(
+            updateWindowBuildMiniBarLayoutValue,
+            updateWindowBuildMiniBarLayoutDuration,
+            updateWindowBuildMiniBarLayoutArgument
+        )
+            local updateWindowBuildMiniBarLayoutPosition =
+                resolveWindowBuildMiniBarValue3(updateWindowBuildMiniBarLayoutValue)
+            if windowBuildMiniBarStateValue7 then
+                windowBuildMiniBarStateValue7:Cancel()
+                windowBuildMiniBarStateValue7 = nil
+            end
+            if updateWindowBuildMiniBarLayoutDuration and updateWindowBuildMiniBarLayoutDuration > 0 then
+                windowBuildMiniBarStateValue7 = tweenProperties(
+                    windowBuildMiniBarMiniOrb,
+                    {
+                        Position = UDim2.fromOffset(
+                            updateWindowBuildMiniBarLayoutPosition.X,
+                            updateWindowBuildMiniBarLayoutPosition.Y
+                        ),
+                    },
+                    updateWindowBuildMiniBarLayoutDuration,
+                    updateWindowBuildMiniBarLayoutArgument or Enum.EasingStyle.Quint
+                )
+            else
+                windowBuildMiniBarMiniOrb.Position =
+                    UDim2.fromOffset(updateWindowBuildMiniBarLayoutPosition.X, updateWindowBuildMiniBarLayoutPosition.Y)
+            end
+        end
+        self._islandReset = function()
+            self._islandAnchor = nil
+            if windowBuildMiniBarMiniOrb.Visible then
+                updateWindowBuildMiniBarLayout(
+                    Vector2.new(windowBuildMiniBarMiniOrb.Size.X.Offset, windowBuildMiniBarMiniOrb.Size.Y.Offset),
+                    0.35
+                )
+            end
+        end
+
+        local function updateWindowBuildMiniBarLayout2(
+            updateWindowBuildMiniBarLayoutValue2,
+            updateWindowBuildMiniBarLayoutArgument2
+        )
+            local updateWindowBuildMiniBarLayoutPosition2, updateWindowBuildMiniBarLayoutStateValue =
+                resolveWindowBuildMiniBarValue(updateWindowBuildMiniBarLayoutValue2)
+            -- 同一状态且尺寸没变时直接返回。锁目标短暂闪烁会每帧调用 updateState；
+            -- 若每次重新播放淡入，Activity 的 GroupTransparency 会永远停在 1（灵动岛显示成空白黑条）。
+            if
+                not updateWindowBuildMiniBarLayoutArgument2
+                and windowBuildMiniBarCompactText == updateWindowBuildMiniBarLayoutValue2
+                and math.abs(windowBuildMiniBarMiniOrb.Size.X.Offset - updateWindowBuildMiniBarLayoutPosition2.X) <= 1
+                and math.abs(windowBuildMiniBarMiniOrb.Size.Y.Offset - updateWindowBuildMiniBarLayoutPosition2.Y) <= 1
+            then
+                return
+            end
+            local updateWindowBuildMiniBarLayoutCompactText = updateWindowBuildMiniBarLayoutValue2
+                ~= windowBuildMiniBarCompactText
+            windowBuildMiniBarCompactText = updateWindowBuildMiniBarLayoutValue2
+            windowBuildMiniBarOffset += 1
+            local updateWindowBuildMiniBarLayoutOffset = windowBuildMiniBarOffset
+            local updateWindowBuildMiniBarLayoutInstance =
+                Vector2.new(windowBuildMiniBarMiniOrb.Size.X.Offset, windowBuildMiniBarMiniOrb.Size.Y.Offset)
+            local updateWindowBuildMiniBarLayoutX = updateWindowBuildMiniBarLayoutPosition2.X
+                    > updateWindowBuildMiniBarLayoutInstance.X + 1
+                or updateWindowBuildMiniBarLayoutPosition2.Y > updateWindowBuildMiniBarLayoutInstance.Y + 1
+            local updateWindowBuildMiniBarLayoutDuration2 = updateWindowBuildMiniBarLayoutArgument2 and 0
+                or (updateWindowBuildMiniBarLayoutX and 0.5 or 0.38)
+
+            if windowBuildMiniBarStateValue3 then
+                windowBuildMiniBarStateValue3:Cancel()
+            end
+            if windowBuildMiniBarStateValue4 then
+                windowBuildMiniBarStateValue4:Cancel()
+            end
+            updateWindowBuildMiniBarLayout(
+                updateWindowBuildMiniBarLayoutPosition2,
+                updateWindowBuildMiniBarLayoutDuration2
+            )
+            windowBuildMiniBarStateValue3 = tweenProperties(
+                windowBuildMiniBarMiniOrb,
+                {
+                    Size = UDim2.fromOffset(
+                        updateWindowBuildMiniBarLayoutPosition2.X,
+                        updateWindowBuildMiniBarLayoutPosition2.Y
+                    ),
+                },
+                updateWindowBuildMiniBarLayoutDuration2,
+                updateWindowBuildMiniBarLayoutX and Enum.EasingStyle.Back or Enum.EasingStyle.Quint
+            )
+            windowBuildMiniBarStateValue4 = tweenProperties(
+                windowBuildMiniBarTarget,
+                { CornerRadius = UDim.new(0, updateWindowBuildMiniBarLayoutStateValue) },
+                updateWindowBuildMiniBarLayoutDuration2,
+                Enum.EasingStyle.Quint
+            )
+			local updateWindowBuildMiniBarLayoutTarget2 =
+				windowBuildMiniBarCompactData[updateWindowBuildMiniBarLayoutValue2]
+			if not updateWindowBuildMiniBarLayoutCompactText and not updateWindowBuildMiniBarLayoutArgument2 then
+				updateWindowBuildMiniBarLayoutTarget2.GroupTransparency = 0
+				return
+			end
+            for updateWindowBuildMiniBarLayoutKey, updateWindowBuildMiniBarLayoutTarget in
+                pairs(windowBuildMiniBarCompactData)
+            do
+                if updateWindowBuildMiniBarLayoutKey ~= updateWindowBuildMiniBarLayoutValue2 then
+                    tweenProperties(
+                        updateWindowBuildMiniBarLayoutTarget,
+                        { GroupTransparency = 1 },
+                        updateWindowBuildMiniBarLayoutArgument2 and 0 or 0.14,
+                        Enum.EasingStyle.Quad
+                    )
+                end
+            end
+			updateWindowBuildMiniBarLayoutTarget2 =
+                windowBuildMiniBarCompactData[updateWindowBuildMiniBarLayoutValue2]
+            if updateWindowBuildMiniBarLayoutArgument2 then
+                updateWindowBuildMiniBarLayoutTarget2.GroupTransparency = 0
+            else
+                task.delay(0.1, function()
+                    if windowBuildMiniBarOffset == updateWindowBuildMiniBarLayoutOffset then
+                        tweenProperties(
+                            updateWindowBuildMiniBarLayoutTarget2,
+                            { GroupTransparency = 0 },
+                            0.22,
+                            Enum.EasingStyle.Quad
+                        )
+                    end
+                end)
+            end
+        end
+
+        local function updateWindowBuildMiniBarState()
+            if windowBuildMiniBarEnabled and not touchEnabled and not windowBuildMiniBarEnabled3 then
+                updateWindowBuildMiniBarLayout2("Expanded")
+            elseif windowBuildMiniBarEnabled5 then
+                updateWindowBuildMiniBarLayout2("Activity")
+            elseif windowBuildMiniBarLockActive then
+                updateWindowBuildMiniBarLayout2("Locked")
+            else
+                updateWindowBuildMiniBarLayout2("Compact")
+            end
+        end
+
+        -- Alert bridge: a short, reversible expansion for a firing solution.
+        -- Keeps the same capsule/transition as hover, but never fights hover or toasts.
+        local function islandLockIcon(kind)
+            local iconName = nil
+            if kind == "heli" then
+                iconName = "helicopter"
+            elseif kind == "plane" then
+                iconName = "plane"
+            elseif kind == "vehicle" then
+                iconName = "truck"
+            elseif kind == "person" then
+                iconName = "user-round"
+            end
+            windowBuildMiniBarLockedTank.Visible = kind == "tank"
+            windowBuildMiniBarLockedIcon.Visible = iconName ~= nil
+            if iconName then
+                applyIconSource(windowBuildMiniBarLockedIcon, iconName)
+                windowBuildMiniBarLockedIcon.ImageColor3 = windowBuildMiniBarLockedAccent
+            end
+        end
+        self._islandSetLock = function(islandLockActive, islandLockTitle, islandLockSub, islandLockKind)
+            local active = islandLockActive == true
+            local signature = active and (tostring(islandLockTitle or "") .. "|" .. tostring(islandLockSub or "") .. "|" .. tostring(islandLockKind or "")) or ""
+            if windowBuildMiniBarLockActive == active and windowBuildMiniBarLockSignature == signature then
+                if active and self.Minimized and windowBuildMiniBarCompactText == "Compact"
+                    and not windowBuildMiniBarEnabled and not windowBuildMiniBarEnabled5 and not windowBuildMiniBarEnabled3 then
+                    updateWindowBuildMiniBarState()
+                end
+                return
+            end
+            windowBuildMiniBarLockActive = active
+            windowBuildMiniBarLockSignature = signature
+            if active then
+                windowBuildMiniBarLockedTitle.Text = tostring(islandLockTitle or "已锁定")
+                windowBuildMiniBarLockedSub.Text = tostring(islandLockSub or "")
+                windowBuildMiniBarLockedSub.Visible = windowBuildMiniBarLockedSub.Text ~= ""
+                windowBuildMiniBarPill.Resize("Locked")
+                islandLockIcon(islandLockKind)
+            end
+            if self.Minimized then
+                updateWindowBuildMiniBarState()
+            end
+        end
+
+        function self:_miniLand()
+            windowBuildMiniBarEnabled, windowBuildMiniBarEnabled5 = false, false
+            windowBuildMiniBarOffset2 += 1
+            windowBuildMiniBarMiniScale.Scale = 1
+            updateWindowBuildMiniBarLayout2("Compact", true)
+            local miniLandInstance = Vector2.new(topData.Width, topData.Height)
+            local miniLandPosition = resolveWindowBuildMiniBarValue3(miniLandInstance)
+            return Vector2.new(miniLandPosition.X - miniLandInstance.X / 2, miniLandPosition.Y), miniLandInstance
+        end
+
+        windowBuildMiniBarTextButton.MouseEnter:Connect(function()
+            if isTouchInput() or windowBuildMiniBarEnabled3 then
+                return
+            end
+            windowBuildMiniBarEnabled = true
+            self:_refreshMini()
+            task.defer(function()
+                if windowBuildMiniBarEnabled and self.Minimized and not windowBuildMiniBarEnabled3 then
+                    updateWindowBuildMiniBarLayout2("Expanded")
+                end
+            end)
+        end)
+        windowBuildMiniBarTextButton.MouseLeave:Connect(function()
+            windowBuildMiniBarEnabled = false
+            if not windowBuildMiniBarEnabled2 then
+                tweenProperties(windowBuildMiniBarMiniScale, { Scale = 1 }, 0.25, Enum.EasingStyle.Quint)
+            end
+            task.delay(0.1, function()
+                if not windowBuildMiniBarEnabled and self.Minimized then
+                    updateWindowBuildMiniBarState()
+                end
+            end)
+        end)
+
+        windowBuildMiniBarTextButton.InputBegan:Connect(function(windowBuildMiniBarValue)
+            if not isPrimaryPointerInput(windowBuildMiniBarValue) then
+                return
+            end
+            windowBuildMiniBarEnabled2 = true
+            windowBuildMiniBarEnabled4 = false
+            tweenProperties(windowBuildMiniBarMiniScale, { Scale = 0.95 }, 0.12, Enum.EasingStyle.Quad)
+            if not self._islandLocked then
+                windowBuildMiniBarStateValue5 =
+                    Vector2.new(windowBuildMiniBarValue.Position.X, windowBuildMiniBarValue.Position.Y)
+                windowBuildMiniBarStateValue6 =
+                    resolveWindowBuildMiniBarValue3(Vector2.new(topData.Width, topData.Height))
+            end
+        end)
+        self:_listen("Changed", function(windowBuildMiniBarValue2)
+            if
+                not windowBuildMiniBarStateValue5
+                or not isPointerMovement(windowBuildMiniBarValue2)
+                or not self.Minimized
+            then
+                return
+            end
+            local windowBuildMiniBarInstance = Vector2.new(
+                windowBuildMiniBarValue2.Position.X,
+                windowBuildMiniBarValue2.Position.Y
+            ) - windowBuildMiniBarStateValue5
+            if not windowBuildMiniBarEnabled3 then
+                if windowBuildMiniBarInstance.Magnitude < (touchEnabled and 10 or 6) then
+                    return
+                end
+                windowBuildMiniBarEnabled3, windowBuildMiniBarEnabled4 = true, true
+                windowBuildMiniBarEnabled = false
+                updateWindowBuildMiniBarLayout2("Compact")
+                tweenProperties(windowBuildMiniBarMiniScale, { Scale = 1.06 }, 0.2, Enum.EasingStyle.Quint)
+            end
+            local windowBuildMiniBarPosition = resolveWindowBuildMiniBarValue3(
+                Vector2.new(topData.Width, topData.Height),
+                windowBuildMiniBarStateValue6 + windowBuildMiniBarInstance
+            )
+            local windowBuildMiniBarAbsoluteSize = windowBuildMiniBarGui.AbsoluteSize
+            self._islandAnchor = Vector2.new(
+                windowBuildMiniBarPosition.X / math.max(windowBuildMiniBarAbsoluteSize.X, 1),
+                windowBuildMiniBarPosition.Y / math.max(windowBuildMiniBarAbsoluteSize.Y, 1)
+            )
+            if windowBuildMiniBarStateValue7 then
+                windowBuildMiniBarStateValue7:Cancel()
+                windowBuildMiniBarStateValue7 = nil
+            end
+            windowBuildMiniBarMiniOrb.Position =
+                UDim2.fromOffset(windowBuildMiniBarPosition.X, windowBuildMiniBarPosition.Y)
+        end)
+        table.insert(
+            self._connections,
+            userInputService.InputEnded:Connect(function(windowBuildMiniBarValue3)
+                if not isPrimaryPointerInput(windowBuildMiniBarValue3) then
+                    return
+                end
+                windowBuildMiniBarStateValue5 = nil
+                if windowBuildMiniBarEnabled2 then
+                    windowBuildMiniBarEnabled2 = false
+                    tweenProperties(windowBuildMiniBarMiniScale, { Scale = 1 }, 0.35, Enum.EasingStyle.Back)
+                end
+                if windowBuildMiniBarEnabled3 then
+                    windowBuildMiniBarEnabled3 = false
+                    local windowBuildMiniBarInstance2 =
+                        Vector2.new(windowBuildMiniBarGui.AbsoluteSize.X / 2, topData.Top)
+                    local windowBuildMiniBarStateValue8 =
+                        resolveWindowBuildMiniBarValue3(Vector2.new(topData.Width, topData.Height))
+                    if (windowBuildMiniBarStateValue8 - windowBuildMiniBarInstance2).Magnitude < 28 then
+                        self._islandAnchor = nil
+                        updateWindowBuildMiniBarLayout(
+                            Vector2.new(topData.Width, topData.Height),
+                            0.35,
+                            Enum.EasingStyle.Back
+                        )
+                    end
+                    local windowBuildMiniBarIslandAnchor = self._islandAnchor
+                    self:_writeConfigSettings({
+                        IslandPosition = windowBuildMiniBarIslandAnchor
+                                and { X = windowBuildMiniBarIslandAnchor.X, Y = windowBuildMiniBarIslandAnchor.Y }
+                            or false,
+                    })
+                    windowBuildMiniBarEnabled = not isTouchInput()
+                        and pointInsideGui(getPointerPosition(), windowBuildMiniBarMiniOrb)
+                    task.delay(0.1, function()
+                        if self.Minimized and not windowBuildMiniBarEnabled3 then
+                            updateWindowBuildMiniBarState()
+                        end
+                    end)
+                end
+            end)
+        )
+
+        table.insert(
+            self._connections,
+            windowBuildMiniBarGui:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
+                if windowBuildMiniBarMiniOrb.Visible and not windowBuildMiniBarEnabled3 then
+                    if windowBuildMiniBarEnabled5 then
+                        windowBuildMiniBarPill.Resize("Activity")
+                    elseif windowBuildMiniBarLockActive then
+                        windowBuildMiniBarPill.Resize("Locked")
+                    end
+                    if self.Minimized then
+                        updateWindowBuildMiniBarState()
+                    else
+                        updateWindowBuildMiniBarLayout(
+                            Vector2.new(windowBuildMiniBarMiniOrb.Size.X.Offset, windowBuildMiniBarMiniOrb.Size.Y.Offset),
+                            0
+                        )
+                    end
+                end
+            end)
+        )
+        windowBuildMiniBarTextButton.MouseButton1Click:Connect(function()
+            if windowBuildMiniBarEnabled4 then
+                windowBuildMiniBarEnabled4 = false
+                return
+            end
+            if self.Minimized then
+                self:Restore()
+            end
+        end)
+
+        self._miniUnhover = function()
+            windowBuildMiniBarEnabled, windowBuildMiniBarEnabled2, windowBuildMiniBarEnabled5 = false, false, false
+            windowBuildMiniBarStateValue5, windowBuildMiniBarEnabled3 = nil, false
+            windowBuildMiniBarOffset2 += 1
+            windowBuildMiniBarMiniScale.Scale = 1
+
+            task.delay(0.15, function()
+                if not self.Minimized then
+                    updateWindowBuildMiniBarLayout2("Compact", true)
+                end
+            end)
+        end
+
+        self._islandActivity = function(windowBuildMiniBarValue4)
+            if not self.Minimized or not windowBuildMiniBarMiniOrb.Visible then
+                return
+            end
+            local windowBuildMiniBarImageColor3 = stateValue4[windowBuildMiniBarValue4.Type] or themeColors.Accent
+            windowBuildMiniBarTextLabel5.Text =
+                string.gsub(tostring(windowBuildMiniBarValue4.Title or "Notification"), "[\r\n]+", " ")
+            windowBuildMiniBarTextLabel5.TextColor3 = stateValue4[windowBuildMiniBarValue4.Type] or themeColors.Text
+            windowBuildMiniBarTextLabel6.Text = string.gsub(tostring(windowBuildMiniBarValue4.Content or ""), "[\r\n]+", " ")
+            windowBuildMiniBarTextLabel6.Visible = windowBuildMiniBarTextLabel6.Text ~= ""
+            windowBuildMiniBarPill.Resize("Activity")
+            local windowBuildMiniBarIconSource = windowBuildMiniBarValue4.Icon
+            if windowBuildMiniBarIconSource == nil then
+                windowBuildMiniBarIconSource = ({
+                    Success = "circle-check",
+                    Warning = "triangle-alert",
+                    Error = "circle-x",
+                })[windowBuildMiniBarValue4.Type] or "bell"
+            end
+            applyIconSource(windowBuildMiniBarImageLabel3, windowBuildMiniBarIconSource)
+            if not windowBuildMiniBarImageLabel3:GetAttribute("CustomIcon") then
+                windowBuildMiniBarImageLabel3.ImageColor3 = windowBuildMiniBarImageColor3
+            end
+            windowBuildMiniBarFrame9.BackgroundColor3 = windowBuildMiniBarImageColor3
+            windowBuildMiniBarEnabled5 = true
+            windowBuildMiniBarOffset2 += 1
+            local windowBuildMiniBarOffset3 = windowBuildMiniBarOffset2
+            task.defer(function()
+                if
+                    windowBuildMiniBarOffset2 == windowBuildMiniBarOffset3
+                    and not windowBuildMiniBarEnabled
+                    and not windowBuildMiniBarEnabled3
+                then
+                    updateWindowBuildMiniBarLayout2("Activity")
+                    windowBuildMiniBarMiniScale.Scale = 0.96
+                    tweenProperties(windowBuildMiniBarMiniScale, { Scale = 1 }, 0.4, Enum.EasingStyle.Back)
+                end
+            end)
+            task.delay(math.clamp(tonumber(windowBuildMiniBarValue4.Duration) or 3, 1.5, 5), function()
+                if windowBuildMiniBarOffset2 == windowBuildMiniBarOffset3 then
+                    windowBuildMiniBarEnabled5 = false
+                    if self.Minimized and not windowBuildMiniBarEnabled then
+                        updateWindowBuildMiniBarState()
+                    end
+                end
+            end)
+        end
+
+        local windowBuildMiniBarOffset4 = 0
+        self:_listen("Render", function()
+            if
+                windowBuildMiniBarMiniOrb.Visible
+                and windowBuildMiniBarOffset4 > 0
+                and windowBuildMiniBarCompactText == "Compact"
+            then
+                local windowBuildMiniBarTimestamp = os.clock()
+                for windowBuildMiniBarKey, windowBuildMiniBarItem in ipairs(windowBuildMiniBarItems) do
+                    local windowBuildMiniBarOffset5 = 0.5
+                        + 0.5
+                            * math.sin(
+                                windowBuildMiniBarTimestamp * (6 + windowBuildMiniBarKey * 1.4)
+                                    + windowBuildMiniBarKey * 1.9
+                            )
+                    windowBuildMiniBarItem.Size =
+                        UDim2.fromOffset(3, math.floor(4 + windowBuildMiniBarOffset5 * 11 + 0.5))
+                end
+            end
+        end)
+
+        local windowBuildMiniBarItems2 = {}
+        function self:_refreshMini()
+            local refreshMiniOffset = 0
+            for refreshMiniKey, refreshMiniControl in pairs(flowLibrary.Flags) do
+                if refreshMiniControl._type == "Toggle" and refreshMiniControl.Value == true then
+                    refreshMiniOffset += 1
+                end
+            end
+            if refreshMiniOffset ~= windowBuildMiniBarOffset4 then
+                local refreshMiniOffset2 = refreshMiniOffset > windowBuildMiniBarOffset4
+                windowBuildMiniBarOffset4 = refreshMiniOffset
+                windowBuildMiniBarTextLabel.Text = tostring(refreshMiniOffset)
+                windowBuildMiniBarTextLabel.Visible = refreshMiniOffset > 0
+                for refreshMiniKey2, refreshMiniTarget in ipairs(windowBuildMiniBarItems) do
+                    tweenProperties(
+                        refreshMiniTarget,
+                        { BackgroundColor3 = refreshMiniOffset > 0 and themeColors.Accent or themeColors.Muted },
+                        0.25
+                    )
+                    if refreshMiniOffset == 0 then
+                        tweenProperties(refreshMiniTarget, { Size = UDim2.fromOffset(3, 3) }, 0.25)
+                    end
+                end
+
+                if
+                    refreshMiniOffset2
+                    and windowBuildMiniBarCompactText == "Compact"
+                    and windowBuildMiniBarMiniOrb.Visible
+                then
+                    windowBuildMiniBarMiniScale.Scale = 1.06
+                    tweenProperties(windowBuildMiniBarMiniScale, { Scale = 1 }, 0.4, Enum.EasingStyle.Back)
+                end
+            end
+            windowBuildMiniBarTextLabel3.Text = tostring(refreshMiniOffset)
+            local refreshMiniCurrentTab = self.CurrentTab
+            windowBuildMiniBarTextLabel2.Text = refreshMiniCurrentTab and refreshMiniCurrentTab.Name or ""
+            local refreshMiniEnumItemText = typeof(self.Keybind) == "EnumItem" and formatKeybind(self.Keybind)
+            windowBuildMiniBarTextLabel4.Text = touchEnabled and "Tap to open"
+                or (
+                    refreshMiniEnumItemText and ("Click or press " .. refreshMiniEnumItemText .. " to open")
+                    or "Click to open"
+                )
+
+            local refreshMiniItems = {}
+            for refreshMiniKey3, refreshMiniItem in ipairs(self._pinned) do
+                if
+                    (not refreshMiniItem._isShown or refreshMiniItem:_isShown())
+                    and #refreshMiniItems < topData.Pinned
+                then
+                    table.insert(refreshMiniItems, refreshMiniItem)
+                end
+            end
+            windowBuildMiniBarFrame7.Visible = #refreshMiniItems > 0
+            for refreshMiniIndex = 1, math.max(#refreshMiniItems, #windowBuildMiniBarItems2) do
+                local refreshMiniItemsEntry = refreshMiniItems[refreshMiniIndex]
+                local refreshMiniItemsEntry2 = windowBuildMiniBarItems2[refreshMiniIndex]
+                if refreshMiniItemsEntry then
+                    if not refreshMiniItemsEntry2 then
+                        local refreshMiniFrame = createInstance("Frame", {
+                            Size = UDim2.new(1, 0, 0, 18),
+                            BackgroundTransparency = 1,
+                            LayoutOrder = refreshMiniIndex,
+                            Parent = windowBuildMiniBarFrame7,
+                        })
+                        refreshMiniItemsEntry2 = {
+                            Frame = refreshMiniFrame,
+                            Key = createTextLabel({
+                                Size = UDim2.new(0.5, -4, 1, 0),
+                                TextSize = 12,
+                                FontFace = fontFaces.Regular,
+                                TextColor3 = themeColors.Muted,
+                                RichText = true,
+                                Parent = refreshMiniFrame,
+                            }),
+                            Value = createTextLabel({
+                                AnchorPoint = Vector2.new(1, 0),
+                                Position = UDim2.fromScale(1, 0),
+                                Size = UDim2.new(0.5, -4, 1, 0),
+                                TextSize = 12,
+                                TextXAlignment = Enum.TextXAlignment.Right,
+                                RichText = true,
+                                Parent = refreshMiniFrame,
+                            }),
+                        }
+                        windowBuildMiniBarItems2[refreshMiniIndex] = refreshMiniItemsEntry2
+                    end
+                    refreshMiniItemsEntry2.Frame.Visible = true
+                    refreshMiniItemsEntry2.Key.Text = flowLibrary._rich(refreshMiniItemsEntry.Name)
+                    refreshMiniItemsEntry2.Value.Text = refreshMiniItemsEntry:Text()
+
+                    local refreshMiniShownColor = refreshMiniItemsEntry._shownColor
+                            and refreshMiniItemsEntry._shownColor()
+                        or themeColors.Text
+                    if refreshMiniItemsEntry2.Value.TextColor3 ~= refreshMiniShownColor then
+                        tweenProperties(refreshMiniItemsEntry2.Value, { TextColor3 = refreshMiniShownColor }, 0.2)
+                    end
+                elseif refreshMiniItemsEntry2 then
+                    refreshMiniItemsEntry2.Frame.Visible = false
+                end
+            end
+
+            if windowBuildMiniBarCompactText == "Expanded" and windowBuildMiniBarEnabled then
+                task.defer(function()
+                    if windowBuildMiniBarCompactText == "Expanded" and windowBuildMiniBarEnabled and self.Minimized then
+                        local refreshMiniPosition = resolveWindowBuildMiniBarValue("Expanded")
+                        if math.abs(refreshMiniPosition.Y - windowBuildMiniBarMiniOrb.Size.Y.Offset) > 1 then
+                            updateWindowBuildMiniBarLayout2("Expanded")
+                        end
+                    end
+                end)
+            end
+        end
+
+        self.MiniBar = windowBuildMiniBarMiniOrb
+        self.Island = windowBuildMiniBarMiniOrb
+        return windowBuildMiniBarMiniOrb
+    end
+
+    function WindowMethods:_islandLock(active, title, subtitle, kind)
+        if self._islandSetLock then
+            self._islandSetLock(active, title, subtitle, kind)
+        end
+    end
+
+    function WindowMethods:Minimize()
+        if self.Minimized or not self._introDone or not self.Open or self._destroyed then
+            return
+        end
+        self.Minimized = true
+        self._minimizeGeneration = (self._minimizeGeneration or 0) + 1
+        local windowMinimizeMinimizeGeneration = self._minimizeGeneration
+        self:_closePopups()
+        self:_refreshToggleButton()
+        self:_refreshBackdrop()
+        local windowMinimizeTarget = self:_buildMiniBar()
+        self:_refreshMini()
+        local windowMinimizeGui = self.Gui
+
+        local windowMinimizeAbsolutePosition = self.Root.AbsolutePosition - windowMinimizeGui.AbsolutePosition
+        local windowMinimizeAbsoluteSize = self.Root.AbsoluteSize
+        local windowMinimizeBackgroundTransparency = 1
+        if self._ghost then
+            windowMinimizeAbsolutePosition = self._ghost.AbsolutePosition - windowMinimizeGui.AbsolutePosition
+            windowMinimizeAbsoluteSize = self._ghost.AbsoluteSize
+            windowMinimizeBackgroundTransparency = self._ghost.BackgroundTransparency
+        end
+
+        local windowMinimizeTarget2, windowMinimizeTarget3, windowMinimizeStateValue =
+            createTransitionGhost(self, windowMinimizeAbsolutePosition, windowMinimizeAbsoluteSize, 10)
+        windowMinimizeTarget2.BackgroundTransparency = windowMinimizeBackgroundTransparency
+        windowMinimizeTarget3.Transparency = windowMinimizeBackgroundTransparency
+        tweenProperties(windowMinimizeTarget2, { BackgroundTransparency = 0 }, 0.11, Enum.EasingStyle.Quad)
+        tweenProperties(windowMinimizeTarget3, { Transparency = 0 }, 0.11, Enum.EasingStyle.Quad)
+        tweenProperties(self.Scale, { Scale = (self._fitScale or 1) * 0.985 }, 0.11, Enum.EasingStyle.Quad)
+        tweenProperties(self.Shadow, { ImageTransparency = 1 }, 0.2)
+        windowMinimizeTarget.Visible = true
+        windowMinimizeTarget.GroupTransparency = 1
+
+        task.delay(0.11, function()
+            if self._minimizeGeneration ~= windowMinimizeMinimizeGeneration or self._destroyed then
+                return
+            end
+
+            self.Root.Visible = false
+            self.Scale.Scale = self._fitScale or 1
+            local windowMinimizeMiniLand, windowMinimizeMiniLand2 =
+                self:_miniLand(windowMinimizeAbsolutePosition + windowMinimizeAbsoluteSize / 2)
+            animateTransitionGhost(
+                windowMinimizeTarget2,
+                windowMinimizeStateValue,
+                windowMinimizeMiniLand,
+                windowMinimizeMiniLand2,
+                math.floor(windowMinimizeMiniLand2.Y / 2),
+                0.36
+            )
+            task.delay(0.3, function()
+                if self._minimizeGeneration ~= windowMinimizeMinimizeGeneration or self._destroyed then
+                    return
+                end
+
+                self._miniScale.Scale = 0.9
+                tweenProperties(self._miniScale, { Scale = 1 }, 0.3, Enum.EasingStyle.Quint)
+                tweenProperties(windowMinimizeTarget, { GroupTransparency = 0 }, 0.18, Enum.EasingStyle.Quad)
+                fadeTransitionGhost(self, windowMinimizeTarget2, windowMinimizeTarget3, 0.2)
+            end)
+        end)
+
+        task.spawn(function()
+            while
+                self.Minimized
+                and self._minimizeGeneration == windowMinimizeMinimizeGeneration
+                and not self._destroyed
+            do
+                self:_refreshMini()
+                task.wait(0.5)
+            end
+        end)
+    end
+
+    function WindowMethods:Restore()
+        if not self.Minimized or self._destroyed then
+            return
+        end
+        self.Minimized = false
+        self._minimizeGeneration = (self._minimizeGeneration or 0) + 1
+        local windowRestoreMinimizeGeneration = self._minimizeGeneration
+        self:_refreshToggleButton()
+        self:_refreshBackdrop(true)
+        local windowRestoreGui = self.Gui
+        local windowRestoreTarget = self.MiniBar
+        local windowRestoreScale = self._fitScale or 1
+        local windowRestoreInstance = Vector2.new(self.Root.Size.X.Offset, self.Root.Size.Y.Offset) * windowRestoreScale
+        local windowRestoreAbsolutePosition = self.Root.AbsolutePosition
+            + self.Root.AbsoluteSize / 2
+            - windowRestoreGui.AbsolutePosition
+        local windowRestoreAbsolutePosition2 = windowRestoreAbsolutePosition - windowRestoreInstance / 2
+
+        local windowRestoreAbsolutePosition3, windowRestoreInstance2 =
+            windowRestoreAbsolutePosition2, windowRestoreInstance
+        local windowRestoreBackgroundTransparency = 1
+        if self._ghost then
+            windowRestoreAbsolutePosition3 = self._ghost.AbsolutePosition - windowRestoreGui.AbsolutePosition
+            windowRestoreInstance2 = self._ghost.AbsoluteSize
+            windowRestoreBackgroundTransparency = self._ghost.BackgroundTransparency
+        elseif windowRestoreTarget and windowRestoreTarget.Visible then
+            windowRestoreAbsolutePosition3 = self._miniOrb.AbsolutePosition - windowRestoreGui.AbsolutePosition
+            windowRestoreInstance2 = self._miniOrb.AbsoluteSize
+        end
+        if windowRestoreTarget and windowRestoreTarget.Visible then
+            if self._miniUnhover then
+                self._miniUnhover()
+            end
+            tweenProperties(windowRestoreTarget, { GroupTransparency = 1 }, 0.12, Enum.EasingStyle.Quad)
+            task.delay(0.12, function()
+                if self._minimizeGeneration == windowRestoreMinimizeGeneration then
+                    windowRestoreTarget.Visible = false
+                end
+            end)
+        end
+
+        local windowRestoreTarget2, windowRestoreTarget3, windowRestoreStateValue = createTransitionGhost(
+            self,
+            windowRestoreAbsolutePosition3,
+            windowRestoreInstance2,
+            math.floor(math.min(windowRestoreInstance2.X, windowRestoreInstance2.Y) / 2)
+        )
+        windowRestoreTarget2.BackgroundTransparency = windowRestoreBackgroundTransparency
+        windowRestoreTarget3.Transparency = windowRestoreBackgroundTransparency
+        tweenProperties(windowRestoreTarget2, { BackgroundTransparency = 0 }, 0.1, Enum.EasingStyle.Quad)
+        tweenProperties(windowRestoreTarget3, { Transparency = 0 }, 0.1, Enum.EasingStyle.Quad)
+        animateTransitionGhost(
+            windowRestoreTarget2,
+            windowRestoreStateValue,
+            windowRestoreAbsolutePosition2,
+            windowRestoreInstance,
+            10,
+            0.4
+        )
+        tweenProperties(self.Shadow, { ImageTransparency = self._shadowRest }, 0.45)
+
+        task.delay(0.3, function()
+            if self._minimizeGeneration ~= windowRestoreMinimizeGeneration or self._destroyed then
+                return
+            end
+            self.Scale.Scale = windowRestoreScale
+            self.BodyStroke.Transparency = 0
+            self.Root.Visible = true
+        end)
+        task.delay(0.4, function()
+            if self._ghost == windowRestoreTarget2 and self._minimizeGeneration == windowRestoreMinimizeGeneration then
+                fadeTransitionGhost(self, windowRestoreTarget2, windowRestoreTarget3, 0.22)
+            end
+        end)
+    end
+
+    function WindowMethods:SetIslandDraggable(windowSetIslandDraggableValue)
+        self._islandLocked = windowSetIslandDraggableValue == false
+    end
+
+    function WindowMethods:ResetIslandPosition()
+        self._islandAnchor = nil
+        if self._islandReset then
+            self._islandReset()
+        end
+        self:_writeConfigSettings({ IslandPosition = false })
+    end
+
+    function WindowMethods:SetMinimized(windowSetMinimizedValue)
+        if windowSetMinimizedValue then
+            self:Minimize()
+        else
+            self:Restore()
+        end
+    end
+
+    function WindowMethods:Toggle(windowToggleValue)
+        if self._destroyed or not self._introDone then
+            return
+        end
+        if windowToggleValue == nil then
+            windowToggleValue = self.Minimized or not self.Open
+        end
+        if windowToggleValue then
+            if self.Minimized then
+                self:Restore()
+            end
+        elseif not self.Minimized then
+            self:Minimize()
+        end
+    end
+
+    function WindowMethods:SetKeepOnScreen(windowSetKeepOnScreenValue)
+        self.KeepOnScreen = windowSetKeepOnScreenValue ~= false
+        if self.KeepOnScreen then
+            self:_clampToScreen()
+        end
+    end
+
+    function WindowMethods:SetKeybind(windowSetKeybindKeybind)
+        self.Keybind = windowSetKeybindKeybind
+        if self._keyChipLabel then
+            self._keyChipLabel.Text = formatKeybind(windowSetKeybindKeybind)
+        end
+    end
+
+    function WindowMethods:Notify(windowNotifySuppliedOptions)
+        windowNotifySuppliedOptions =
+            normalizeOptions(windowNotifySuppliedOptions, { Text = "Content", Message = "Content", Image = "Icon" })
+        if self.Minimized and self._islandActivity then
+            self._islandActivity(windowNotifySuppliedOptions)
+        end
+        local windowNotifyDuration = windowNotifySuppliedOptions.Duration or 4
+        local windowNotifyEntry = stateValue4[windowNotifySuppliedOptions.Type] or themeColors.Text
+
+        self._notifyOrder = self._notifyOrder + 1
+        local windowNotifyFrame = createInstance("Frame", {
+            Size = UDim2.new(1, 0, 0, 0),
+            BackgroundTransparency = 1,
+            LayoutOrder = self._notifyOrder,
+            Parent = self.NotifyHolder,
+        })
+        local windowNotifyFrame2 = createInstance("Frame", {
+            Position = UDim2.fromOffset(320, 0),
+            Size = UDim2.new(1, 0, 0, 0),
+            AutomaticSize = Enum.AutomaticSize.Y,
+            BackgroundTransparency = 1,
+            Parent = windowNotifyFrame,
+        })
+        local windowNotifyImageLabel = createInstance("ImageLabel", {
+            Position = UDim2.fromOffset(-20, -20),
+            Size = UDim2.new(1, 40, 1, 40),
+            BackgroundTransparency = 1,
+            Image = sharedAssets.Shadow,
+            ImageColor3 = Color3.new(0, 0, 0),
+            ImageTransparency = 1,
+            ScaleType = Enum.ScaleType.Slice,
+            SliceCenter = Rect.new(49, 49, 450, 450),
+            ZIndex = 0,
+            Parent = windowNotifyFrame2,
+        })
+        local windowNotifyCanvasGroup = createInstance("CanvasGroup", {
+            Size = UDim2.new(1, 0, 0, 0),
+            AutomaticSize = Enum.AutomaticSize.Y,
+            BackgroundColor3 = themeColors.Background,
+            BorderSizePixel = 0,
+            GroupTransparency = 1,
+            Parent = windowNotifyFrame2,
+        })
+        addCorner(windowNotifyCanvasGroup, UDim.new(0, 10))
+        local windowNotifyTarget = addStroke(windowNotifyCanvasGroup, themeColors.Stroke)
+        addTopEdgeLight(windowNotifyCanvasGroup)
+        createIconImage(windowNotifyCanvasGroup, UDim2.fromOffset(260, 120), UDim2.new(1, -10, 0, -10), 0.86, 90)
+
+        local windowNotifyFrame3 = createInstance("Frame", {
+            Size = UDim2.new(1, 0, 0, 0),
+            AutomaticSize = Enum.AutomaticSize.Y,
+            BackgroundTransparency = 1,
+            Parent = windowNotifyCanvasGroup,
+        })
+        addPadding(windowNotifyFrame3, 16, 16, 14, 24)
+
+        local windowNotifyOffset = 0
+        if windowNotifySuppliedOptions.Icon then
+            createLeadingIcon(
+                windowNotifyFrame3,
+                windowNotifySuppliedOptions.Icon,
+                windowNotifyEntry == themeColors.Text and themeColors.Accent or windowNotifyEntry,
+                UDim2.new(0, 0, 0, 8)
+            )
+            windowNotifyOffset = 24
+        end
+        createTextLabel({
+            Position = UDim2.fromOffset(windowNotifyOffset, 0),
+            Size = UDim2.new(1, -28 - windowNotifyOffset, 0, 16),
+            Text = windowNotifySuppliedOptions.Title or "Notification",
+            TextSize = 14,
+            TextColor3 = windowNotifyEntry,
+            Parent = windowNotifyFrame3,
+        })
+        local windowNotifyTextButton = createInstance("TextButton", {
+            AnchorPoint = Vector2.new(1, 0),
+            Position = UDim2.new(1, 6, 0, -5),
+            Size = UDim2.fromOffset(24, 24),
+            BackgroundTransparency = 1,
+            Text = "×",
+            TextColor3 = themeColors.Muted,
+            TextSize = 22,
+            FontFace = fontFaces.Bold,
+            AutoButtonColor = false,
+            Parent = windowNotifyFrame3,
+        })
+        windowNotifyTextButton.MouseEnter:Connect(function()
+            tweenProperties(windowNotifyTextButton, { TextColor3 = themeColors.Text }, 0.15)
+        end)
+        windowNotifyTextButton.MouseLeave:Connect(function()
+            tweenProperties(windowNotifyTextButton, { TextColor3 = themeColors.Muted }, 0.2)
+        end)
+        if windowNotifySuppliedOptions.Content then
+            createTextLabel({
+                Position = UDim2.fromOffset(windowNotifyOffset, 21),
+                Size = UDim2.new(1, -windowNotifyOffset, 0, 0),
+                AutomaticSize = Enum.AutomaticSize.Y,
+                Text = windowNotifySuppliedOptions.Content,
+                TextSize = 13,
+                FontFace = fontFaces.Regular,
+                TextColor3 = themeColors.Muted,
+                TextWrapped = true,
+                TextTruncate = Enum.TextTruncate.None,
+                TextYAlignment = Enum.TextYAlignment.Top,
+                Parent = windowNotifyFrame3,
+            })
+        end
+
+        local windowNotifyFrame4 = createInstance("Frame", {
+            AnchorPoint = Vector2.new(0, 1),
+            Position = UDim2.new(0, 16, 1, -8),
+            Size = UDim2.new(1, -32, 0, 3),
+            BackgroundColor3 = themeColors.Surface3,
+            BorderSizePixel = 0,
+            Parent = windowNotifyCanvasGroup,
+        })
+        addCorner(windowNotifyFrame4, UDim.new(1, 0))
+        local windowNotifyFrame5 = createInstance("Frame", {
+            Size = UDim2.fromScale(1, 1),
+            BackgroundColor3 = themeColors.Accent,
+            BorderSizePixel = 0,
+            Parent = windowNotifyFrame4,
+        })
+        addCorner(windowNotifyFrame5, UDim.new(1, 0))
+
+        task.defer(function()
+            if windowNotifyFrame.Parent then
+                tweenProperties(
+                    windowNotifyFrame,
+                    { Size = UDim2.new(1, 0, 0, windowNotifyCanvasGroup.AbsoluteSize.Y) },
+                    0.3,
+                    Enum.EasingStyle.Quint
+                )
+            end
+        end)
+        tweenProperties(windowNotifyFrame2, { Position = UDim2.fromOffset(0, 0) }, 0.5, Enum.EasingStyle.Back)
+        tweenProperties(windowNotifyCanvasGroup, { GroupTransparency = 0 }, 0.3)
+        tweenProperties(windowNotifyImageLabel, { ImageTransparency = 0.6 }, 0.4)
+        tweenProperties(
+            windowNotifyFrame5,
+            { Size = UDim2.fromScale(0, 1) },
+            windowNotifyDuration,
+            Enum.EasingStyle.Linear
+        )
+
+        local windowNotifyEnabled = false
+        local function updateWindowNotifyState()
+            if windowNotifyEnabled then
+                return
+            end
+            windowNotifyEnabled = true
+            for updateWindowNotifyStateKey, updateWindowNotifyStateItem in ipairs(self._toasts) do
+                if updateWindowNotifyStateItem == updateWindowNotifyState then
+                    table.remove(self._toasts, updateWindowNotifyStateKey)
+                    break
+                end
+            end
+            tweenProperties(windowNotifyFrame2, { Position = UDim2.fromOffset(320, 0) }, 0.3, Enum.EasingStyle.Quint)
+            tweenProperties(windowNotifyCanvasGroup, { GroupTransparency = 1 }, 0.2)
+            tweenProperties(windowNotifyTarget, { Transparency = 1 }, 0.15)
+            tweenProperties(windowNotifyImageLabel, { ImageTransparency = 1 }, 0.2)
+            task.delay(0.22, function()
+                windowNotifyFrame.ClipsDescendants = true
+                tweenProperties(windowNotifyFrame, { Size = UDim2.new(1, 0, 0, -4) }, 0.22, Enum.EasingStyle.Quint)
+                task.delay(0.24, function()
+                    windowNotifyFrame:Destroy()
+                end)
+            end)
+        end
+
+        task.delay(windowNotifyDuration, updateWindowNotifyState)
+        windowNotifyTextButton.MouseButton1Click:Connect(updateWindowNotifyState)
+
+        table.insert(self._toasts, updateWindowNotifyState)
+        while #self._toasts > self.MaxNotifications do
+            local windowNotifyRemove = table.remove(self._toasts, 1)
+            windowNotifyRemove()
+        end
+
+        return { Dismiss = updateWindowNotifyState }
+    end
+
+    function WindowMethods:Destroy()
+        if self._destroyed then
+            return
+        end
+        self._destroyed = true
+        for windowDestroyKey, windowDestroyItem in ipairs(flowLibrary.Windows) do
+            if windowDestroyItem == self then
+                table.remove(flowLibrary.Windows, windowDestroyKey)
+                break
+            end
+        end
+        for windowDestroyKey2, windowDestroyItem2 in ipairs(self._connections) do
+            pcall(function()
+                windowDestroyItem2:Disconnect()
+            end)
+        end
+        self._connections = {}
+        self._inputListeners = { Began = {}, Changed = {}, Ended = {}, Render = {} }
+        self._frameSteps = {}
+
+        local windowDestroyGui = self.Gui
+        local windowDestroyEnabled = false
+        local function updateWindowDestroyState()
+            if windowDestroyEnabled then
+                return
+            end
+            windowDestroyEnabled = true
+            if not pcall(windowDestroyGui.Destroy, windowDestroyGui) then
+                pcall(function()
+                    windowDestroyGui.Enabled = false
+                end)
+            end
+        end
+
+        local windowDestroySucceeded, windowDestroyResult = pcall(function()
+            if self._dialog then
+                self._dialog.Close()
+            end
+            self:_closePopups()
+            local windowDestroyFitScale = self._fitScale or 1
+            tweenProperties(self.Scale, { Scale = windowDestroyFitScale * 0.92 }, 0.22, Enum.EasingStyle.Quint)
+            self:_fade(1, 0.2)
+            tweenProperties(self.BodyStroke, { Transparency = 1 }, 0.12)
+            tweenProperties(self.Shadow, { ImageTransparency = 1 }, 0.2)
+            if self.MiniBar and self.MiniBar.Visible then
+                tweenProperties(self.MiniBar, { GroupTransparency = 1 }, 0.18)
+            end
+            if self._backdrop then
+                self._weatherField.Visible = false
+                tweenProperties(self._backdropTintFrame, { BackgroundTransparency = 1 }, 0.2)
+                tweenProperties(self._backdropHeat, { BackgroundTransparency = 1 }, 0.2)
+            end
+            for windowDestroyKey3, windowDestroyTarget in ipairs({ self.ToggleButton, self.OpenButton }) do
+                if typeof(windowDestroyTarget) == "Instance" and windowDestroyTarget:IsA("GuiObject") then
+                    tweenProperties(windowDestroyTarget, { Size = UDim2.fromOffset(0, 0) }, 0.2, Enum.EasingStyle.Quint)
+                end
+            end
+        end)
+        if not windowDestroySucceeded then
+            warn("[Aster UI] unload animation failed, removing the window directly: " .. tostring(windowDestroyResult))
+            updateWindowDestroyState()
+            return
+        end
+        task.delay(0.24, updateWindowDestroyState)
+    end
+
+    WindowMethods.Unload = WindowMethods.Destroy
+
+    function flowLibrary:Destroy()
+        for destroyIndex2 = #flowLibrary.Windows, 1, -1 do
+            local destroyWindowsEntry = flowLibrary.Windows[destroyIndex2]
+            if destroyWindowsEntry then
+                destroyWindowsEntry:Destroy()
+            end
+        end
+    end
+
+    flowLibrary.Unload = flowLibrary.Destroy
+
+    local getThreadIdentity = getthreadidentity
+        or getidentity
+        or get_thread_identity
+        or (syn and syn.get_thread_identity)
+    local setThreadIdentity = setthreadidentity
+        or setidentity
+        or set_thread_identity
+        or (syn and syn.set_thread_identity)
+    local stateValue5 = nil
+    if getThreadIdentity then
+        local succeeded2, result2 = pcall(getThreadIdentity)
+        if succeeded2 and type(result2) == "number" then
+            stateValue5 = result2
+        end
+    end
+
+    local function isLatestWindowAlive()
+        local isLatestWindowAliveWindowsEntry = flowLibrary.Windows[#flowLibrary.Windows]
+        local isLatestWindowAliveWindowsEntry2 = isLatestWindowAliveWindowsEntry and isLatestWindowAliveWindowsEntry.Gui
+        if typeof(isLatestWindowAliveWindowsEntry2) ~= "Instance" then
+            return false
+        end
+        return not pcall(function()
+            return isLatestWindowAliveWindowsEntry2.Name
+        end)
+    end
+
+    local items5 = {}
+    runService.Heartbeat:Connect(function()
+        if #items5 == 0 then
+            return
+        end
+        local items6 = items5
+        items5 = {}
+        for key5, item5 in ipairs(items6) do
+            item5()
+        end
+    end)
+
+    local function callUiCallbackProtected(callUiCallbackProtectedValue, ...)
+        local callUiCallbackProtectedPack = table.pack(...)
+        local callUiCallbackProtectedStateValue = nil
+        table.insert(items5, function()
+            callUiCallbackProtectedStateValue = table.pack(
+                pcall(
+                    callUiCallbackProtectedValue,
+                    table.unpack(callUiCallbackProtectedPack, 1, callUiCallbackProtectedPack.n)
+                )
+            )
+        end)
+        while callUiCallbackProtectedStateValue == nil do
+            task.wait()
+        end
+        if not callUiCallbackProtectedStateValue[1] then
+            error(callUiCallbackProtectedStateValue[2], 0)
+        end
+        return table.unpack(callUiCallbackProtectedStateValue, 2, callUiCallbackProtectedStateValue.n)
+    end
+
+    local stateValue6 = setmetatable({}, { __mode = "k" })
+    local stateValue7
+
+    local function guardUiCallback(guardUiCallbackValue)
+        return function(...)
+            if isLatestWindowAlive() then
+                if setThreadIdentity then
+                    pcall(setThreadIdentity, stateValue5 or 8)
+                end
+                if isLatestWindowAlive() then
+                    return stateValue7(callUiCallbackProtected(guardUiCallbackValue, ...))
+                end
+            end
+            return stateValue7(guardUiCallbackValue(...))
+        end
+    end
+
+    function stateValue7(...)
+        for index2 = 1, select("#", ...) do
+            local stateValue8 = select(index2, ...)
+            if type(stateValue8) == "table" and not stateValue6[stateValue8] then
+                local stateValue9 = getmetatable(stateValue8)
+                if stateValue9 ~= WindowMethods and stateValue9 ~= ContainerMethods then
+                    stateValue6[stateValue8] = true
+                    for key6, item6 in pairs(stateValue8) do
+                        if type(key6) == "string" and type(item6) == "function" and key6:sub(1, 1) ~= "_" then
+                            stateValue8[key6] = guardUiCallback(item6)
+                        elseif type(key6) == "number" and type(item6) == "table" then
+                            stateValue7(item6)
+                        end
+                    end
+                end
+            end
+        end
+        return ...
+    end
+
+    for key7, item7 in ipairs({ flowLibrary, WindowMethods, ContainerMethods }) do
+        for key8, item8 in pairs(item7) do
+            if type(key8) == "string" and type(item8) == "function" and key8:sub(1, 1) ~= "_" then
+                item7[key8] = guardUiCallback(item8)
+            end
+        end
+    end
+
+    return flowLibrary
+end)()
+
+-- Aster API adapters and window lifecycle
+local _AsterUIExports = (function()
+    local asterUI = {}
+    local executorGlobals = (getgenv and getgenv()) or _G
+    local asterHttpService = game:GetService("HttpService")
+    local asterTheme = {
+        Background = Color3.fromRGB(13, 19, 21),
+        Surface = Color3.fromRGB(18, 26, 28),
+        Surface2 = Color3.fromRGB(22, 32, 34),
+        Surface3 = Color3.fromRGB(35, 49, 49),
+        Stroke = Color3.fromRGB(40, 57, 56),
+        StrokeHover = Color3.fromRGB(66, 101, 89),
+        Accent = Color3.fromRGB(111, 222, 173),
+        AccentDark = Color3.fromRGB(12, 37, 29),
+        Text = Color3.fromRGB(233, 244, 237),
+        Muted = Color3.fromRGB(138, 162, 155),
+        Success = Color3.fromRGB(132, 226, 170),
+        Warning = Color3.fromRGB(240, 191, 112),
+        Error = Color3.fromRGB(244, 125, 132),
+    }
+    _AsterFlowLibrary.ThemePresets.Aster = asterTheme
+    _AsterFlowLibrary:SetDefaultTheme("Aster")
+    for key9, item9 in pairs({ GetIcon = "GetIcon", GetIconData = "GetIconData", HasIcon = "HasIcon", GetIconNames = "ListIcons" }) do
+        asterUI[key9] = function(value5, ...)
+            return _AsterIconLibrary[item9](...)
+        end
+    end
+    function asterUI:MakeNotify(makeNotifyOptions)
+        if not self.Current or not self.Current.Active then
+            return
+        end
+        makeNotifyOptions = makeNotifyOptions or {}
+        return self.Current.Flow:Notify({
+            Title = makeNotifyOptions.Title or "Aster",
+            Content = makeNotifyOptions.Content or makeNotifyOptions.Description or "",
+            Duration = makeNotifyOptions.Delay or makeNotifyOptions.Time or 5,
+            Type = makeNotifyOptions.Type,
+        })
+    end
+    function asterUI:Window(windowOptions2)
+        windowOptions2 = windowOptions2 or {}
+        local previousAsterWindow = executorGlobals.__ASTER_ACTIVE_WINDOW
+        if previousAsterWindow and previousAsterWindow.Destroy then
+            previousAsterWindow:Destroy()
+        end
+        local experienceConfigId = tostring(game.GameId ~= 0 and game.GameId or game.PlaceId)
+        local experienceConfigPath = "Aster/Config/Aster_" .. experienceConfigId .. ".json"
+        local experienceConfig = { _version = "1.0.0-beta.1" }
+        pcall(function()
+            for windowKey3, windowItem2 in ipairs({ "Aster", "Aster/Config", "Aster/Profiles" }) do
+                if isfolder and makefolder and not isfolder(windowItem2) then
+                    makefolder(windowItem2)
+                end
+            end
+            if isfile and readfile and isfile(experienceConfigPath) then
+                local loadedExperienceConfig = asterHttpService:JSONDecode(readfile(experienceConfigPath))
+                if type(loadedExperienceConfig) == "table" then
+                    experienceConfig = loadedExperienceConfig
+                end
+            end
+        end)
+        local asterLogoUri = _AsterBrandAssets.asset("symbol")
+        if asterLogoUri == "" then
+            asterLogoUri = _AsterIconLibrary.GetIcon("sparkles")
+        end
+        local nativeWindow = _AsterFlowLibrary:CreateWindow({
+            Name = "Aster",
+            LoadingSubtitle = windowOptions2.Experience or "KEYLESS",
+            Icon = asterLogoUri,
+            ToggleUIKeybind = "K",
+            Size = UDim2.fromOffset(820, 560),
+            MinSize = Vector2.new(300, 240),
+            Density = "Compact",
+            Loading = false,
+            UnsupportedExecutor = false,
+            Backdrop = false,
+            ToggleButton = false,
+            Profile = true,
+            Search = true,
+            Theme = "Aster",
+            ConfigurationSaving = { Enabled = true, FolderName = "Aster/Profiles/" .. experienceConfigId },
+            Home = {
+                Name = "Overview",
+                Title = "Aster · " .. (windowOptions2.Experience or "Your session"),
+                Welcome = "Ready when you are.",
+                Tier = "Keyless",
+                Discord = "https://discord.gg/zcBXZF8axv",
+                Stats = { "Players", "Session", "FPS", "Ping" },
+                HideName = false,
+                HideAvatar = false,
+                Features = true,
+            },
+        })
+        if game:GetService("UserInputService").TouchEnabled then
+            local function fitTouchWindow()
+                local fitTouchWindowAbsoluteSize = nativeWindow.Gui.AbsoluteSize
+                if fitTouchWindowAbsoluteSize.X > 0 and fitTouchWindowAbsoluteSize.Y > 0 then
+                    nativeWindow:SetSize(
+                        Vector2.new(
+                            math.clamp(fitTouchWindowAbsoluteSize.X - 24, 300, 660),
+                            math.clamp(fitTouchWindowAbsoluteSize.Y - 24, 240, 560)
+                        ),
+                        true
+                    )
+                    nativeWindow:_fitToScreen(true)
+                end
+            end
+            table.insert(
+                nativeWindow._connections,
+                nativeWindow.Gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(fitTouchWindow)
+            )
+            fitTouchWindow()
+        end
+        local windowAdapter = {
+            Flow = nativeWindow,
+            Gui = nativeWindow.Gui,
+            Main = nativeWindow.Root,
+            Active = true,
+            Controls = {},
+            Errors = {},
+            Tabs = {},
+            MenuKeys = { "K", "RightShift", "RightControl", "LeftAlt", "Insert", "Home", "F1", "F2", "F3", "F4", "Backquote" },
+        }
+        local windowCloseCallbacks, windowItems = {}, {}
+        local windowDestroy = nativeWindow.Destroy
+        local function saveExperienceConfig()
+            if writefile then
+                pcall(function()
+                    writefile(experienceConfigPath, asterHttpService:JSONEncode(experienceConfig))
+                end)
+            end
+        end
+        local function runWindowCallback(runWindowCallbackValue, ...)
+            if not windowAdapter.Active or not runWindowCallbackValue then
+                return
+            end
+            if type(executorGlobals.__AsterEnterUICallback) == "function" then
+                executorGlobals.__AsterEnterUICallback()
+            end
+            local runWindowCallbackPack = table.pack(...)
+            local runWindowCallbackSucceeded, runWindowCallbackResult = xpcall(function()
+                return runWindowCallbackValue(table.unpack(runWindowCallbackPack, 1, runWindowCallbackPack.n))
+            end, tostring)
+            if not runWindowCallbackSucceeded then
+                windowAdapter:ReportError("Action", runWindowCallbackResult)
+            end
+            return runWindowCallbackResult
+        end
+        function windowAdapter:AddCleanup(addCleanupValue)
+            table.insert(windowItems, addCleanupValue)
+            return addCleanupValue
+        end
+        function windowAdapter:OnClose(onCloseValue)
+            table.insert(windowCloseCallbacks, onCloseValue)
+            return self
+        end
+        function windowAdapter:IsDestroyed()
+            return not self.Active
+        end
+        function windowAdapter:CreateCleanupToken()
+            local createCleanupTokenAliveData = { Alive = self.Active }
+            self:OnClose(function()
+                createCleanupTokenAliveData.Alive = false
+            end)
+            return createCleanupTokenAliveData
+        end
+        function windowAdapter:Spawn(spawnValue)
+            local spawnCreateCleanupToken = self:CreateCleanupToken()
+            self:AddCleanup(task.spawn(function()
+                if spawnCreateCleanupToken.Alive then
+                    runWindowCallback(spawnValue, spawnCreateCleanupToken)
+                end
+            end))
+            return spawnCreateCleanupToken
+        end
+        function windowAdapter:Destroy()
+            if not self.Active then
+                return
+            end
+            for destroyKey2, destroyItem2 in ipairs(windowCloseCallbacks) do
+                pcall(destroyItem2)
+            end
+            self.Active = false
+            for destroyKey3, destroyItem3 in ipairs(windowItems) do
+                pcall(function()
+                    if type(destroyItem3) == "function" then
+                        destroyItem3()
+                    elseif type(destroyItem3) == "thread" then
+                        if destroyItem3 ~= coroutine.running() then
+                            task.cancel(destroyItem3)
+                        end
+                    elseif destroyItem3.Disconnect then
+                        destroyItem3:Disconnect()
+                    elseif destroyItem3.Destroy then
+                        destroyItem3:Destroy()
+                    end
+                end)
+            end
+            windowDestroy(nativeWindow)
+            if executorGlobals.__ASTER_ACTIVE_WINDOW == self then
+                executorGlobals.__ASTER_ACTIVE_WINDOW = nil
+                executorGlobals.__AsterWindow = nil
+            end
+        end
+        nativeWindow.Destroy = function()
+            windowAdapter:Destroy()
+        end
+        nativeWindow.Unload = nativeWindow.Destroy
+        windowAdapter.Close = windowAdapter.Destroy
+        windowAdapter.DestroyGui = windowAdapter.Destroy
+        function windowAdapter:SetMenuKey(setMenuKeyMenuKey)
+            if type(setMenuKeyMenuKey) ~= "string" or not Enum.KeyCode[setMenuKeyMenuKey] then
+                return false
+            end
+            nativeWindow:SetKeybind(Enum.KeyCode[setMenuKeyMenuKey])
+            self.MenuKey = setMenuKeyMenuKey
+            return true
+        end
+        function windowAdapter:GetMenuKey()
+            return self.MenuKey or "K"
+        end
+        function windowAdapter:SetVisible(setVisibleValue)
+            nativeWindow:Toggle(setVisibleValue == true)
+            self.Minimized = setVisibleValue ~= true
+        end
+        function windowAdapter:ToggleUI()
+            nativeWindow:Toggle()
+        end
+        function windowAdapter:SetSize(setSizeValue, setSizeArgument)
+            nativeWindow:SetSize(Vector2.new(setSizeValue, setSizeArgument))
+        end
+        function windowAdapter:SetTheme(setThemeAccent)
+            local setThemeClone = table.clone(asterTheme)
+            setThemeClone.Accent = setThemeAccent
+            _AsterFlowLibrary:SetTheme(setThemeClone)
+        end
+        function windowAdapter:ReportError(reportErrorValue, reportErrorArgument)
+            table.insert(self.Errors, tostring(reportErrorValue) .. ": " .. tostring(reportErrorArgument))
+            if #self.Errors > 25 then
+                table.remove(self.Errors, 1)
+            end
+            if self.ErrorLog then
+                self.ErrorLog:SetContent(table.concat(self.Errors, "\n\n"))
+            end
+            warn("[Aster] " .. self.Errors[#self.Errors])
+            asterUI:MakeNotify({ Title = "Action interrupted", Content = self.Errors[#self.Errors], Type = "Error" })
+        end
+        function windowAdapter:PauseAll()
+            local pauseAllSucceeded, pauseAllResult = pcall(executorGlobals.__AsterPauseAll or function()
+                return false
+            end)
+            if pauseAllSucceeded and pauseAllResult ~= false then
+                for pauseAllKey, pauseAllItem in ipairs(self.Controls) do
+                    if pauseAllItem.Kind == "Toggle" and pauseAllItem.Title:match("^Auto ") then
+                        pauseAllItem:Set(false, true)
+                    end
+                end
+                asterUI:MakeNotify({ Title = "Automations paused", Content = "Enable an action to resume." })
+                return true
+            end
+            return false
+        end
+        local function wrapNativeSection(wrapNativeSectionValue)
+            local wrapNativeSectionRow = {
+                Native = wrapNativeSectionValue,
+                Title = wrapNativeSectionValue.Name,
+                Frame = wrapNativeSectionValue.Frame or wrapNativeSectionValue._frame,
+                Controls = {},
+            }
+            local function controlConfigEntry(controlConfigEntryValue, controlConfigEntryOptions)
+                controlConfigEntryOptions = controlConfigEntryOptions or {}
+                local controlConfigEntryTitle = controlConfigEntryOptions.Title
+                    or controlConfigEntryOptions.Name
+                    or controlConfigEntryValue
+                local controlConfigEntryText = controlConfigEntryValue
+                    .. "_"
+                    .. (controlConfigEntryOptions.ConfigKey or controlConfigEntryTitle)
+                local controlConfigEntryExperienceConfigEntry = experienceConfig[controlConfigEntryText]
+                if controlConfigEntryExperienceConfigEntry == nil then
+                    controlConfigEntryExperienceConfigEntry = controlConfigEntryOptions.Default
+                end
+                local controlConfigEntryEnabled, controlConfigEntryEnabled2 = false, true
+                local controlConfigEntryKindData = {
+                    Kind = controlConfigEntryValue,
+                    Title = controlConfigEntryTitle,
+                    Enabled = true,
+                    Options = controlConfigEntryOptions.Options or controlConfigEntryOptions.Values or {},
+                }
+                local controlConfigEntryOptions2 = {
+                    Name = controlConfigEntryTitle,
+                    Desc = controlConfigEntryOptions.Content or controlConfigEntryOptions.Description or "",
+                    Tooltip = controlConfigEntryOptions.Tooltip,
+                    Default = controlConfigEntryExperienceConfigEntry,
+                    Options = controlConfigEntryOptions.Options or controlConfigEntryOptions.Values or {},
+                    Multi = controlConfigEntryOptions.Multi,
+                    Min = controlConfigEntryOptions.Min,
+                    Max = controlConfigEntryOptions.Max,
+                    Increment = controlConfigEntryOptions.Increment or 1,
+                    Rounding = controlConfigEntryOptions.Rounding,
+                    Placeholder = controlConfigEntryOptions.Placeholder,
+                    Flag = controlConfigEntryText,
+                    Callback = function(controlConfigEntryValue2)
+                        controlConfigEntryKindData.Value = controlConfigEntryValue2
+                        if
+                            controlConfigEntryEnabled2
+                            or controlConfigEntryEnabled
+                            or not controlConfigEntryKindData.Enabled
+                            or not windowAdapter.Active
+                        then
+                            return
+                        end
+                        experienceConfig[controlConfigEntryText] = controlConfigEntryValue2
+                        saveExperienceConfig()
+                        runWindowCallback(controlConfigEntryOptions.Callback, controlConfigEntryValue2)
+                    end,
+                }
+                local controlConfigEntryNative = wrapNativeSectionValue["Create" .. controlConfigEntryValue](
+                    wrapNativeSectionValue,
+                    controlConfigEntryOptions2
+                )
+                controlConfigEntryKindData.Native = controlConfigEntryNative
+                controlConfigEntryKindData.Frame = controlConfigEntryNative._frame
+                controlConfigEntryKindData.Value = controlConfigEntryNative.Get and controlConfigEntryNative:Get()
+                    or controlConfigEntryNative.Value
+                function controlConfigEntryKindData:GetValue()
+                    return controlConfigEntryNative.Get and controlConfigEntryNative:Get()
+                        or controlConfigEntryNative.Value
+                end
+                function controlConfigEntryKindData:Set(setValue15, setArgument10)
+                    if not self.Enabled and not setArgument10 then
+                        return self
+                    end
+                    controlConfigEntryEnabled = setArgument10 == true
+                    controlConfigEntryNative:Set(setValue15, controlConfigEntryEnabled)
+                    self.Value = self:GetValue()
+                    experienceConfig[controlConfigEntryText] = self.Value
+                    controlConfigEntryEnabled = false
+                    if not setArgument10 then
+                        saveExperienceConfig()
+                        if controlConfigEntryValue == "Input" then
+                            runWindowCallback(controlConfigEntryOptions.Callback, self.Value)
+                        end
+                    end
+                    return self
+                end
+                controlConfigEntryKindData.SetValue = controlConfigEntryKindData.Set
+                function controlConfigEntryKindData:SetEnabled(setEnabledValue)
+                    self.Enabled = setEnabledValue == true
+                    if self.Frame then
+                        self.Frame.Active = self.Enabled
+                        for setEnabledKey, setEnabledItem in ipairs(self.Frame:GetDescendants()) do
+                            if setEnabledItem:IsA("TextButton") or setEnabledItem:IsA("ImageButton") then
+                                setEnabledItem.Active = self.Enabled
+                            end
+                            if setEnabledItem:IsA("TextBox") then
+                                setEnabledItem.TextEditable = self.Enabled
+                            end
+                        end
+                    end
+                end
+                function controlConfigEntryKindData:SetVisible(setVisibleValue2)
+                    controlConfigEntryNative:SetVisible(setVisibleValue2)
+                end
+                function controlConfigEntryKindData:SetValues(setValuesOptions, setValuesArgument)
+                    self.Options = setValuesOptions
+                    controlConfigEntryOptions2.Options = setValuesOptions
+                    if controlConfigEntryNative.SetOptions then
+                        controlConfigEntryNative:SetOptions(setValuesOptions)
+                    elseif controlConfigEntryNative.Refresh then
+                        controlConfigEntryNative:Refresh(setValuesOptions, true, true)
+                    end
+                    if setValuesArgument ~= nil then
+                        self:Set(setValuesArgument)
+                    end
+                end
+                controlConfigEntryKindData.Refresh = controlConfigEntryKindData.SetValues
+                function controlConfigEntryKindData:Clear()
+                    self:SetValues({})
+                end
+                function controlConfigEntryKindData:AddOption(addOptionValue)
+                    local addOptionOptions = table.clone(controlConfigEntryOptions2.Options)
+                    table.insert(addOptionOptions, addOptionValue)
+                    controlConfigEntryOptions2.Options = addOptionOptions
+                    self:SetValues(addOptionOptions)
+                end
+                controlConfigEntryEnabled2 = false
+                table.insert(windowAdapter.Controls, controlConfigEntryKindData)
+                table.insert(wrapNativeSectionRow.Controls, controlConfigEntryKindData)
+                return controlConfigEntryKindData
+            end
+            for wrapNativeSectionKey, wrapNativeSectionItem in ipairs({ "Toggle", "Slider", "Dropdown", "Input" }) do
+                wrapNativeSectionRow["Add" .. wrapNativeSectionItem] = function(
+                    wrapNativeSectionValue2,
+                    wrapNativeSectionArgument
+                )
+                    return controlConfigEntry(wrapNativeSectionItem, wrapNativeSectionArgument)
+                end
+            end
+            function wrapNativeSectionRow:AddButton(addButtonOptions)
+                addButtonOptions = addButtonOptions or {}
+                local addButtonTitleData = {
+                    Title = addButtonOptions.Title or addButtonOptions.Text or "Action",
+                    Kind = "Button",
+                    Enabled = true,
+                }
+                local addButtonNative = wrapNativeSectionValue:CreateButton({
+                    Name = addButtonTitleData.Title,
+                    Desc = addButtonOptions.Content or "",
+                    Icon = addButtonOptions.Icon,
+                    Callback = function()
+                        if addButtonTitleData.Enabled then
+                            runWindowCallback(addButtonOptions.Callback or addButtonOptions.Func)
+                        end
+                    end,
+                })
+                addButtonTitleData.Frame = addButtonNative._frame
+                addButtonTitleData.Button = addButtonNative._frame
+                addButtonTitleData.Native = addButtonNative
+                function addButtonTitleData:SetText(setTextTitle)
+                    self.Title = setTextTitle
+                    addButtonNative:SetText(setTextTitle)
+                end
+                function addButtonTitleData:SetEnabled(setEnabledValue2)
+                    self.Enabled = setEnabledValue2 == true
+                    self.Button.Active = self.Enabled
+                end
+                function addButtonTitleData:SetVisible(setVisibleValue3)
+                    addButtonNative:SetVisible(setVisibleValue3)
+                end
+                table.insert(windowAdapter.Controls, addButtonTitleData)
+                table.insert(self.Controls, addButtonTitleData)
+                return addButtonTitleData
+            end
+            function wrapNativeSectionRow:AddParagraph(addParagraphValue)
+                addParagraphValue = addParagraphValue or {}
+                local addParagraphCreateParagraph = wrapNativeSectionValue:CreateParagraph({
+                    Name = addParagraphValue.Title or "",
+                    Content = tostring(addParagraphValue.Content or ""),
+                })
+                local addParagraphRow =
+                    { Frame = addParagraphCreateParagraph._frame, Native = addParagraphCreateParagraph }
+                function addParagraphRow:SetContent(setContentValue)
+                    addParagraphCreateParagraph:Set(tostring(setContentValue))
+                end
+                function addParagraphRow:SetTitle(setTitleValue5)
+                    for setTitleKey, setTitleItem in ipairs(addParagraphCreateParagraph._frame:GetChildren()) do
+                        if setTitleItem:IsA("TextLabel") and setTitleItem.LayoutOrder == 1 then
+                            setTitleItem.Text = tostring(setTitleValue5)
+                        end
+                    end
+                end
+                function addParagraphRow:SetIcon() end
+                addParagraphRow.Set = addParagraphRow.SetContent
+                addParagraphRow.SetText = addParagraphRow.SetContent
+                return addParagraphRow
+            end
+            function wrapNativeSectionRow:AddDivider()
+                return wrapNativeSectionValue:CreateDivider()
+            end
+            function wrapNativeSectionRow:AddSubSection(addSubSectionValue)
+                return wrapNativeSectionValue:CreateSection(addSubSectionValue)
+            end
+            function wrapNativeSectionRow:SetVisible(setVisibleValue4)
+                wrapNativeSectionValue:SetVisible(setVisibleValue4)
+            end
+            function wrapNativeSectionRow:AddPanel(addPanelOptions)
+                local addPanelAddParagraph =
+                    self:AddParagraph({ Title = addPanelOptions.Title, Content = addPanelOptions.Content })
+                local addPanelPlaceholder = addPanelOptions.Placeholder
+                    and self:AddInput({
+                        Title = addPanelOptions.Title .. " input",
+                        Default = addPanelOptions.Default or "",
+                        Placeholder = addPanelOptions.Placeholder,
+                    })
+                function addPanelAddParagraph:GetInput()
+                    return addPanelPlaceholder and addPanelPlaceholder:GetValue() or ""
+                end
+                self:AddButton({
+                    Title = addPanelOptions.Button or addPanelOptions.ButtonText or "Confirm",
+                    Callback = function()
+                        runWindowCallback(
+                            addPanelOptions.Callback or addPanelOptions.ButtonCallback,
+                            addPanelAddParagraph:GetInput()
+                        )
+                    end,
+                })
+                if addPanelOptions.SubButton or addPanelOptions.SubButtonText then
+                    self:AddButton({
+                        Title = addPanelOptions.SubButton or addPanelOptions.SubButtonText,
+                        Callback = function()
+                            runWindowCallback(
+                                addPanelOptions.SubCallback or addPanelOptions.SubButtonCallback,
+                                addPanelAddParagraph:GetInput()
+                            )
+                        end,
+                    })
+                end
+                return addPanelAddParagraph
+            end
+            return wrapNativeSectionRow
+        end
+        function windowAdapter:AddTab(addTabValue)
+            if type(addTabValue) == "string" then
+                addTabValue = { Name = addTabValue }
+            end
+            local addTabName = addTabValue.Name or addTabValue.Title
+            if self.Tabs[addTabName] then
+                return self.Tabs[addTabName]
+            end
+            local addTabMainData = {
+                Main = "gamepad-2",
+                Visuals = "eye",
+                Player = "user",
+                Community = "users",
+                Info = "info",
+                Farm = "pickaxe",
+                Farming = "target",
+                Settings = "settings-2",
+            }
+            local addTabIcon = addTabValue.Icon
+            if addTabIcon == nil or addTabIcon == "" or addTabIcon == "circle" then
+                addTabIcon = addTabMainData[addTabName] or "layout-grid"
+            end
+            local addTabCreateTab = nativeWindow:CreateTab({ Name = addTabName, Icon = addTabIcon })
+            if addTabName == "Settings" then
+                addTabCreateTab._button.LayoutOrder = 1000
+            end
+            local addTabRow = {
+                Native = addTabCreateTab,
+                Page = addTabCreateTab.List,
+                Frame = addTabCreateTab._frame,
+                Sections = {},
+                Name = addTabName,
+            }
+            function addTabRow:AddSection(addSectionValue)
+                if type(addSectionValue) == "string" then
+                    addSectionValue = { Title = addSectionValue }
+                end
+                local addSectionTitle = addSectionValue.Title or addSectionValue.Name
+                local function createAdapterGroupbox(createAdapterGroupboxValue, createAdapterGroupboxArgument)
+                    return wrapNativeSection(
+                        addTabCreateTab:CreateGroupbox({
+                            Name = createAdapterGroupboxValue,
+                            Icon = addSectionValue.Icon,
+                            Side = createAdapterGroupboxArgument,
+                        })
+                    )
+                end
+                if addSectionValue.Layout == "Columns" then
+                    local addSectionName = addTabName == "Main" and addSectionTitle == "Auto Farm"
+                    local addSectionStateValue, addSectionStateValue2 =
+                        createAdapterGroupbox(addSectionName and "Automation" or addSectionTitle, "Left"),
+                        createAdapterGroupbox(
+                            addSectionName and "Egg selection" or addSectionTitle .. " · More",
+                            "Right"
+                        )
+                    local addSectionRow = {
+                        Title = addSectionTitle,
+                        Frame = addSectionStateValue.Frame,
+                        Native = addSectionStateValue.Native,
+                        Controls = {},
+                        Columns = { Left = addSectionStateValue, Right = addSectionStateValue2 },
+                    }
+                    local addSectionStealByValueData = {
+                        ["Steal By Value"] = true,
+                        ["Steal Priority"] = true,
+                        ["Filter By Egg Name"] = true,
+                        ["Select Area"] = true,
+                        ["Minimum Rarity"] = true,
+                    }
+                    local function chooseAdapterColumn(chooseAdapterColumnValue)
+                        if addSectionName then
+                            return addSectionStealByValueData[chooseAdapterColumnValue.Title or chooseAdapterColumnValue.Name]
+                                    and addSectionStateValue2
+                                or addSectionStateValue
+                        end
+                        if chooseAdapterColumnValue.Column == "Right" then
+                            return addSectionStateValue2
+                        end
+                        if chooseAdapterColumnValue.Column == "Left" then
+                            return addSectionStateValue
+                        end
+                        return #addSectionStateValue.Controls <= #addSectionStateValue2.Controls
+                                and addSectionStateValue
+                            or addSectionStateValue2
+                    end
+                    for addSectionKey, addSectionItem in ipairs({
+                        "Toggle",
+                        "Slider",
+                        "Dropdown",
+                        "Input",
+                        "Button",
+                        "Paragraph",
+                        "Panel",
+                    }) do
+                        addSectionRow["Add" .. addSectionItem] = function(addSectionValue2, addSectionArgument)
+                            addSectionArgument = addSectionArgument or {}
+                            local addSectionStateValue3 = chooseAdapterColumn(addSectionArgument)
+                            local addSectionStateValue4 = addSectionStateValue3["Add" .. addSectionItem](
+                                addSectionStateValue3,
+                                addSectionArgument
+                            )
+                            if addSectionStateValue4.Kind then
+                                table.insert(addSectionRow.Controls, addSectionStateValue4)
+                            end
+                            return addSectionStateValue4
+                        end
+                    end
+                    function addSectionRow:AddDivider()
+                        return addSectionStateValue:AddDivider()
+                    end
+                    function addSectionRow:AddSubSection(addSubSectionValue2)
+                        return addSectionStateValue:AddSubSection(addSubSectionValue2)
+                    end
+                    function addSectionRow:SetVisible(setVisibleValue5)
+                        addSectionStateValue:SetVisible(setVisibleValue5)
+                        addSectionStateValue2:SetVisible(setVisibleValue5)
+                    end
+                    table.insert(self.Sections, addSectionRow)
+                    return addSectionRow
+                end
+                local addSectionStateValue5 = createAdapterGroupbox(addSectionTitle, addSectionValue.Side)
+                table.insert(self.Sections, addSectionStateValue5)
+                return addSectionStateValue5
+            end
+            function addTabRow:Select()
+                nativeWindow:SelectTab(addTabCreateTab)
+                windowAdapter.SelectedTab = self
+            end
+            self.Tabs[addTabName] = addTabRow
+            table.insert(self.Tabs, addTabRow)
+            return addTabRow
+        end
+        function windowAdapter:SelectTab(selectTabValue)
+            if selectTabValue == "Home" or selectTabValue == "Overview" then
+                nativeWindow:SelectTab(nativeWindow.Home)
+                return
+            end
+            local selectTabTabsEntry = self.Tabs[selectTabValue]
+            if selectTabTabsEntry then
+                selectTabTabsEntry:Select()
+            end
+        end
+        function windowAdapter:AddConfigTab()
+            if self.ConfigAdded then
+                return self.Tabs.Settings
+            end
+            self.ConfigAdded = true
+            local addConfigTabAddTab = self:AddTab({ Name = "Settings", Icon = "settings" })
+            local addConfigTabNative = addConfigTabAddTab.Native
+            addConfigTabNative:CreateConfigManager({ Name = "Profiles", Side = "Left" })
+            addConfigTabNative:CreateThemeManager({ Name = "Appearance", Side = "Right" })
+            local addConfigTabAddSection = addConfigTabAddTab:AddSection({ Title = "Session", Side = "Left" })
+            addConfigTabAddSection:AddButton({
+                Title = "Pause all automations",
+                Icon = "pause",
+                Callback = function()
+                    self:PauseAll()
+                end,
+            })
+            addConfigTabAddSection:AddButton({
+                Title = "Unload Aster",
+                Icon = "x",
+                Callback = function()
+                    self:Destroy()
+                end,
+            })
+            addConfigTabAddSection:AddDropdown({
+                Title = "Menu key",
+                Options = self.MenuKeys,
+                Default = self:GetMenuKey(),
+                Callback = function(addConfigTabValue)
+                    self:SetMenuKey(addConfigTabValue)
+                end,
+            })
+            for addConfigTabKey, addConfigTabItem in ipairs({
+                { "Stats", "Anonymous activity stats", "AsterStatsOptOut.txt", "__AsterActivityStop" },
+                { "Diagnostics", "Anonymous diagnostics", "AsterDiagnosticsOptOut.txt", "__AsterDiagnosticsDisable" },
+            }) do
+                local addConfigTabText = "__Aster" .. addConfigTabItem[1] .. "Enabled"
+                if executorGlobals[addConfigTabText] == nil then
+                    local addConfigTabSucceeded, addConfigTabResult = pcall(function()
+                        return readfile and readfile(addConfigTabItem[3])
+                    end)
+                    executorGlobals[addConfigTabText] = not (addConfigTabSucceeded and addConfigTabResult == "1")
+                end
+                addConfigTabAddSection:AddToggle({
+                    Title = addConfigTabItem[2],
+                    Default = executorGlobals[addConfigTabText],
+                    Content = "Optional anonymous counters. No Roblox name, ID, chat or inventory.",
+                    Callback = function(addConfigTabValue2)
+                        executorGlobals[addConfigTabText] = addConfigTabValue2 == true
+                        if writefile then
+                            pcall(writefile, addConfigTabItem[3], addConfigTabValue2 and "0" or "1")
+                        end
+                        if not addConfigTabValue2 and type(executorGlobals[addConfigTabItem[4]]) == "function" then
+                            pcall(executorGlobals[addConfigTabItem[4]])
+                        end
+                    end,
+                })
+            end
+            local addConfigTabAddSection2 = addConfigTabAddTab:AddSection({ Title = "Diagnostics", Side = "Right" })
+            self.DiagnosticStatus = addConfigTabAddSection2:AddParagraph({
+                Title = "Automatic diagnostics",
+                Content = "Anonymous reports are sent only when enabled.",
+            })
+            self.ErrorLog = addConfigTabAddSection2:AddParagraph({
+                Title = "Activity log",
+                Content = #self.Errors > 0 and table.concat(self.Errors, "\n\n") or "No errors in this session.",
+            })
+            return addConfigTabAddTab
+        end
+        nativeWindow:SelectTab(nativeWindow.Home)
+        executorGlobals.__ASTER_ACTIVE_WINDOW = windowAdapter
+        executorGlobals.__AsterWindow = windowAdapter
+        asterUI.Current = windowAdapter
+        return windowAdapter
+    end
+    function asterUI:CreateCleanupToken()
+        return self.Current and self.Current:CreateCleanupToken() or { Alive = false }
+    end
+    return asterUI
+end)()
+
+return {
+    ApiVersion = 1,
+    Revision = "4f4b320b3f633471b29db0f73beccea36ccbcf7a22a55c7a2a6559774b16053f",
+    AsterIcons = _AsterIconLibrary,
+    AsterBrand = _AsterBrandAssets,
+    AsterFlow = _AsterFlowLibrary,
+    AsterUI = _AsterUIExports,
+}
+]========]
+local asterUISource = [========[-- Aster UI · v1.12.1 · Client ModuleScript
+-- In Roblox Studio, require ReplicatedStorage.AsterUI from a LocalScript.
+local TweenService = game:GetService("TweenService")
+local Players = game:GetService("Players")
+local UI, Window, Page, Group = {}, {}, {}, {}
+Window.__index, Page.__index, Group.__index = Window, Page, Group
+
+local rgb, hex = Color3.fromRGB, Color3.fromHex
+local u, px, pct = UDim2.new, UDim2.fromOffset, UDim2.fromScale
+local center = Vector2.new(.5, .5)
+local full = pct(1,1)
+local ink, muted, subtle = hex("E6CF9E"),hex("B89B6B"),hex("8C7650")
+local glass,line,trackColor = hex("0F1013"),hex("3A3121"),hex("2B2518")
+local defaultAccent=hex("C9A86A")
+local white, black = hex("17181C"), rgb(0,0,0)
+local regular, medium, bold = Enum.Font.BuilderSans, Enum.Font.BuilderSansMedium, Enum.Font.BuilderSansBold
+local typeSize={brand=30,heading=24,tab=19,label=18,value=16,detail=15}
+local labelColor=ink:Lerp(muted,.42)
+
+-- Only normalize the color function inside a correctly assigned font attribute.
+local function rich(s)
+	if type(s)~="string" or not s:find("rbg(",1,true) then return s end
+	return (s:gsub('(<font%s+[^>]-color%s*=%s*[\'"])rbg%(','%1rgb('))
+end
+
+local entities={amp="&",lt="<",gt=">",quot='"',apos="'"}
+local tags={font=true,stroke=true,b=true,i=true,u=true,s=true,br=true,uc=true,sc=true,uppercase=true,smallcaps=true}
+local function plain(s)
+	if not s:find("[<&]") then return s end
+	local value=rich(s):gsub("<(/?)(%a+)([^>]*)>",function(_,name,rest)
+		if tags[name] and (rest=="" or rest:match("^[%s/]")) then return name=="br" and "\n" or "" end
+	end)
+	return (value:gsub("&(%a+);",entities))
+end
+
+function UI.Escape(value)
+	return (tostring(value):gsub("&","&amp;"):gsub("<","&lt;"):gsub(">","&gt;"))
+end
+UI.PlainText=plain
+UI.NormalizeRichText=rich
+
+local function captionWidth(s,size)
+	s=tostring(s or "")
+	if s:find("<font[^>]-size%s*=") or s:find("<br%s*/>") then return math.huge end
+	return game:GetService("TextService"):GetTextSize(plain(s),size,bold,Vector2.new(4096,64)).X
+end
+
+local function new(class, parent, props)
+	local o = Instance.new(class)
+	if class=="TextLabel" or class=="TextButton" then
+		o.RichText=true
+		props.Text=rich(props.Text)
+		o:GetPropertyChangedSignal("Text"):Connect(function()
+			local value=rich(o.Text)
+			if value~=o.Text then o.Text=value end
+		end)
+	end
+	for k,v in pairs(props) do o[k] = v end
+	o.Parent = parent
+	return o
+end
+
+local function readable(c)
+	-- A light custom accent still needs legible button text.
+	local function luminance(v) return v<=.04045 and v/12.92 or ((v+.055)/1.055)^2.4 end
+	local y=.2126*luminance(c.R)+.7152*luminance(c.G)+.0722*luminance(c.B)
+	return y>.19 and ink or white
+end
+
+local function corner(o,r)
+	new("UICorner",o,{CornerRadius=UDim.new(0,r)})
+	return o
+end
+
+local function stroke(o,c,alpha,width)
+	return new("UIStroke",o,{ApplyStrokeMode=Enum.ApplyStrokeMode.Border, Color=c, Thickness=width or 1, Transparency=alpha or 0})
+end
+
+local function box(p,name,pos,size,col,r,kind)
+	local b = new(kind or "Frame",p,{Name=name,Position=pos,Size=size,BorderSizePixel=0,
+		BackgroundTransparency=col and 0 or 1,BackgroundColor3=col or white})
+	if r then corner(b,r) end
+	return b
+end
+
+local function text(p,name,str,pos,size,sz,c,font,align)
+	return new("TextLabel",p,{Name=name,Text=str,Position=pos,Size=size,BackgroundTransparency=1,
+		TextColor3=c or ink,Font=font or medium,TextSize=sz,TextXAlignment=align or Enum.TextXAlignment.Left,
+		TextTruncate=Enum.TextTruncate.AtEnd,AutoLocalize=false})
+end
+
+local function button(p,name,pos,size,c,r)
+	local b = box(p,name,pos,size,c,r,"TextButton")
+	b.Text, b.AutoButtonColor = "", false
+	return b
+end
+
+-- Retarget in-flight transitions instead of stacking delayed callbacks.
+local running=setmetatable({},{__mode="k"})
+local function move(o,t,props,style)
+	local gui=o:FindFirstAncestorOfClass("ScreenGui")
+	if gui and gui:GetAttribute("ReducedMotion") then t=0 end
+	local slots=running[o]
+	if slots then
+		for key in pairs(props) do
+			local prior=slots[key]
+			if prior and prior.PlaybackState==Enum.PlaybackState.Playing then prior:Cancel() end
+		end
+	end
+	if t<=0 then
+		for key,v in pairs(props) do o[key]=v end
+		return
+	end
+	local tween=TweenService:Create(o,TweenInfo.new(t,style or Enum.EasingStyle.Cubic,Enum.EasingDirection.Out),props)
+	if not slots then slots=setmetatable({},{__mode="v"}) running[o]=slots end
+	for key in pairs(props) do slots[key]=tween end
+	tween:Play()
+	return tween
+end
+
+local function feedback(b,target)
+	local scale=new("UIScale",target,{Scale=1})
+	local function lift() move(scale,.19,{Scale=1},Enum.EasingStyle.Back) end
+	b.MouseButton1Down:Connect(function() move(scale,.08,{Scale=.9}) end)
+	b.MouseButton1Up:Connect(lift)
+	b.MouseLeave:Connect(lift)
+	b:GetPropertyChangedSignal("Interactable"):Connect(lift)
+	return scale
+end
+
+local function pulse(root,win,on)
+	local scale=root:FindFirstChild("Pop") or new("UIScale",root,{Name="Pop",Scale=1})
+	if on and win.speed>0 then
+		scale.Scale=.69
+		move(scale,.21,{Scale=1},Enum.EasingStyle.Back)
+	else move(scale,0,{Scale=1}) end
+end
+
+local function hover(b,alpha)
+	local base = b.BackgroundTransparency
+	b.MouseEnter:Connect(function() move(b,.12,{BackgroundTransparency=alpha}) end)
+	b.MouseLeave:Connect(function() move(b,.12,{BackgroundTransparency=base}) end)
+end
+
+-- Small line icons in local 24 by 24 coordinates. No image IDs or HTTP calls.
+local paths = {
+	panel={{3,4,21,4,21,20,3,20,3,4},{9,4,9,20},{16,9,13,12,16,15}},
+	pin={{8,4,16,4,15,10,19,14,5,14,9,10,8,4},{12,14,12,21}},
+	grip={{8,6,1.3},{16,6,1.3},{8,12,1.3},{16,12,1.3},{8,18,1.3},{16,18,1.3}},
+	compass={{12,12,9.5},{16,8,13.5,13.5,8,16,10.5,10.5,16,8}},
+	bell={{4,17,6,14,6,10,7,6,10,4,14,4,17,6,18,10,18,14,20,17,4,17},{10,20,12,21,14,20}},
+	grid={{3,3,10,3,10,10,3,10,3,3},{14,3,21,3,21,10,14,10,14,3},{3,14,10,14,10,21,3,21,3,14},{14,14,21,14,21,21,14,21,14,14}},
+	eye={{2,12,5,8,9,6,15,6,19,8,22,12,19,16,15,18,9,18,5,16,2,12},{12,12,3}},
+	list={{4,5,1},{4,12,1},{4,19,1},{9,5,21,5},{9,12,21,12},{9,19,21,19}},
+	spark={{12,2,15,9,22,12,15,15,12,22,9,15,2,12,9,9,12,2}},
+	chart={{3,3,3,21,21,21},{7,15,12,9,16,12,21,4}},
+	sound={{3,9,7,9,12,5,12,19,7,15,3,15,3,9},{16,9,17,12,16,15},{19,6,21,10,21,14,19,18}},
+	cube={{12,2,21,7,21,17,12,22,3,17,3,7,12,2},{3,7,12,12,21,7},{12,12,12,22}},
+	person={{12,7.5,4},{4,21,4,19,6,16,9,15,15,15,18,16,20,19,20,21}},
+	clock={{12,12,9},{12,6,12,12,16,14}},
+	ping={{4,19,4,16},{9,19,9,12},{14,19,14,8},{19,19,19,4}},
+	pulse={{2,13,7,13,10,5,14,19,17,11,22,11}},
+	star={{12,2,15,8.5,22,9.5,17,14.5,18.2,21.5,12,18.1,5.8,21.5,7,14.5,2,9.5,9,8.5,12,2}},
+	table={{3,4,21,4,21,20,3,20,3,4},{3,10,21,10},{3,15,21,15},{10,10,10,20}},
+	edit={{4,16,16,4,20,8,8,20,3,21,4,16},{13,7,17,11}},
+	palette={{12,12,9},{7,10,1},{11,7,1},{16,8,1},{18,13,1},{8,16,1.8}},
+	search={{10,10,6.5},{15,15,21,21}},
+	type={{4,8,4,5,20,5,20,8},{12,5,12,20},{9,20,15,20}},
+	paragraph={{4,5,20,5},{4,10,15,10},{4,15,20,15},{4,20,11,20}},
+	top={{3,4,21,4},{6,11,12,5,18,11},{12,6,12,20}},
+	bottom={{3,20,21,20},{6,13,12,19,18,13},{12,18,12,4}},
+	plus={{4,12,20,12},{12,4,12,20}},
+	key={{3,5,21,5,21,19,3,19,3,5},{6,9,8,9},{11,9,13,9},{16,9,18,9},{7,14,17,14}},
+	left={{15,5,8,12,15,19}}, right={{9,5,16,12,9,19}},
+	info={{12,10,12,18},{12,5,1}},
+	alert={{12,5,12,13},{12,18,1}},
+	message={{3,4,21,4,21,17,10,17,5,21,5,17,3,17,3,4},{7,9,17,9},{7,13,14,13}},
+	minus={{4,12,20,12}},
+	window={{3,4,21,4,21,20,3,20,3,4},{3,9,21,9},{8,9,8,20}},
+	controls={{4,4,10,20,13,14,20,12,4,4},{14,14,20,20}},
+	focus={{3,8,3,3,8,3},{16,3,21,3,21,8},{21,16,21,21,16,21},{8,21,3,21,3,16},{12,12,3}},
+
+	stack={{2,8,12,3,22,8,12,13,2,8},{2,12,12,17,22,12},{2,16,12,21,22,16}},
+
+	sliders={{3,6,6,6},{10,6,21,6},{8,6,2.2},{3,17,14,17},{18,17,21,17},{16,17,2.2}},
+
+	reset={{9,3,3,9,9,15},{3,9,15,9,19,11,21,15,21,19}},
+	down={{5,9,12,16,19,9}},
+	bookmark={{5,21,5,4,6,3,18,3,19,4,19,21,12,16,5,21}},
+	check={{4,12,9.5,17,20,6}},
+	close={{5,5,19,19},{5,19,19,5}},
+
+	dots={{5,12,1},{12,12,1},{19,12,1}},
+
+}
+local function segment(p,x,y,x2,y2,weight,c)
+	local d = Vector2.new(x2-x,y2-y)
+	local s = box(p,"Line",px((x+x2)/2,(y+y2)/2),px(d.Magnitude+weight*.92,math.max(2,weight)),c,1)
+	s.AnchorPoint,s.Rotation = center,math.deg(math.atan2(d.Y,d.X))
+	return s
+end
+
+local function icon(p,id,pos,sz,c)
+	local image=(type(id)=="number" or (type(id)=="string" and id:match("^%d+$"))) and "rbxassetid://"..tostring(id) or id
+	if type(image)=="string" and image:match("^rbxassetid://%d+$") then
+		local label=new("ImageLabel",p,{Name="Icon",AnchorPoint=center,Position=pos,Size=px(sz,sz),
+			BackgroundTransparency=1,Image=image,ScaleType=Enum.ScaleType.Fit})
+		return label,function() end
+	end
+	local root = box(p,"Icon",pos,px(sz,sz))
+	root.AnchorPoint = center
+	local k = sz/24
+	local parts = {}
+	for _,path in ipairs(paths[id] or paths.dots) do
+		if #path==3 then
+			local ring = box(root,"Ring",px(k*path[1],k*path[2]),px(k*path[3]*2,k*path[3]*2),nil,50)
+			ring.AnchorPoint=center
+			table.insert(parts,stroke(ring,c,0,1.75*k))
+		else
+			for i=3,#path,2 do
+				table.insert(parts,segment(root,path[i-2]*k,path[i-1]*k,path[i]*k,path[i+1]*k,2.1*k,c))
+			end
+		end
+	end
+	local function tint(color)
+		for _,v in ipairs(parts) do
+			if v:IsA("UIStroke") then v.Color=color else v.BackgroundColor3=color end
+		end
+	end
+	return root,tint
+end
+
+
+-- Small overlapping planes form the mark on the title bar and launcher.
+local function mark(p,pos,size)
+	local root=box(p,"Logo",pos,px(size,size))
+	root.AnchorPoint=center
+	local planes={}
+	for i=1,3 do
+		local t=box(root,"Blade",pct(.19+.31*(i-1),.5),px(size*.26,size*(i==2 and .96 or .66)),white,size)
+		t.AnchorPoint,t.Rotation=center,25
+		planes[i]=t
+	end
+	return root,function(accent)
+		for i,t in ipairs(planes) do t.BackgroundColor3=accent:Lerp(white,(i-1)*.19) end
+	end
+end
+
+local function scroll(p,name)
+	local sc=box(p,name,px(0,0),full,nil,nil,"ScrollingFrame")
+	sc.ScrollingDirection=Enum.ScrollingDirection.Y
+	sc.CanvasSize=px(0,0)
+	sc.ScrollBarThickness=3
+	sc.ScrollBarImageColor3=subtle
+	sc.ElasticBehavior=Enum.ElasticBehavior.Never
+	return sc
+end
+
+function Window:_bind(fn)
+	table.insert(self.paints,fn)
+	fn(self.accent)
+end
+
+function Window:SetAccent(c)
+	self.accent=c
+	for _,fn in ipairs(self.paints) do fn(c) end
+	self:_refreshHUD()
+end
+
+function Window:SetMotion(enabled)
+	self.speed=enabled and .17 or 0
+	self.gui:SetAttribute("ReducedMotion",not enabled)
+	self.backGui:SetAttribute("ReducedMotion",not enabled)
+	if not enabled and self.tipCard then self:HideTooltip(true) end
+	if self.watermark then self:_refreshHUD() end
+	if not enabled and self.deck then
+		self:_settlePages()
+		self:_revealCurrent()
+		for _,page in ipairs(self.pages) do
+			for _,item in ipairs(page.items) do
+				local group=item.owner
+				if group and group.fold then group:Collapse(group.collapsed,true) end
+			end
+		end
+		if self.resizing then self:_layout() end
+	end
+end
+
+function Window:Center()
+	self:_position(Vector2.zero)
+end
+
+function Window:_position(offset)
+	local available = self.safe.AbsoluteSize
+	local size = self.frame.AbsoluteSize
+	local mx,my = math.max(0,(available.X-size.X)/2-3), math.max(0,(available.Y-size.Y)/2-3)
+	self.offset=Vector2.new(math.clamp(offset.X,-mx,mx),math.clamp(offset.Y,-my,my))
+	self.frame.Position=u(.5,math.round(self.offset.X),.5,math.round(self.offset.Y))
+end
+
+function Window:_dismissPopup()
+	self:_stopTabGesture(false)
+	self:_hideTabHint()
+	self:HideTooltip(true)
+	if self.holding then self.holding:Cancel() end
+	self:CancelListening()
+	local close=self.popupCleanup
+	self.popupCleanup,self.popupOwner,self.popupLayout=nil,nil,nil
+	if close then close() end
+	if self.popup then self.popup:Destroy() self.popup=nil end
+end
+
+function Window:_dismiss()
+	local focus=game:GetService("UserInputService"):GetFocusedTextBox()
+	if focus and focus:IsDescendantOf(self.gui) then focus:ReleaseFocus() end
+	self:_dismissPopup()
+	if self.layers[1] then self.layers[1]:Close("dismiss") end
+end
+
+function Window:SetGlass(opacity)
+	self.opacity=math.clamp(opacity,0.35,1)
+	self.frame.BackgroundTransparency=1-self.opacity
+end
+
+function Window:SetShadow(enabled)
+	self.shadowEnabled=enabled
+	for _,o in ipairs(self.shadows) do o.Visible=enabled and self.frame.Visible end
+end
+
+function Window:SetMinimized(mini)
+	self:_dismiss()
+	local changed=self.mini~=(mini==true)
+	if changed then
+		if mini then
+			self.expandedOffset=self.offset
+			self.offset=self.miniOffset or self.offset
+		else
+			self.miniOffset=self.offset
+			self.offset=self.expandedOffset or Vector2.zero
+		end
+	end
+	self.mini=mini==true
+	-- The minimized header and HUD live in the foreground ScreenGui only.
+	self.backGui.Enabled=self.frame.Visible and not self.mini
+	self.frame.ZIndex=self.mini and 7 or 1
+	self.dragArea.Size=u(1,self.mini and -98 or -137,1,0)
+	self:_layout(changed and self.frame.Visible)
+	self:_refreshHUD()
+end
+
+function Window:SetVisible(visible)
+	if not visible then self:_dismiss() end
+	self.frame.Visible=visible
+	self.launcher.Visible=not visible
+	if visible then
+		self:SetMinimized(false)
+		if self.speed>0 then
+			local target=self.scale.Scale
+			self.scale.Scale=target*.94
+			move(self.scale,.24,{Scale=target},Enum.EasingStyle.Back)
+		end
+	else
+		self.backGui.Enabled=false
+		self:_settlePages()
+		self:_refreshHUD()
+		pulse(self.launcher,self,true)
+	end
+end
+
+function Window:Destroy()
+	self.gui:Destroy()
+end
+
+-- Consume only the touch that actually opened a tooltip, never the next tap.
+local consumedTouches=setmetatable({},{__mode="k"})
+local function onActivate(b,callback)
+	b.Activated:Connect(function(io,...)
+		if not consumedTouches[io] then callback(io,...) end
+	end)
+end
+
+-- @studio Tooltips Window,consumedTouches,box,px,u,pct,icon,new,stroke,text,move,hex,ink,muted,white,bold,regular,plain,rich
+-- One floating help card per window. Only an active target watches layout and input.
+local input=game:GetService("UserInputService")
+local measure=game:GetService("TextService")
+local options={Enabled=true,Delay=.38,TouchDelay=.52,TouchDuration=2.6,MaxWidth=292,TextSize=15,Theme="Dark",Placement="Auto"}
+local limits={Delay={0,5},TouchDelay={.25,3},TouchDuration={0,15},MaxWidth={120,600},TextSize={12,22}}
+local placements={Auto=true,Top=true,Bottom=true,Left=true,Right=true}
+local function checked(value,defaults)
+	if not defaults and (value==nil or value==false or value=="") then return nil end
+	if defaults and type(value)=="boolean" then value={Enabled=value} end
+	if not defaults and type(value)=="string" then value={Text=value} end
+	assert(type(value)=="table","Expected tooltip options")
+	local result=table.clone(defaults or {})
+	for k,v in pairs(value) do result[k]=v end
+	if not defaults then
+		assert(type(result.Text)=="string" and result.Text~="","Tooltip needs Text")
+		assert(result.Title==nil or type(result.Title)=="string","Expected tooltip Title")
+	end
+	for k,b in pairs(limits) do
+		local v=result[k]
+		assert(v==nil or (type(v)=="number" and v>=b[1] and v<=b[2]),"Invalid tooltip "..k)
+	end
+	assert(result.Enabled==nil or type(result.Enabled)=="boolean","Expected boolean Enabled")
+	assert(result.Theme==nil or result.Theme=="Light" or result.Theme=="Dark","Invalid tooltip Theme")
+	assert(placements[result.Placement or "Auto"],"Invalid tooltip Placement")
+	assert(result.Icon==nil or result.Icon==false or type(result.Icon)=="string" or type(result.Icon)=="number","Invalid tooltip Icon")
+	assert(result.Accent==nil or typeof(result.Accent)=="Color3","Invalid tooltip Accent")
+	return result
+end
+
+local function available(win,target)
+	if win.dead or win.mini or not win.gui.Enabled or not win.frame.Visible or win.popup or #win.layers>0
+		or win.listening or win.holding or win.tabGesture or input:GetFocusedTextBox() then return false end
+	if not target:IsDescendantOf(win.safe) or target.AbsoluteSize.X<1 or target.AbsoluteSize.Y<1 then return false end
+	local a=target.AbsolutePosition
+	local b=a+target.AbsoluteSize
+	local p=target
+	while p and p~=win.gui do
+		if p:IsA("GuiObject") then
+			if not p.Visible then return false end
+			if p.ClipsDescendants or p==win.safe then
+				local lo=p.AbsolutePosition
+				local hi=lo+p.AbsoluteSize
+				a,b=a:Max(lo),b:Min(hi)
+				if b.X<=a.X or b.Y<=a.Y then return false end
+			end
+		end
+		p=p.Parent
+	end
+	return true,a-win.safe.AbsolutePosition,b-win.safe.AbsolutePosition
+end
+
+local function makeCard(win)
+	local root=box(win.safe,"Tooltip",px(0,0),px(1,1))
+	root.Visible,root.Interactable,root.ZIndex=false,false,36
+	local scale=new("UIScale",root,{Scale=1})
+	local shadow=box(root,"Shadow",px(5,8),u(1,-10,1,-10),ink,14)
+	shadow.BackgroundTransparency=.88
+	local pointer=box(root,"Pointer",px(0,0),px(11,11),ink,2)
+	pointer.Rotation=45
+	pointer.AnchorPoint=Vector2.new(.5,.5)
+	local panel=box(root,"Panel",px(6,5),u(1,-12,1,-12),ink,13)
+	local edge=stroke(panel,white,.8,1)
+	local badge=box(panel,"Badge",px(12,10),px(26,26),white,9,"CanvasGroup")
+	local title=text(panel,"Title","",px(12,9),px(1,24),16,white,bold)
+	local body=text(panel,"Text","",px(12,10),px(1,24),15,white,regular)
+	body.TextWrapped=true
+	body.TextYAlignment=Enum.TextYAlignment.Top
+	return {root=root,shadow=shadow,pointer=pointer,scale=scale,panel=panel,edge=edge,badge=badge,title=title,body=body}
+end
+
+local function dimensions(str,size,font,width)
+	local content=plain(rich(str):gsub("<br%s*/>","\n"))
+	local result=measure:GetTextSize(content,size,font,Vector2.new(width,10000))
+	return math.ceil(result.X),math.ceil(result.Y)
+end
+
+-- Animate native text directly so glyphs stay sharp at fractional window scales.
+local function transition(card,t,hide)
+	local alpha=hide and 1 or 0
+	move(card.shadow,t,{BackgroundTransparency=hide and 1 or .89})
+	move(card.edge,t,{Transparency=hide and 1 or card.border})
+	move(card.badge,t,{GroupTransparency=alpha})
+	move(card.title,t,{TextTransparency=alpha})
+	move(card.body,t,{TextTransparency=alpha})
+	move(card.pointer,t,{BackgroundTransparency=alpha})
+	return move(card.panel,t,{BackgroundTransparency=alpha})
+end
+
+local function present(win,s)
+	local ok,a,b=available(win,s.target)
+	if not ok or s~=win.tipSession then return false end
+	local opts=s.options
+	local card=win.tipCard or makeCard(win)
+	win.tipCard=card
+	local scale=math.clamp(win.scale.Scale,.92,1.12)
+	local bounds=win.safe.AbsoluteSize/scale
+	if bounds.X<108 or bounds.Y<70 then return false end
+	a,b=a/scale,b/scale
+	local maxWidth=math.min(opts.MaxWidth,math.floor(bounds.X)-24)
+	local title=opts.Title or ""
+	local heading=title~=""
+	local symbol=opts.Icon
+	if symbol==nil and heading then symbol="info" end
+	local lead=symbol and 47 or 14
+	local left=heading and 14 or lead
+	local size=opts.TextSize
+	local tw=dimensions(title,17,bold,4096)
+	local bw=dimensions(opts.Text,size,regular,4096)
+	local w=math.min(maxWidth,math.max(64,tw+lead+16,bw+left+18))
+	local _,bh=dimensions(opts.Text,size,regular,w-left-15)
+	local top=heading and (symbol and 42 or 34) or 10
+	local h=math.min(math.floor(bounds.Y)-24,math.max(symbol and 46 or 38,top+bh+13))
+	local dark=opts.Theme=="Dark"
+	local accent=opts.Accent or win.accent
+	local bg=dark and hex("0F1013") or hex("17181C")
+	local fg=dark and white or ink
+	card.panel.BackgroundColor3=bg
+	card.edge.Color=dark and white or accent
+	card.border=dark and .82 or .72
+	card.pointer.BackgroundColor3=bg
+	card.badge.Visible=not not symbol
+	if symbol then
+		local tint=dark and accent:Lerp(white,.54) or accent:Lerp(ink,.18)
+		card.badge.BackgroundColor3=bg:Lerp(accent,dark and .37 or .12)
+		if card.symbol~=symbol then
+			if card.glyph then card.glyph:Destroy() end
+			card.glyph,card.tint=icon(card.badge,symbol,pct(.5,.5),17,tint)
+			card.symbol=symbol
+		end
+		card.tint(tint)
+		card.badge.Position=px(12,heading and 10 or math.round((h-26)/2))
+	end
+	card.title.Visible=heading
+	card.title.Text,card.title.TextColor3=title,fg
+	card.title.Position,card.title.Size=px(lead,symbol and 10 or 7),px(w-lead-12,26)
+	card.body.TextColor3=heading and (dark and hex("E6CF9E") or muted) or fg
+	card.body.TextSize,card.body.Text=size,opts.Text
+	card.body.Position,card.body.Size=px(left,top),px(w-left-12,h-top-8)
+	if not heading then card.body.TextYAlignment=Enum.TextYAlignment.Center else card.body.TextYAlignment=Enum.TextYAlignment.Top end
+
+	local mid=(a+b)/2
+	local gap=s.touch and 17 or 9
+	local space={Top=a.Y-h-gap,Bottom=bounds.Y-b.Y-h-gap,Left=a.X-w-gap,Right=bounds.X-b.X-w-gap}
+	local side=opts.Placement
+	if side=="Auto" or space[side]<8 then
+		side="Top"
+		for _,candidate in ipairs({"Top","Bottom","Right","Left"}) do
+			if space[candidate]>=8 then side=candidate break end
+			if space[candidate]>space[side] then side=candidate end
+		end
+	end
+	local x,y=mid.X-w/2,mid.Y-h/2
+	if side=="Top" then y=a.Y-gap-h
+	elseif side=="Bottom" then y=b.Y+gap
+	elseif side=="Left" then x=a.X-gap-w
+	else x=b.X+gap end
+	x=math.clamp(x,8,bounds.X-w-8)
+	y=math.clamp(y,8,bounds.Y-h-8)
+	local dx=math.clamp(mid.X-x,15,w-15)
+	local dy=math.clamp(mid.Y-y,15,h-15)
+	if side=="Top" then dy=h-1 elseif side=="Bottom" then dy=1
+	elseif side=="Left" then dx=w-1 else dx=1 end
+	card.pointer.Position=px(dx+6,dy+5)
+	card.pointer.Visible=space[side]>=8
+	local pos=px(math.round((x-6)*scale),math.round((y-5)*scale))
+	local root=card.root
+	card.scale.Scale=scale
+	root.Size=px(w+12,h+12)
+	move(root,0,{Position=pos+px(0,side=="Bottom" and -4 or 4)})
+	transition(card,0,true)
+	root.Visible=true
+	transition(card,win.speed*.85,false)
+	move(root,win.speed*.85,{Position=pos})
+	return true
+end
+
+function Window:HideTooltip(instant)
+	local s=self.tipSession
+	self.tipSession=nil
+	if s then
+		for _,connection in ipairs(s.signals) do connection:Disconnect() end
+		if s.timer then task.cancel(s.timer) end
+	end
+	local root=self.tipCard and self.tipCard.root
+	if not root or not root.Visible or self.dead then return self end
+	local tween=transition(self.tipCard,instant and 0 or self.speed*.58,true)
+	if tween then
+		tween.Completed:Once(function(state)
+			if state==Enum.PlaybackState.Completed and not self.dead and not (self.tipSession and self.tipSession.open) then root.Visible=false end
+		end)
+	else root.Visible=false end
+	return self
+end
+
+-- Long presses on editors, draggable surfaces and hold-to-confirm buttons
+-- belong to those controls. A press on the label can still open their help.
+local function ownsTouch(target,point)
+	for _,obj in ipairs(target:GetDescendants()) do
+		local node
+		if obj:IsA("UIDragDetector") and obj.Enabled then node=obj.Parent
+		elseif obj:IsA("TextBox") then node=obj.Parent
+		elseif obj:IsA("GuiButton") and obj.Name=="Hold" then node=obj end
+		if node and node:IsA("GuiObject") and node.Visible then
+			local a=node.AbsolutePosition
+			local b=a+node.AbsoluteSize
+			if point.X>=a.X and point.Y>=a.Y and point.X<b.X and point.Y<b.Y then return true end
+		end
+	end
+	return false
+end
+
+function Window:_startTooltip(target,touch,manual)
+	local record=self.tips and self.tips[target]
+	if not record or not self.tipDefaults.Enabled or record.spec.Enabled==false then return false end
+	if not manual and not touch and (input.PreferredInput==Enum.PreferredInput.Touch
+		or input:IsMouseButtonPressed(Enum.UserInputType.MouseButton1)) then return false end
+	if not available(self,target) then return false end
+	if touch and ownsTouch(target,touch.Position) then return false end
+	local old=self.tipSession
+	if old and not manual and old.target:IsDescendantOf(target) then return false end
+	self:HideTooltip(true)
+	self:_hideTabHint()
+	local opts=table.clone(self.tipDefaults)
+	for k,v in pairs(record.spec) do opts[k]=v end
+	local s={target=target,touch=touch,manual=manual,signals={},options=opts}
+	self.tipSession=s
+	local function watch(signal,callback)
+		table.insert(s.signals,signal:Connect(callback))
+	end
+	local function close()
+		if self.tipSession==s then self:HideTooltip() end
+	end
+	local function expire()
+		if s.open and s.options.TouchDuration>0 then
+			s.timer=task.delay(s.options.TouchDuration,function() s.timer=nil close() end)
+		else close() end
+	end
+	local function show()
+		s.timer=nil
+		if self.tipSession~=s then return end
+		if not present(self,s) then close() return end
+		s.open=true
+		if touch then consumedTouches[touch]=true end
+		if manual and input.PreferredInput==Enum.PreferredInput.Touch then expire() end
+	end
+	watch(target:GetPropertyChangedSignal("AbsolutePosition"),close)
+	watch(target:GetPropertyChangedSignal("AbsoluteSize"),close)
+	watch(target:GetPropertyChangedSignal("Visible"),close)
+	watch(input.WindowFocusReleased,close)
+	watch(input.TextBoxFocused,close)
+	watch(input.InputBegan,function(io) if io~=touch then close() end end)
+	if touch then
+		local start=touch.Position
+		watch(touch.Changed,function()
+			if self.tipSession~=s or s.released then return end
+			local state=touch.UserInputState
+			if state==Enum.UserInputState.Cancel or (touch.Position-start).Magnitude>9 then
+				close()
+			elseif state==Enum.UserInputState.End then
+				s.released=true
+				expire()
+			end
+		end)
+	end
+	local delay=touch and opts.TouchDelay or opts.Delay
+	if manual or delay==0 then show() else s.timer=task.delay(delay,show) end
+	return true
+end
+
+function Window:SetTooltips(value)
+	self.tipDefaults=checked(value,self.tipDefaults or options)
+	if self.gui then self.gui:SetAttribute("TooltipsEnabled",self.tipDefaults.Enabled) end
+	self:HideTooltip(true)
+	return self
+end
+
+-- A GuiButton receives the touch before its parent row. Resolve from the
+-- actual hit list once per press, including controls with nested buttons.
+local function touchTarget(win,point)
+	local parent=win.gui:FindFirstAncestorWhichIsA("BasePlayerGui")
+	if parent then
+		local ok,hits=pcall(parent.GetGuiObjectsAtPosition,parent,point.X,point.Y)
+		if ok then
+			for _,node in ipairs(hits) do
+				if node:IsDescendantOf(win.gui) then
+					if win.tips[node] then return node end
+					if node==win.frame then break end
+				elseif node.Active and node.Visible then return nil end
+			end
+			return nil
+		end
+	end
+	-- Custom mounts without a BasePlayerGui use the visible intersection.
+	local selected
+	for node in pairs(win.tips) do
+		local ok,a,b=available(win,node)
+		if ok then
+			local p=win.safe.AbsolutePosition
+			if point.X>=p.X+a.X and point.X<p.X+b.X and point.Y>=p.Y+a.Y and point.Y<p.Y+b.Y
+				and (not selected or node:IsDescendantOf(selected)) then selected=node end
+		end
+	end
+	return selected
+end
+
+local function bindTouch(win)
+	local conn=input.InputBegan:Connect(function(io)
+		if io.UserInputType~=Enum.UserInputType.Touch or win.dead or not win.tipDefaults.Enabled
+			or not win.frame.Visible or not next(win.tips) or win.popup or #win.layers>0 then return end
+		local target=touchTarget(win,io.Position)
+		if target then win:_startTooltip(target,io) end
+	end)
+	win.gui.Destroying:Connect(function() conn:Disconnect() end)
+end
+
+function Window:SetTooltip(target,value)
+	assert(typeof(target)=="Instance" and target:IsA("GuiObject") and target:IsDescendantOf(self.safe),"Expected a GUI object in this window")
+	local spec=checked(value)
+	local record=self.tips and self.tips[target]
+	local active=self.tipSession and self.tipSession.target==target
+	if active and (not spec or spec.Enabled==false) then self:HideTooltip(true) end
+	if not spec then
+		if record then
+			for _,conn in ipairs(record.signals) do conn:Disconnect() end
+			self.tips[target]=nil
+		end
+		return self
+	end
+	if not record then
+		if not self.tips then self.tips={} bindTouch(self) end
+		record={signals={}}
+		self.tips[target]=record
+		local function listen(signal,callback)
+			table.insert(record.signals,signal:Connect(callback))
+		end
+		listen(target.MouseEnter,function()
+			record.hovered=true
+			self:_startTooltip(target)
+		end)
+		listen(target.MouseLeave,function()
+			record.hovered=false
+			local s=self.tipSession
+			if not s or s.target~=target or s.touch or s.manual then return end
+			self:HideTooltip()
+			local parent=target.Parent
+			if parent and self.tips[parent] then
+				task.defer(function()
+					local outer=self.tips[parent]
+					if not self.dead and outer and outer.hovered and not self.tipSession then self:_startTooltip(parent) end
+				end)
+			end
+		end)
+		listen(target.Destroying,function()
+			if self.tipSession and self.tipSession.target==target then self:HideTooltip(true) end
+			self.tips[target]=nil
+		end)
+	end
+	record.spec=spec
+	if active and self.tipSession then
+		local s=self.tipSession
+		s.options=table.clone(self.tipDefaults)
+		for k,v in pairs(spec) do s.options[k]=v end
+		if s.open and not present(self,s) then self:HideTooltip(true) end
+	end
+	return self
+end
+
+function Window:GetTooltip(target)
+	local r=self.tips and self.tips[target]
+	return r and table.clone(r.spec) or nil
+end
+
+function Window:ShowTooltip(target)
+	return self:_startTooltip(target,nil,true)
+end
+-- @endstudio
+
+-- The queue belongs to the window, but lives outside the draggable frame.
+-- Only visible entries spend their timeout. Each handle can also be closed manually.
+local kinds={
+	success={hex("008659"),"check","成功"},
+	info={hex("1952E7"),"info","提示"},
+	warning={hex("B85100"),"alert","提醒"},
+	error={hex("D92D4B"),"close","错误"},
+}
+
+local function unmount(item)
+	if item.timer then task.cancel(item.timer) item.timer=nil end
+	if item.card then
+		item.remaining=math.max(.1,item.remaining-(os.clock()-item.started))
+		item.card:Destroy()
+		item.card=nil
+	end
+end
+
+function Window:ClearNotifications()
+	for _,item in ipairs(self.queue) do
+		item.closed=true
+		unmount(item)
+	end
+	table.clear(self.queue)
+end
+
+-- A two-part stroke drains clockwise, leaving the text area free.
+local function countdown(face,c,time)
+	local outer=box(face,"Timer",pct(.5,.5),px(36,36))
+	outer.AnchorPoint=center
+	stroke(box(outer,"Orbit",px(1,1),px(34,34),nil,30),c,.8,1.7)
+	for i=0,1 do
+		local half=box(outer,"Half",px(i==0 and 18 or 0,0),px(18,36))
+		half.ClipsDescendants=true
+		local ring=box(half,"Ring",px(i==0 and -17 or 1,1),px(34,34),nil,30)
+		local rim=stroke(ring,c,0,1.8)
+		local mask=new("UIGradient",rim,{Rotation=i*180,Transparency=NumberSequence.new({
+			NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(.498,1),
+			NumberSequenceKeypoint.new(.502,0),NumberSequenceKeypoint.new(1,0)})})
+		TweenService:Create(mask,TweenInfo.new(time/2,Enum.EasingStyle.Linear,Enum.EasingDirection.In,0,false,i*time/2),
+			{Rotation=(i+1)*180}):Play()
+	end
+end
+
+function Window:_mount(item)
+	local theme=kinds[item.kind]
+	local color=theme[1]
+	local card=box(self.tray,"Notice"..item.id,px(0,0),u(1,0,0,74))
+	item.card=card
+	card.Active=true
+	card:SetAttribute("Kind",item.kind)
+	for i=1,4 do
+		local shadow=box(card,"Shadow",px(-i,2),u(1,i*2,1,i*2),hex("25474C"),18+i)
+		shadow.BackgroundTransparency=.956+i*.007
+	end
+	local surface=box(card,"Surface",px(0,0),full,white,18)
+	surface.BackgroundTransparency=.055
+	stroke(surface,white,.12,1.2)
+	new("UIGradient",surface,{Color=ColorSequence.new({
+		ColorSequenceKeypoint.new(0,color:Lerp(white,.82)),
+		ColorSequenceKeypoint.new(.48,color:Lerp(white,.972)),
+		ColorSequenceKeypoint.new(1,white)})})
+	local left=17
+	if self.noticeIcons then
+		local sign=box(card,"Badge",px(32,37),px(25,25),color,18)
+		sign.AnchorPoint=center
+		icon(sign,theme[2],pct(.5,.5),15,white)
+		countdown(sign,color,item.remaining)
+		left=63
+	end
+	local title=text(card,"Title",item.title,px(left,10),u(1,-left-36,0,23),18,ink,bold)
+	local msg=text(card,"Message",item.message,px(left,33),u(1,-left-14,0,36),16,muted,regular)
+	msg.TextWrapped=true
+	msg.TextYAlignment=Enum.TextYAlignment.Top
+	local function centerText()
+		local one=msg.TextBounds.Y<=20*self.toastScale.Scale
+		title.Position=px(left,one and 14 or 8)
+		msg.Position=px(left,one and 39 or 31)
+	end
+	msg:GetPropertyChangedSignal("TextBounds"):Connect(centerText)
+	centerText()
+	local close=button(card,"Close",u(1,-36,0,6),px(33,33),line,17)
+	close.BackgroundTransparency=1
+	hover(close,.78)
+	icon(close,"close",pct(.5,.5),13,subtle)
+	close.Activated:Connect(function() item:Close() end)
+	item.started=os.clock()
+	item.timer=task.delay(item.remaining,function()
+		item.timer=nil
+		item:Close()
+	end)
+end
+
+function Window:_placeNotices()
+	if self.dead then return end
+	local size=self.safe.AbsoluteSize
+	local zoom=math.clamp(size.X/965,.85,1)
+	if size.X<600 then zoom=.94 end
+	self.toastScale.Scale=zoom
+	local top=12
+	local wm=self.watermark
+	if not self.bottomNotice and wm and wm.Frame.Visible then
+		local pos=wm.Frame.Position
+		local dim=wm.Frame.Size
+		if pos.X.Offset+dim.X.Offset>size.X-335 and pos.Y.Offset<64 and size.Y>165 then
+			top=pos.Y.Offset+dim.Y.Offset+9
+		end
+	end
+	local limit=math.clamp(math.floor((size.Y-top-6)/(84*zoom)),1,math.min(3,self.maxNotices))
+	if size.X<600 or size.Y<420 then limit=math.min(limit,2) end
+	-- Fit the toast column beside a centered panel whenever there is room.
+	local gutter=((size.X-self.frame.AbsoluteSize.X)/2-24)/zoom
+	local width=gutter>=224 and math.min(316,math.floor(gutter)) or math.clamp(size.X-24,140,284)
+	self.tray.Size=px(width,math.min(limit,#self.queue)*84)
+	self.tray.AnchorPoint=Vector2.new(1,self.bottomNotice and 1 or 0)
+	self.tray.Position=u(1,-12,self.bottomNotice and 1 or 0,self.bottomNotice and -4 or top)
+	for i,item in ipairs(self.queue) do
+		if i>limit then
+			if not item.card then break end
+			unmount(item)
+		else
+			local isNew=not item.card
+			if isNew then self:_mount(item) end
+			local y=(self.bottomNotice and (math.min(limit,#self.queue)-i) or (i-1))*84
+			if isNew then item.card.Position=px(65,y+4) end
+			move(item.card,self.speed,{Position=px(0,y)})
+		end
+	end
+end
+
+-- Notify("Saved") or Notify({Type="info",Title="Sync",Message="Ready",Duration=4}).
+function Window:Notify(options)
+	assert(not self.dead,"Window was destroyed")
+	if type(options)=="string" then options={Message=options} end
+	local kind=options.Type or "success"
+	assert(kinds[kind],"Type must be success, info, warning or error")
+	local win=self
+	self.version+=1
+	local item={id=self.version,kind=kind,title=options.Title or kinds[kind][3],
+		message=options.Message or "",remaining=math.clamp(options.Duration or self.duration, .25, 120)}
+	function item:Close()
+		if self.closed then return end
+		self.closed=true
+		unmount(self)
+		local at=table.find(win.queue,self)
+		if at then table.remove(win.queue,at) end
+		win:_placeNotices()
+	end
+	table.insert(self.queue,item)
+	if #self.queue<=self.maxNotices then self:_placeNotices() end
+	return item
+end
+
+function Window:NotificationCount()
+	local visible=0
+	for _,item in ipairs(self.queue) do
+		if not item.card then break end
+		visible+=1
+	end
+	return #self.queue,visible
+end
+
+function Window:SetNotificationPosition(bottom)
+	self.bottomNotice=bottom
+	self:_placeNotices()
+end
+
+-- @studio Navigation Window,Page,plain,captionWidth,move,px,pct,u,full,center,box,button,text,icon,new,stroke,scroll,hover,readable,ink,muted,subtle,glass,line,white,bold,medium,corner,typeSize
+local TabGroup={}
+TabGroup.__index=TabGroup
+
+local function newGroup(window,title)
+	return setmetatable({window=window,title=title,pages={}},TabGroup)
+end
+
+function Window:TabGroup(title)
+	assert(type(title)=="string" and plain(title):find("%S"),"Expected a tab group name")
+	for _,group in ipairs(self.tabGroups) do
+		if group.title==title then return group end
+	end
+	local group=newGroup(self,title)
+	table.insert(self.tabGroups,group)
+	self.groupNames[title]=group
+	return group
+end
+
+function TabGroup:Tab(title,opts)
+	return self.window:Tab(title,self,opts)
+end
+
+function TabGroup:Select()
+	local page=self.last or self.pages[1]
+	if page then page:Select() end
+	return page
+end
+
+function Window:_tabGroup(group)
+	if group==nil then return self.ungrouped end
+	if type(group)=="string" then return self:TabGroup(group) end
+	assert(getmetatable(group)==TabGroup and group.window==self,"Expected a tab group from this window")
+	return group
+end
+
+local inputService=game:GetService("UserInputService")
+local frames=game:GetService("RunService")
+local function ordered(group,all)
+	if group.isPins then return table.clone(group.pages) end
+	local pages={}
+	for _,p in ipairs(group.pages) do
+		if all or not p.pinned then table.insert(pages,p) end
+	end
+	table.sort(pages,function(a,b)
+		local i,j=a.options.Order or a.index,b.options.Order or b.index
+		if i==j then return a.index<b.index end
+		return i<j
+	end)
+	return pages
+end
+
+local function sections(win)
+	local groups={win.pins}
+	for _,group in ipairs(win.tabGroups) do table.insert(groups,group) end
+	table.insert(groups,win.ungrouped)
+	return groups
+end
+
+local function stripPages(win,group)
+	local pages=table.clone(win.pins.pages)
+	for _,p in ipairs(ordered(group)) do table.insert(pages,p) end
+	return pages
+end
+
+local function changeGroup(page,group)
+	local old=page.tabGroup
+	if old==group then return end
+	table.remove(old.pages,table.find(old.pages,page))
+	if old.last==page then old.last=nil end
+	local i=#group.pages+1
+	while i>1 and group.pages[i-1].index>page.index do i-=1 end
+	table.insert(group.pages,i,page)
+	page.tabGroup=group
+	if page.window.current==page then group.last=page end
+end
+
+local function pin(page,on,at)
+	local list=page.window.pins.pages
+	local old=table.find(list,page)
+	if old then table.remove(list,old) end
+	page.pinned=on
+	if on then table.insert(list,math.clamp(at or #list+1,1,#list+1),page) end
+end
+
+function Window:_tabsChanged(why,page)
+	self:_dismissPopup()
+	self:_layoutTabs(true)
+	if self.navigation.Changed then self.navigation.Changed(why,page) end
+end
+
+function Window:SetSidebarCollapsed(on)
+	if self.navigation.Collapsed==(on==true) then return self end
+	self:_dismissPopup()
+	self.navigation.Collapsed=on==true
+	self:_layout()
+	if self.sidebar and not self.forcedRail and self.speed>0 then
+		local target=self.deck.Position
+		local dir=(self.navigation.Position=="Right" and -1 or 1)*(on and 1 or -1)
+		self.deck.Position=target+px(12*dir,0)
+		move(self.deck,self.speed,{Position=target})
+	end
+	if self.navigation.Changed then self.navigation.Changed("Collapsed") end
+	return self
+end
+
+function Window:IsSidebarCollapsed() return self.navigation.Collapsed end
+function Window:IsIconRail() return self.iconRail==true end
+function Page:IsPinned() return self.pinned==true end
+
+function Page:SetPinned(on)
+	if self:IsPinned()==(on==true) then return self end
+	local win=self.window
+	pin(self,on==true)
+	local target=self.pinned and win.pins or self.tabGroup
+	target.folded=false
+	win:_tabsChanged("Pinned",self)
+	if self.pinned then
+		win.pins.last=self
+		if #win.pins.pages==1 then move(win.nav,win.speed,{CanvasPosition=Vector2.zero})
+		else win:_revealTab(self,win.speed) end
+	elseif self==win.current then win:_revealCurrent(win.speed) end
+	return self
+end
+
+function Page:SetTabGroup(group)
+	local win=self.window
+	group=win:_tabGroup(group)
+	if self.tabGroup==group then return self end
+	changeGroup(self,group)
+	if self==win.current then group.folded=false end
+	win:_tabsChanged("Group",self)
+	return self
+end
+
+-- Reorder within the displayed list. Pins retain their position in the home group.
+local function relocate(page,group,at)
+	local win=page.window
+	if group.isPins then
+		pin(page,true,at)
+	else
+		if page.pinned then pin(page,false) end
+		changeGroup(page,group)
+		local all=ordered(group,true)
+		table.remove(all,table.find(all,page))
+		local index,visible=#all+1,0
+		for i,p in ipairs(all) do
+			if not p.pinned then
+				visible+=1
+				if visible==at then index=i break end
+			end
+		end
+		table.insert(all,index,page)
+		for i,p in ipairs(all) do p.options.Order=i end
+	end
+	group.folded=false
+	win:_tabsChanged("Move",page)
+end
+
+function Page:MoveTo(index)
+	local group=self.pinned and self.window.pins or self.tabGroup
+	local pages=ordered(group)
+	local to=math.clamp(math.floor(index),1,#pages)
+	if pages[to]~=self then
+		relocate(self,group,to)
+		self.window:_revealTab(self,self.window.speed)
+	end
+	return self
+end
+
+local function tabData(page)
+	local o=page.options
+	return {Title=page.title,Icon=o.Icon or false,Badge=o.Badge and tostring(o.Badge) or false,
+		Accent=o.Accent and o.Accent:ToHex() or false,Order=o.Order or false,
+		Group=page.tabGroup==page.window.ungrouped and "" or page.tabGroup.title}
+end
+
+local function equalLayout(a,b)
+	if type(a)~="table" or type(b)~="table" then return a==b end
+	for k,v in pairs(a) do if not equalLayout(v,b[k]) then return false end end
+	for k in pairs(b) do if a[k]==nil then return false end end
+	return true
+end
+
+function Window:GetTabLayout()
+	local data={Collapsed=self.navigation.Collapsed,Pages={},Pins={}}
+	for _,page in ipairs(self.pages) do
+		local live=tabData(page)
+		if not equalLayout(live,page.original) then data.Pages[page.tabId]=live end
+	end
+	for _,page in ipairs(self.pins.pages) do table.insert(data.Pins,page.tabId) end
+	return data
+end
+
+local function validateLayout(win,data)
+	assert(type(data)=="table" and type(data.Collapsed)=="boolean" and type(data.Pages)=="table" and type(data.Pins)=="table","Invalid tab layout")
+	local seen={}
+	for k,id in pairs(data.Pins) do
+		assert(type(k)=="number" and k%1==0 and k>=1 and k<=#data.Pins and win.byTabId[id] and not seen[id],"Invalid pin")
+		seen[id]=true
+	end
+	for id,v in pairs(data.Pages) do
+		assert(win.byTabId[id] and type(v)=="table" and type(v.Title)=="string" and plain(v.Title):find("%S"))
+		assert(v.Icon==false or type(v.Icon)=="string" or type(v.Icon)=="number")
+		assert(v.Badge==false or type(v.Badge)=="string")
+		assert(v.Accent==false or (type(v.Accent)=="string" and v.Accent:match("^%x%x%x%x%x%x$")))
+		assert(v.Order==false or (type(v.Order)=="number" and math.abs(v.Order)<math.huge))
+		assert(v.Group=="" or win.groupNames[v.Group],"Unknown tab group")
+	end
+	return data
+end
+
+function Window:SetTabLayout(data)
+	validateLayout(self,data)
+	self:_dismissPopup()
+	self.navigation.Collapsed=data.Collapsed
+	table.clear(self.pins.pages)
+	for _,page in ipairs(self.pages) do
+		local v=data.Pages[page.tabId] or page.original
+		local group=self.groupNames[v.Group] or self.ungrouped
+		changeGroup(page,group)
+		page.pinned=false
+		page:Configure({Title=v.Title,Icon=v.Icon,Badge=v.Badge,Order=v.Order,Accent=v.Accent and Color3.fromHex(v.Accent)},true)
+	end
+	for _,id in ipairs(data.Pins) do pin(self.byTabId[id],true) end
+	for _,g in ipairs(sections(self)) do g.folded=false end
+	self:_layout()
+	if self.navigation.Changed then self.navigation.Changed("Layout") end
+	return self
+end
+
+function Window:ResetTabLayout()
+	return self:SetTabLayout(self.initialLayout)
+end
+
+function Window:_bindTabLayout(flag)
+	self.initialLayout={Collapsed=self.navigation.Collapsed,Pages={},Pins={}}
+	if not flag then return end
+	assert(type(flag)=="string" and #flag>0 and not self.flags[flag],"Invalid tab layout flag")
+	local setting={layoutLabel="标签布局",default=self.initialLayout,tabLayout=true,equals=equalLayout}
+	local win=self
+	function setting:Get() return win:GetTabLayout() end
+	function setting:_normalize(data) return validateLayout(win,data) end
+	function setting:Set(data) win:SetTabLayout(data) end
+	self.flags[flag]=setting
+	table.insert(self.flagOrder,flag)
+end
+
+-- Changes in the editor are only applied on Save.
+local function editIconText(id)
+	if not id then return "" end
+	local name=tostring(id)
+	return name:match("^rbxassetid://(%d+)$") or name:match("^%d+$") or ""
+end
+
+function Page:Edit()
+	local win=self.window
+	if win.dead or #win.layers>0 or not win.navigation.Editable then return end
+	win:_dismiss()
+	local o=self.options
+	local glyph=o.Icon or false
+	local title,badge,asset,color,validation
+	return win:Dialog({Title="编辑标签",Icon="edit",Width=460,ContentHeight=258,ConfirmText="保存",
+		Render=function(body)
+			validation=text(body,"NameLabel","显示名称",px(5,0),u(.66,0,0,23),15,muted,bold)
+			text(body,"BadgeLabel","角标",u(.66,4,0,0),u(.34,-5,0,23),15,muted,bold)
+			title=win:_tabField(body,"TitleInput",px(4,26),u(.66,-10,0,39),self.title,"标签名称")
+			badge=win:_tabField(body,"BadgeInput",u(.66,3,0,26),u(.34,-9,0,39),o.Badge and tostring(o.Badge) or "","无")
+			text(body,"GlyphLabel","图标",px(5,77),u(.42,-5,0,27),15,muted,bold)
+			asset=win:_tabField(body,"ImageId",u(.42,1,0,74),u(.58,-7,0,32),editIconText(glyph),"或输入图片 ID")
+			local choices={"star","window","grid","compass","bell","cube","palette","spark","key","eye","chart","sliders","list","person","sound","stack","bookmark",false}
+			if glyph and editIconText(glyph)=="" and not table.find(choices,glyph) then choices[1]=glyph end
+			local icons={}
+			local function paintIcons()
+				for _,part in ipairs(icons) do
+					local on=part.id==glyph and asset.Text==""
+					part.b.BackgroundColor3=on and win.accent or white
+					part.tint(on and readable(win.accent) or muted)
+				end
+			end
+			for i,id in ipairs(choices) do
+				local b=button(body,"Icon"..i,u((i-1)%9/9,3,0,111+math.floor((i-1)/9)*37),u(1/9,-6,0,33),white,9)
+				local _,tint=icon(b,id or "minus",pct(.5,.5),18,muted)
+				table.insert(icons,{b=b,id=id,tint=tint})
+				b.Activated:Connect(function() glyph=id asset.Text="" paintIcons() end)
+			end
+			if editIconText(glyph)~="" then glyph=false end
+			asset:GetPropertyChangedSignal("Text"):Connect(paintIcons)
+			paintIcons()
+			text(body,"ColorLabel","强调色",px(5,188),u(.42,-5,0,27),15,muted,bold)
+			color=win:_tabField(body,"Hex",u(.42,1,0,185),u(.58,-7,0,32),o.Accent and "#"..o.Accent:ToHex():upper() or "","跟随主题或输入 HEX")
+			local colors={false,"235DF3","7047EB","AE35C5","DA2766","DC4232","C55708","008263","087CBD"}
+			local checks={}
+			local function paintColors()
+				local hex=color.Text:upper():gsub("^#","")
+				for i,check in ipairs(checks) do check.Visible=i~=1 and colors[i]==hex end
+			end
+			for i,code in ipairs(colors) do
+				local c=code and Color3.fromHex(code) or white
+				local b=button(body,"Swatch"..i,u((i-1)/9,4,0,222),u(1/9,-8,0,32),c,10)
+				checks[i]=icon(b,"check",pct(.5,.5),17,readable(c))
+				if i==1 then
+					local reset=icon(b,"reset",pct(.5,.5),16,win.accent)
+					reset.Name="Inherit"
+					stroke(b,line,.35)
+				end
+				b.Activated:Connect(function() color.Text=code and "#"..code or "" end)
+			end
+			color:GetPropertyChangedSignal("Text"):Connect(paintColors)
+			for _,field in ipairs({title,asset,color}) do
+				field:GetPropertyChangedSignal("Text"):Connect(function()
+					validation.Text,validation.TextColor3="显示名称",muted
+				end)
+			end
+			paintColors()
+		end,
+		Confirmed=function()
+			local function errorAt(message,field)
+				validation.Text,validation.TextColor3=message,Color3.fromHex("BD203F")
+				field:CaptureFocus()
+				return false
+			end
+			local id=asset.Text:match("^%s*(.-)%s*$"):gsub("^rbxassetid://","")
+			local code=color.Text:match("^%s*(.-)%s*$"):gsub("^#","")
+			if not plain(title.Text):find("%S") then return errorAt("请输入标签名称",title) end
+			if id~="" and (not id:match("^%d+$") or #id>20 or tonumber(id)==0) then return errorAt("请输入有效的图片 ID",asset) end
+			if code~="" and not code:match("^%x%x%x%x%x%x$") then return errorAt("请输入六位色值",color) end
+			self:Configure({Title=title.Text,Badge=badge.Text~="" and badge.Text or false,
+				Icon=id~="" and "rbxassetid://"..id or glyph,Accent=code~="" and Color3.fromHex(code) or false})
+		end})
+end
+
+function Window:_chooseTabGroup(page)
+	local items={}
+	for _,g in ipairs(sections(self)) do
+		if g.isPins then continue end
+		local current=g==page.tabGroup
+		table.insert(items,{Label=g.title,Icon=current and "check" or "stack",Disabled=current,
+			Activated=function()
+				page:SetTabGroup(g)
+				if page==self.current then self:_revealCurrent(self.speed) end
+			end})
+	end
+	self:Menu({Title="移至分组",Icon="stack",Items=items})
+end
+
+function Window:_tabMenu(page)
+	if self.dead or self.mini or #self.layers>0 then return end
+	self:_dismiss()
+	local o=self.navigation
+	local items={}
+	local function add(id,name,symbol,fn,disabled)
+		table.insert(items,{id=id,name=name,symbol=symbol,fn=fn,disabled=disabled})
+	end
+	if o.Pinnable then
+		add("Pin",page.pinned and "取消置顶" or "置顶标签","pin",function() page:SetPinned(not page.pinned) end)
+	end
+	if o.Editable then add("Edit","编辑名称、图标和颜色","edit",function() page:Edit() end) end
+	if o.Reorderable then
+		if #self.tabGroups>0 then add("MoveGroup","移至分组","stack",function() self:_chooseTabGroup(page) end) end
+		local pages=ordered(page.pinned and self.pins or page.tabGroup)
+		local i=table.find(pages,page)
+		add("Earlier","向前移动","left",function() page:MoveTo(i-1) end,i==1)
+		add("Later","向后移动","right",function() page:MoveTo(i+1) end,i==#pages)
+	end
+	if #items==0 then return end
+	local shield=button(self.safe,"TabMenu",px(0,0),full,ink)
+	self.popup=shield
+	shield.BackgroundTransparency,shield.ZIndex=.92,24
+	shield.Activated:Connect(function() self:_dismissPopup() end)
+	local height=46+43*#items
+	local scale=math.min(self.scale.Scale,self.safe.AbsoluteSize.Y/(height+16))
+	local bounds=self.safe.AbsoluteSize/scale
+	local width=math.min(246,bounds.X-16)
+	local origin=(page.nav.AbsolutePosition-self.safe.AbsolutePosition)/scale
+	local extent=page.nav.AbsoluteSize/scale
+	local x=origin.X+extent.X/2-width/2
+	local y=origin.Y+extent.Y+5
+	if self.sidebar then
+		x=self.navigation.Position=="Right" and origin.X-width-8 or origin.X+extent.X+8
+		y=origin.Y
+	elseif y+height>bounds.Y then y=origin.Y-height-5 end
+	x=math.clamp(x,8,math.max(8,bounds.X-width-8))
+	y=math.clamp(y,8,math.max(8,bounds.Y-height-8))
+	local menu=box(shield,"Panel",px(x*scale,y*scale),px(width,height),glass,16)
+	menu.Active=true
+	new("UIScale",menu,{Scale=scale})
+	stroke(menu,white,.12,1.3)
+	text(menu,"Title",page.title,px(16,0),u(1,-30,0,40),16,ink,bold)
+	for i,item in ipairs(items) do
+		local b=button(menu,item.id,px(7,40+(i-1)*43),u(1,-14,0,40),white,10)
+		local c=item.disabled and line or muted
+		icon(b,item.symbol,u(0,22,.5,0),18,item.disabled and line or self.accent)
+		text(b,"Label",item.name,px(42,0),u(1,-50,1,0),16,c,medium)
+		b.Interactable=not item.disabled
+		if not item.disabled then
+			hover(b,.5)
+			b.Activated:Connect(function()
+				if self.popup~=shield then return end
+				self:_dismissPopup()
+				item.fn()
+			end)
+		end
+	end
+end
+
+function Window:_hideTabHint()
+	self.hintPage=nil
+	if self.tabHint then self.tabHint.Visible=false end
+end
+
+function Window:_showTabHint(page)
+	if not self.iconRail or not self.navigation.Tooltips or inputService.PreferredInput==Enum.PreferredInput.Touch then return end
+	if self.tipSession then self:HideTooltip(true) end
+	self.hintPage=page
+	task.delay(.14,function()
+		if self.dead or self.hintPage~=page or self.tabGesture or self.popup or #self.layers>0 or not self.iconRail then return end
+		local b=page.nav
+		local scale=self.scale.Scale
+		local bounds=self.safe.AbsoluteSize/scale
+		local pos=(b.AbsolutePosition-self.safe.AbsolutePosition)/scale
+		local size=b.AbsoluteSize/scale
+		local label=(self.grouped and plain(page.tabGroup.title).."  /  " or "")..plain(page.title)
+		if page.pinned then label="置顶  ·  "..label end
+		local w=math.min(300,captionWidth(label,16)+28)
+		local x=self.navigation.Position=="Right" and pos.X-w-12 or pos.X+size.X+12
+		local tip=self.tabHint
+		tip.Size=px(w,36)
+		tip.Position=px(math.clamp(x,4,bounds.X-w-4)*scale,(pos.Y+size.Y/2-18)*scale)
+		tip.UIScale.Scale=scale
+		tip.Title.Text=label
+		tip.Visible=true
+	end)
+end
+
+-- A tap selects, a swipe scrolls. Touch reorder only starts after a stationary hold.
+function Window:_stopTabGesture(commit)
+	local g=self.tabGesture
+	if not g then return end
+	self.tabGesture=nil
+	for _,signal in ipairs(g.signals) do signal:Disconnect() end
+	if g.ghost then g.ghost:Destroy() end
+	if g.marker then g.marker:Destroy() end
+	if self.dead then return end
+	if g.armed then self.nav.ScrollingEnabled=g.scrolling end
+	if g.armed or g.moved then
+		self.suppressTab=g.input
+		task.defer(function() if self.suppressTab==g.input then self.suppressTab=nil end end)
+		self.skipClick=g.page
+		task.delay(.15,function() if self.skipClick==g.page then self.skipClick=nil end end)
+	end
+	if not commit then return end
+	if g.drag and g.target then
+		local bucket=g.page.pinned and self.pins or g.page.tabGroup
+		local old=table.find(ordered(bucket),g.page)
+		if g.target~=bucket or old~=g.slot then
+			relocate(g.page,g.target,g.slot)
+			if g.page==self.current then self:_revealCurrent(self.speed) end
+		end
+	elseif g.touch and g.armed and not g.moved then
+		self:_tabMenu(g.page)
+	end
+end
+
+function Window:_dragTab(g,dt)
+	local nav=self.nav
+	local scale=self.scale.Scale
+	local pos=g.point-nav.AbsolutePosition
+	local bounds=nav.AbsoluteWindowSize
+	local vertical=self.sidebar
+	local axis=vertical and pos.Y or pos.X
+	local length=vertical and bounds.Y or bounds.X
+	local width=vertical and bounds.X or bounds.Y
+	local across=vertical and pos.X or pos.Y
+	local inside=across>=-24 and across<=width+24 and axis>=-24 and axis<=length+24
+	local localPoint=g.point-self.safe.AbsolutePosition
+	local space=self.safe.AbsoluteSize
+	g.ghost.Position=px(math.clamp(localPoint.X-76*scale,4,space.X-156*scale),math.clamp(localPoint.Y-(g.touch and 62 or 48)*scale,4,space.Y-42*scale))
+	g.target=nil
+	g.marker.Visible=false
+	if not inside or not g.drag then return end
+	local edge=math.min(30,length*.19)
+	local speed=math.clamp((axis-(length-edge))/edge,0,1)-math.clamp((edge-axis)/edge,0,1)
+	if speed~=0 and dt>0 then
+		local scroll=vertical and nav.CanvasPosition.Y or nav.CanvasPosition.X
+		local total=vertical and nav.AbsoluteCanvasSize.Y or nav.AbsoluteCanvasSize.X
+		scroll=math.clamp(scroll+speed*dt*460,0,math.max(0,total-length))
+		nav.CanvasPosition=vertical and Vector2.new(0,scroll) or Vector2.new(scroll,0)
+	end
+	local point=(axis+(vertical and nav.CanvasPosition.Y or nav.CanvasPosition.X))/scale
+	local hit,dist
+	for _,p in ipairs(self.pages) do
+		if not p.nav.Visible then continue end
+		local b=p.nav
+		local mid=vertical and b.Position.Y.Offset+b.Size.Y.Offset/2 or b.Position.X.Offset+b.Size.X.Offset/2
+		local d=math.abs(point-mid)
+		if not dist or d<dist then hit,dist=p,d end
+	end
+	if not hit then return end
+	local group=hit.pinned and self.pins or hit.tabGroup
+	local source=g.page.pinned and self.pins or g.page.tabGroup
+	if group.isPins~=source.isPins and (group.isPins or source.isPins) and not self.navigation.Pinnable then return end
+	local b=hit.nav
+	local start=vertical and b.Position.Y.Offset or b.Position.X.Offset
+	local step=vertical and b.Size.Y.Offset or b.Size.X.Offset
+	local after=point>start+step/2
+	local pages=ordered(group)
+	local i=table.find(pages,hit)
+	local from=table.find(pages,g.page)
+	if from and math.abs(point-start-step/2)<step*.25 then after=i>from end
+	local slot=i+(after and 1 or 0)
+	if from and from<slot then slot-=1 end
+	g.target,g.slot=group,slot
+	local anchor=after and start+step+1 or start-2
+	g.marker.Position=vertical and px(5,anchor) or px(anchor,4)
+	g.marker.Size=vertical and u(1,-12,0,3) or u(0,3,1,-8)
+	g.marker.Visible=true
+	if group~=source then
+		g.ghost.Title.Text=group.isPins and "置顶标签" or "移到 "..plain(group.title)
+	else g.ghost.Title.Text=plain(g.page.title) end
+end
+
+function Window:_startTabGesture(page,input)
+	local kind=input.UserInputType
+	if kind==Enum.UserInputType.MouseButton2 then self:_tabMenu(page) return end
+	local touch=kind==Enum.UserInputType.Touch
+	if not touch and kind~=Enum.UserInputType.MouseButton1 then return end
+	if self.tabGesture or self.dead or self.popup or #self.layers>0 then return end
+	self:_hideTabHint()
+	self.skipClick=nil
+	if not self.navigation.Reorderable and not (touch and (self.navigation.Editable or self.navigation.Pinnable)) then return end
+	local pos=Vector2.new(input.Position.X,input.Position.Y)
+	local g={input=input,page=page,touch=touch,start=pos,point=pos,signals={}}
+	self.tabGesture=g
+	local function connect(signal,fn) table.insert(g.signals,signal:Connect(fn)) end
+	local function arm()
+		if self.tabGesture~=g or self.dead or g.armed then return end
+		g.armed=true
+		g.scrolling=self.nav.ScrollingEnabled
+		self.nav.ScrollingEnabled=false
+		move(self.nav,0,{CanvasPosition=self.nav.CanvasPosition})
+		local ghost=box(self.safe,"TabDrag",px(0,0),px(152,38),ink,12)
+		ghost.ZIndex=41
+		new("UIScale",ghost,{Scale=self.scale.Scale})
+		icon(ghost,"grip",px(18,19),16,white)
+		local title=text(ghost,"Title",plain(page.title),px(34,0),u(1,-39,1,0),16,white,bold)
+		title.RichText=false
+		g.ghost=ghost
+		g.marker=box(self.nav,"DropMarker",px(0,0),px(0,0),self.accent,2)
+		g.marker.ZIndex=5
+		connect(frames.RenderStepped,function(dt)
+			if self.tabGesture==g then self:_dragTab(g,dt) end
+		end)
+		self:_dragTab(g,0)
+	end
+	if touch then task.delay(.38,arm) end
+	local function update(io)
+		g.point=Vector2.new(io.Position.X,io.Position.Y)
+		if (g.point-g.start).Magnitude<(touch and 10 or 6) then return end
+		g.moved=true
+		if touch and not g.armed then self:_stopTabGesture(false) return end
+		if not self.navigation.Reorderable then return end
+		g.drag=true
+		arm()
+		self:_dragTab(g,0)
+	end
+	connect(inputService.InputChanged,function(io)
+		if (touch and input==io) or (not touch and io.UserInputType==Enum.UserInputType.MouseMovement) then update(io) end
+	end)
+	connect(inputService.InputEnded,function(io)
+		if (touch and input==io) or (not touch and io.UserInputType==kind) then
+			if g.drag then update(io) end
+			self:_stopTabGesture(io.UserInputState~=Enum.UserInputState.Cancel)
+		end
+	end)
+	connect(inputService.InputBegan,function(io)
+		if io.KeyCode==Enum.KeyCode.Escape or (io.UserInputType==Enum.UserInputType.Touch and io~=input) then self:_stopTabGesture(false) end
+	end)
+	connect(inputService.WindowFocusReleased,function() self:_stopTabGesture(false) end)
+end
+
+local function navOptions(previous,opts)
+	local value=table.clone(previous or {Position="Auto",Style="Solid",Height=40,Width=177,Radius=11,Gap=4,FontSize=18,IconSize=19,Icons=true,Badges=true,
+		Collapsed=false,CompactWidth=56,Tooltips=true,Reorderable=true,Pinnable=true,Editable=true})
+	for k,v in pairs(opts or {}) do value[k]=v end
+	assert(table.find({"Auto","Top","Left","Right","Bottom"},value.Position),"Invalid navigation position")
+	assert(table.find({"Solid","Soft","Line"},value.Style),"Invalid tab style")
+	value.Height=math.clamp(value.Height,34,56)
+	value.CompactWidth=math.clamp(value.CompactWidth,52,80)
+	value.Gap=math.clamp(value.Gap,0,12)
+	value.Width=math.clamp(value.Width,146,264)
+	value.Radius=math.clamp(value.Radius,0,value.Height/2)
+	value.FontSize=math.clamp(value.FontSize,14,22)
+	value.IconSize=math.clamp(value.IconSize,14,24)
+	return value
+end
+
+function Window:_initTabs(config)
+	self.navigation=navOptions(nil,config)
+	self.tabGroups={}
+	self.ungrouped=newGroup(self,"未分组")
+	self.pins=newGroup(self,"置顶")
+	self.pins.isPins=true
+	self.byTabId,self.groupNames={},{}
+	self:_bindTabLayout(self.navigation.LayoutFlag)
+	local toggle=button(self.title,"ToggleSidebar",u(0,134,.5,-18),px(36,36),white,11)
+	toggle.BackgroundTransparency,toggle.ZIndex=.42,3
+	self.sidebarToggle=toggle
+	hover(toggle,.04)
+	icon(toggle,"panel",pct(.5,.5),20,muted)
+	toggle.Activated:Connect(function() self:SetSidebarCollapsed(not self.navigation.Collapsed) end)
+	local tip=box(self.safe,"TabHint",px(0,0),px(0,36),ink,10)
+	tip.Visible,tip.ZIndex=false,35
+	new("UIScale",tip,{Scale=1})
+	text(tip,"Title","",px(10,0),u(1,-20,1,0),16,white,medium,Enum.TextXAlignment.Center).RichText=false
+	self.tabHint=tip
+	self.nav:GetPropertyChangedSignal("CanvasPosition"):Connect(function() self:_hideTabHint() end)
+
+	local overview=button(self.title,"Overview",px(0,0),px(0,36),white,10)
+	self.overview=overview
+	overview.Visible,overview.BackgroundTransparency,overview.ZIndex=false,1,3
+	icon(overview,"down",u(1,-13,.5,0),16,muted)
+	hover(overview,.7)
+	overview.Activated:Connect(function() self:ShowTabs() end)
+	local b=self.allTabs
+	local stack,tint=icon(b,"stack",u(0,19,.5,0),18,muted)
+	stack.Name="Stack"
+	text(b,"GroupName","",px(34,0),u(1,-55,1,0),17,ink,bold)
+	self:_bind(function(c) tint(c:Lerp(ink,.3)) end)
+end
+
+function Window:SetNavigation(opts)
+	self:_stopTabGesture(false)
+	self.navigation=navOptions(self.navigation,opts)
+	self:_layout()
+	return self
+end
+
+function Window:_navSpace(size)
+	local pos=self.navigation.Position
+	if pos=="Left" or pos=="Right" then return true end
+	return pos=="Auto" and #self.pages>=14 and size.X>=880 and size.Y>=320
+end
+
+local function tabColor(page)
+	return page.options.Accent or page.window.accent
+end
+
+function Window:_styleTab(page)
+	local o=self.navigation
+	local b=page.nav
+	local size=b.Size.X.Offset
+	local badge=b.Badge
+	local glyph=page.glyph
+	b.Label.Visible=not self.iconRail
+	b.Pin.Visible=page.pinned and not self.sidebar
+	b.Fallback.Visible=self.iconRail and not glyph
+	if self.iconRail then
+		if glyph then
+			glyph.Visible=true
+			glyph.Position=pct(.5,.5)
+			local size=math.clamp(o.IconSize+2,18,math.min(o.Height-8,o.CompactWidth-20))
+			if glyph:IsA("Frame") then glyph.Scale.Scale=size/20 else glyph.Size=px(size,size) end
+		end
+		b.Badge.Visible=false
+		b.UICorner.CornerRadius=UDim.new(0,math.min(o.Radius,12))
+		page.paint(true)
+		return
+	end
+	local badgeWidth=o.Badges and badge.Text~="" and math.clamp(captionWidth(badge.Text,13)+14,22,54) or 0
+	local iconWidth=glyph and o.Icons and o.IconSize+7 or 0
+	if size-iconWidth-badgeWidth<math.min(captionWidth(page.title,o.FontSize),52)+17 then badgeWidth=0 end
+	local pinWidth=b.Pin.Visible and 16 or 0
+	if pinWidth>0 then badgeWidth=0 end
+	local space=pinWidth+(badgeWidth>0 and badgeWidth+7 or 0)
+	local desired=captionWidth(page.title,o.FontSize)
+	local left=self.sidebar and 12 or math.max(6,math.floor((size-desired-iconWidth-space)/2))
+	local right=self.sidebar and 10 or left
+	local width=math.max(1,size-left-right-iconWidth-space)
+	if glyph then
+		glyph.Visible=iconWidth>0
+		if glyph:IsA("Frame") then glyph.Scale.Scale=o.IconSize/20 else glyph.Size=px(o.IconSize,o.IconSize) end
+		glyph.Position=u(0,left+o.IconSize/2,.5,0)
+	end
+	b.Badge.Visible=badgeWidth>0
+	b.Pin.Position=u(1,-right-6,.5,0)
+	b.Badge.Position=u(1,-right-badgeWidth,.5,-10)
+	b.Badge.Size=px(badgeWidth,20)
+	b.Label.TextXAlignment=self.sidebar and Enum.TextXAlignment.Left or Enum.TextXAlignment.Center
+	b.Label.Position=px(left+iconWidth,0)
+	b.Label.Size=u(0,width,1,0)
+	b.Label.TextSize=o.FontSize
+	b.UICorner.CornerRadius=UDim.new(0,o.Radius)
+	page.paint(true)
+end
+
+function Page:Configure(changes,quiet)
+	local opts=table.clone(self.options)
+	for k,v in pairs(changes) do opts[k]=v end
+	assert(type(opts.Title)=="string" and plain(opts.Title):find("%S"),"Tab title required")
+	assert(not opts.Accent or typeof(opts.Accent)=="Color3","Expected Color3 accent")
+	assert(not opts.Order or type(opts.Order)=="number","Expected numeric tab order")
+	self.title=opts.Title
+	self.options=opts
+	local b=self.nav
+	b.Label.Text=self.title
+	b.Badge.Text=opts.Badge and tostring(opts.Badge) or ""
+	if changes.Icon~=nil or not self.ready then
+		if self.glyph then self.glyph:Destroy() end
+		self.glyph,self.tint=nil,nil
+		if opts.Icon then
+			self.glyph,self.tint=icon(b,opts.Icon,pct(0,.5),20,muted)
+			if self.glyph:IsA("Frame") then
+				new("UIScale",self.glyph,{Name="Scale",Scale=1})
+			end
+		end
+	end
+	if self.ready and not quiet then
+		if changes.Pinned~=nil then self:SetPinned(changes.Pinned) end
+		self.window:_tabsChanged("Edit",self)
+	end
+	return self
+end
+
+function Page:SetIcon(v) return self:Configure({Icon=v or false}) end
+function Page:SetBadge(v) return self:Configure({Badge=v or false}) end
+function Page:SetTitle(v) return self:Configure({Title=v}) end
+function Page:SetOrder(v) return self:Configure({Order=v or false}) end
+
+function Window:Tab(title,group,opts)
+	if type(title)=="table" then
+		opts=title
+		title,group=opts.Title,group or opts.Group
+	elseif type(group)=="table" and getmetatable(group)~=TabGroup then
+		opts=group
+		group=opts.Group
+	end
+	group=self:_tabGroup(group)
+	local page=setmetatable({window=self,tabGroup=group,items={},width=696,index=#self.pages+1,options={Title=title}},Page)
+	page.tabId=opts and opts.Id or tostring(page.index)
+	assert(type(page.tabId)=="string" and page.tabId~="" and not self.byTabId[page.tabId],"Duplicate or invalid tab Id")
+	page.body=scroll(self.deck,"Page"..page.index)
+	page.body.Visible=false
+	local b=button(self.nav,"Tab"..page.index,px(0,0),px(100,36),white,12)
+	page.nav=b
+	b.BackgroundTransparency=1
+	local lbl=text(b,"Label",title,px(0,0),full,typeSize.tab,muted,medium,Enum.TextXAlignment.Center)
+	local badge=text(b,"Badge","",px(0,0),px(0,20),13,ink,bold,Enum.TextXAlignment.Center)
+	badge.BackgroundTransparency=0
+	corner(badge,7)
+	local fallback,fallbackTint=icon(b,"window",pct(.5,.5),20,muted)
+	fallback.Name,fallback.Visible="Fallback",false
+	local marker,pinTint=icon(b,"pin",pct(.5,.5),14,muted)
+	marker.Name,marker.Visible,marker.Rotation="Pin",false,28
+	local over=false
+	local function paint(instant)
+		local selected=self.current==page
+		local color=tabColor(page)
+		local on=selected and self.navigation.Style=="Solid"
+		local fg=on and color or (selected and color:Lerp(ink,.25) or muted)
+		local t=instant==true and 0 or self.speed
+		move(lbl,t,{TextColor3=fg})
+		lbl.Font=selected and bold or medium
+		move(b,t,{BackgroundTransparency=not selected and over and .42 or 1})
+		if page.tint then page.tint(fg) end
+		if fallback.Visible then fallbackTint(fg) end
+		if marker.Visible then pinTint(fg) end
+		badge.BackgroundColor3=on and white or color:Lerp(white,.87)
+		badge.TextColor3=color:Lerp(ink,.26)
+	end
+	page.paint=paint
+	page:Configure(opts or {})
+	page.ready=true
+	self.byTabId[page.tabId]=page
+	page.original=tabData(page)
+	if page.options.Pinned then
+		pin(page,true)
+		table.insert(self.initialLayout.Pins,page.tabId)
+	end
+	b.MouseEnter:Connect(function() over=true paint() self:_showTabHint(page) end)
+	b.MouseLeave:Connect(function() over=false paint() if self.hintPage==page then self:_hideTabHint() end end)
+	b.InputBegan:Connect(function(input) self:_startTabGesture(page,input) end)
+	b.Activated:Connect(function(input)
+		local g=self.tabGesture
+		if self.skipClick==page or (input and input==self.suppressTab) or (g and (g.armed or g.moved)) or self.popup then return end
+		page:Select()
+	end)
+	table.insert(self.pages,page)
+	table.insert(group.pages,page)
+	self:_bind(paint)
+	self:_layout()
+	if not self.current then page:Select() end
+	return page
+end
+
+function Window:_selection(t)
+	local page=self.current
+	if not page then return end
+	local b=page.nav
+	self.thumb.Visible=b.Visible and not self.mini
+	local o=self.navigation
+	local pos,size=b.Position,b.Size
+	local color=tabColor(page)
+	if o.Style=="Line" then
+		if self.sidebar then
+			pos+=px(0,6)
+			size=px(4,o.Height-12)
+		else
+			pos+=px(6,o.Height-3)
+			size=px(math.max(1,size.X.Offset-12),3)
+		end
+	elseif o.Style=="Soft" then color=color:Lerp(white,.82) end
+	self.thumb.UICorner.CornerRadius=UDim.new(0,o.Style=="Line" and 2 or o.Radius)
+	if not self.thumbGradient then
+		local grad=Instance.new("UIGradient")
+		grad.Rotation=0
+		grad.Color=ColorSequence.new({
+			ColorSequenceKeypoint.new(0,hex("1A1813")),
+			ColorSequenceKeypoint.new(0.40,hex("1A1813")),
+			ColorSequenceKeypoint.new(0.50,hex("E6CF9E")),
+			ColorSequenceKeypoint.new(0.60,hex("1A1813")),
+			ColorSequenceKeypoint.new(1,hex("1A1813")),
+		})
+		grad.Parent=self.thumb
+		self.thumbGradient=grad
+		task.spawn(function()
+			while grad.Parent do
+				local ph=(os.clock()%2.6)/2.6
+				grad.Offset=Vector2.new(ph*2-1,0)
+				task.wait(0.03)
+			end
+		end)
+	end
+	move(self.thumb,t,{Position=pos,Size=size,BackgroundColor3=hex("1A1813")})
+end
+
+function Window:_revealCurrent(duration)
+	if self.mini or not self.current or not self.tabWidth or self.arrangingTabs then return end
+	local t=duration or 0
+	self:_selection(t)
+	self:_revealTab(self.current,t)
+end
+
+function Window:_revealTab(page,t)
+	if self.mini or not self.tabWidth then return end
+	local b=page.nav
+	if not b.Visible then return end
+	local nav=self.nav
+	local scale=self.scale.Scale
+	if self.sidebar then
+		local height=nav.AbsoluteWindowSize.Y
+		local at=b.Position.Y.Offset*scale
+		local to=nav.CanvasPosition.Y
+		if at<to then to=at-38*scale
+		elseif at+b.Size.Y.Offset*scale>to+height then to=at+(b.Size.Y.Offset+6)*scale-height end
+		move(nav,t,{CanvasPosition=Vector2.new(0,math.clamp(to,0,math.max(0,nav.AbsoluteCanvasSize.Y-height)))})
+	else
+		local width=nav.AbsoluteWindowSize.X
+		local index=table.find(self.visibleTabs,page)
+		if not index then return end
+		local first=math.clamp(index-1-math.floor((self.visibleCount-1)/2),0,math.max(0,#self.visibleTabs-self.visibleCount))
+		local x=math.min(first*self.tabWidth*scale,math.max(0,nav.AbsoluteCanvasSize.X-width))
+		move(nav,t,{CanvasPosition=Vector2.new(math.round(x),0)})
+	end
+end
+
+function Window:_stepTab(delta)
+	if not self.current then return end
+	local pages=stripPages(self,self.current.tabGroup)
+	local i=table.find(pages,self.current)
+	pages[(i-1+delta)%#pages+1]:Select()
+end
+
+function Window:SelectTab(index)
+	local page=assert(self.pages[index],"Unknown tab")
+	page:Select()
+	return page
+end
+
+function Window:ShowTabs()
+	self:_dismiss()
+	local count=#self.pages
+	if count==0 then return end
+	local scale=self.scale.Scale
+	local size=self.safe.AbsoluteSize/scale
+	local w=math.min(494,size.X-24)
+	local rows,height={},0
+	local grouped=self.grouped or #self.pins.pages>0
+	local function section(group)
+		local pages=ordered(group)
+		local count=#pages
+		if count==0 then return end
+		local cols=size.X>=580 and 3 or 2
+		if grouped then
+			-- Fit up to three short titles, then balance the rows within this group.
+			local need=108
+			for _,page in ipairs(pages) do
+				need=math.max(need,captionWidth(page.title,17)+58)
+			end
+			local capacity=math.clamp(math.floor((w-26)/need),1,3)
+			cols=math.ceil(count/math.ceil(count/capacity))
+			if height>0 then height+=10 end
+		end
+		table.insert(rows,{group=group,y=height,cols=cols,pages=pages})
+		height+=(grouped and 40 or 0)+math.ceil(count/cols)*52
+	end
+	for _,group in ipairs(sections(self)) do section(group) end
+	local h=math.min(78+height,size.Y-24,self.stacked and 718 or 490)
+	local shield=button(self.safe,"TabPicker",px(0,0),full,ink)
+	self.popup=shield
+	shield.BackgroundTransparency,shield.ZIndex=1,20
+	box(shield,"Shade",px(-200,-200),u(1,400,1,400),black).BackgroundTransparency=.78
+	shield.Activated:Connect(function() self:_dismiss() end)
+	local sheet=box(shield,"Panel",pct(.5,.5),px(w,h),glass,20)
+	sheet.AnchorPoint=center
+	sheet.Active=true
+	stroke(sheet,white,0,1.5)
+	local zoom=new("UIScale",sheet,{Scale=scale*.95})
+	move(zoom,self.speed,{Scale=scale},Enum.EasingStyle.Back)
+	sheet.Position=u(.5,0,.5,14)
+	move(sheet,self.speed,{Position=pct(.5,.5)})
+	text(sheet,"Title","全部标签",px(21,0),px(130,60),21,ink,bold)
+	local status=grouped and string.format("%d 组  ·  %d 页",#rows,count) or string.format("%02d  /  %02d",self.current.index,count)
+	text(sheet,"Count",status,u(1,-192,0,0),px(124,60),16,subtle,bold,Enum.TextXAlignment.Right)
+	local close=button(sheet,"Close",u(1,-51,0,13),px(34,34),white,17)
+	icon(close,"close",pct(.5,.5),16,muted)
+	close.Activated:Connect(function() self:_dismiss() end)
+	local list=scroll(sheet,"List")
+	list.Size,list.Position=u(1,-26,1,-70),px(13,58)
+	local focus=0
+	for n,row in ipairs(rows) do
+		local section,y,cols=row.group,row.y,row.cols
+		local cell=(w-26)/cols
+		if grouped then
+			local selected=section==(self.current.pinned and self.pins or self.current.tabGroup)
+			local tint=selected and self.accent:Lerp(ink,.3) or muted
+			local heading=button(list,"Group"..n,px(4,y),u(1,-8,0,40),white,10)
+			heading.BackgroundTransparency=1
+			hover(heading,.42)
+			icon(heading,section.isPins and "pin" or "stack",u(0,15,.5,0),17,tint)
+			text(heading,"Title",section.title,px(31,0),u(1,-97,1,0),18,tint,bold)
+			text(heading,"Count",#row.pages.." 页",u(1,-67,0,0),u(0,44,1,0),14,subtle,medium,Enum.TextXAlignment.Right)
+			icon(heading,"right",u(1,-10,.5,0),14,subtle)
+			heading.Activated:Connect(function()
+				local last=section.last
+				if not last or not table.find(row.pages,last) then last=row.pages[1] end
+				last:Select()
+			end)
+			y+=40
+		end
+		for j,page in ipairs(row.pages) do
+			local active=page==self.current
+			local rowY=y+math.floor((j-1)/cols)*52
+			if active then focus=rowY end
+			local at=px((j-1)%cols*cell+4,rowY+4)
+			local accent=tabColor(page)
+			local fg=active and readable(accent) or ink
+			local b=button(list,"Item"..page.index,at,px(cell-8,44),active and accent or white,12)
+			stroke(b,active and accent or line,active and 0 or .52)
+			if self.navigation.Icons and page.options.Icon then
+				icon(b,page.options.Icon,px(22,22),19,active and fg or accent)
+			else
+				text(b,"Index",string.format("%02d",page.index),px(12,0),u(0,25,1,0),14,active and fg or subtle,bold)
+			end
+			text(b,"Title",page.title,px(39,0),u(1,-45,1,0),17,fg,active and bold or medium)
+			b.Activated:Connect(function() page:Select() end)
+		end
+	end
+	list.CanvasSize=px(0,height+4)
+	list.CanvasPosition=Vector2.new(0,math.max(0,(focus-(h-124)/2)*scale))
+end
+
+function Window:_sectionHeader(group,y,width)
+	local b=group.header
+	if not b then
+		b=button(self.nav,"TabGroup",px(0,y),px(width,36),white,9)
+		group.header=b
+		b.BackgroundTransparency=1
+		hover(b,.54)
+		if group.isPins then icon(b,"pin",px(19,18),16,self.accent).Name="Pin" end
+		text(b,"Title",group.title,px(group.isPins and 36 or 11,0),u(1,group.isPins and -92 or -66,1,0),15,group.isPins and self.accent or subtle,bold)
+		text(b,"Count","",u(1,-51,0,0),u(0,22,1,0),14,subtle,medium,Enum.TextXAlignment.Right)
+		icon(b,"down",u(1,-15,.5,0),14,subtle)
+		b.Activated:Connect(function()
+			group.folded=not group.folded
+			self:_layoutTabs(true)
+		end)
+	end
+	b.Visible=true
+	b.Position=px(5,y)
+	b.Size=px(width,36)
+	b.Count.Text=tostring(#group.pages)
+	move(b.Icon,self.speed,{Rotation=group.folded and -90 or 0})
+end
+
+function Window:_sideTabs()
+	local nav,pad,o=self.nav,self.navPad,self.navigation
+	local width=self.rail-10
+	local h=math.max(1,self.height-self.navHead-8)
+	local x=o.Position=="Right" and self.width-pad-width or pad
+	nav.Position=px(x+width/2,self.navHead+h/2)
+	nav.Size=px(width,h)
+	nav.ScrollingDirection=Enum.ScrollingDirection.Y
+	nav.ScrollBarThickness=self.iconRail and 0 or 3
+	nav.ScrollBarImageTransparency=.52
+	nav.ScrollingEnabled=true
+	nav.BackgroundColor3=white
+	nav.BackgroundTransparency=.38
+	self.prevTab.Visible,self.nextTab.Visible,self.allTabs.Visible=false,false,false
+	local y=6
+	for _,group in ipairs(sections(self)) do
+		local pages=ordered(group)
+		if #pages==0 then continue end
+		if self.iconRail then
+			if y>6 then
+				if not group.rule then
+					group.rule=box(nav,"Divider",px(10,y),px(1,1),line,1)
+					group.rule.BackgroundTransparency=.28
+				end
+				group.rule.Visible=true
+				group.rule.Position=px(11,y+3)
+				group.rule.Size=px(width-22,1)
+				y+=10
+			end
+		elseif self.grouped or #self.pins.pages>0 then
+			if y>6 then y+=4 end
+			self:_sectionHeader(group,y,width-12)
+			group.header.Count.Text=tostring(#pages)
+			y+=38
+		end
+		for _,page in ipairs(pages) do
+			local b=page.nav
+			b.Visible=self.iconRail or not group.folded or (not self.grouped and #self.pins.pages==0)
+			if b.Visible then
+				b.Position,b.Size=px(6,y),px(width-(self.iconRail and 12 or 14),o.Height)
+				self:_styleTab(page)
+				y+=o.Height+o.Gap
+			end
+		end
+	end
+	nav.CanvasSize=px(0,y+5)
+	self.tabWidth,self.visibleCount=width,math.floor(h/(o.Height+o.Gap))
+end
+
+function Window:_layoutTabs(keepScroll)
+	self:_hideTabHint()
+	self.sidebarToggle.Visible=self.sidebar and not self.forcedRail and not self.mini
+	self.brand.Visible=true
+	self.grouped=#self.ungrouped.pages<#self.pages
+	if self.mini then
+		self.nav.Visible,self.prevTab.Visible,self.nextTab.Visible,self.allTabs.Visible=false,false,false,false
+		self.path.Visible,self.overview.Visible=false,false
+		return
+	end
+	if not self.tabSpace then return end
+	self.arrangingTabs=true
+	self.nav.Visible=true
+	for _,g in ipairs(sections(self)) do
+		if g.header then g.header.Visible=false end
+		if g.rule then g.rule.Visible=false end
+	end
+	local first=self.current or self.pages[1]
+	local group=first and first.tabGroup or self.ungrouped
+	self.visibleTabs=stripPages(self,group)
+	self.path.Visible,self.overview.Visible=self.sidebar,self.sidebar
+	local wideSearch=self.sidebar and self.width>=690
+	self.searchButton.Caption.Visible=wideSearch
+	self.searchButton.Position=u(1,wideSearch and -210 or -117,.5,0)
+	self.searchButton.Size=px(wideSearch and 210 or 36,36)
+	self.searchButton.Icon.Position=wideSearch and u(0,19,.5,0) or pct(.5,.5)
+	self.dragArea.Size=u(1,wideSearch and -321 or -137,1,0)
+	if self.sidebar then
+		local headWidth=math.max(184,self.rail)
+		if self.forcedRail then
+			self.brand.Visible=self.width>=354
+			headWidth=self.brand.Visible and 135 or 51
+		end
+		self.brand.Size=u(0,self.forcedRail and 74 or headWidth-108,1,0)
+		self.sidebarToggle.Position=u(0,headWidth-48,.5,-18)
+		local flip=(self.iconRail~=(self.navigation.Position=="Right"))
+		move(self.sidebarToggle.Icon,self.speed,{Rotation=flip and 180 or 0})
+		local path=self.grouped and self.width>=555 and group.title.."   /   " or ""
+		self.path.Text=path..(first and first.title or "")
+		self.path.Position=px(headWidth+self.navPad+6,0)
+		local pathWidth=math.clamp(self.width-headWidth-(wideSearch and 370 or 175)-self.navPad,0,captionWidth(self.path.Text,18)+6)
+		self.path.Visible=pathWidth>0
+		self.path.Size=u(0,pathWidth,1,0)
+		self.overview.Position=u(0,headWidth+self.navPad-3,.5,-18)
+		self.overview.Size=px(pathWidth+36,36)
+		self:_sideTabs()
+	else
+		self:_stripTabs(group)
+	end
+	self.arrangingTabs=false
+	if keepScroll==true then self:_selection(self.speed) elseif not keepScroll then self:_revealCurrent() end
+end
+
+function Window:_stripTabs(group)
+	local grouped=self.grouped
+	local pages=self.visibleTabs
+	local count=math.max(1,#pages)
+	local available,y=self.tabSpace,self.tabY
+	local o=self.navigation
+	local nav=self.nav
+	nav.ScrollingDirection=Enum.ScrollingDirection.X
+	nav.ScrollBarThickness,nav.ScrollBarImageTransparency=0,1
+	nav.BackgroundColor3,nav.BackgroundTransparency=white,.44
+	local menu=self.allTabs
+	local left=0
+	if grouped then
+		left=math.clamp(captionWidth(group.title,17)+68,106,math.max(106,math.min(174,available*.38)))
+		menu.GroupName.Text=group.title
+		if self.stacked then left=math.min(92,captionWidth(group.title,17)+42) end
+	end
+	menu.GroupName.Position=px(self.stacked and 9 or 34,0)
+	menu.GroupName.Size=u(1,self.stacked and -28 or -55,1,0)
+	menu.GroupName.Visible,menu.Stack.Visible,menu.Count.Visible=grouped,grouped and not self.stacked,not grouped
+	menu.Size=px(grouped and left-8 or 48,o.Height+2)
+	menu.Count.Text=tostring(#self.pages)
+	local slot,required=62,8
+	for _,page in ipairs(self.pages) do
+		page.nav.Visible=page.pinned or page.tabGroup==group
+		if page.nav.Visible then
+			local iconSpace=page.glyph and o.Icons and o.IconSize+7 or 0
+			local badge=page.nav.Badge.Text
+			local badgeSpace=o.Badges and badge~="" and math.clamp(captionWidth(badge,13)+14,22,54)+7 or 0
+			page.slot=math.clamp(captionWidth(page.title,o.FontSize)+18,62,122)+iconSpace+(page.pinned and 16 or badgeSpace)
+			slot=math.max(slot,page.slot)
+			required+=page.slot
+		end
+	end
+	required+=(count-1)*o.Gap
+	local overflow=required+left>available and count>1
+	local total=(self.stacked or overflow or self.bottomTabs) and available or math.min(available,math.max(288,left+count*math.max(86,slot+o.Gap)+8))
+	if not self.stacked then self.brand.Size=u(0,self.bottomTabs and self.width-220 or (self.width-total)/2-68,1,0) end
+	local right=overflow and not grouped and 48 or 0
+	local arrows=overflow and not self.stacked and available-left-right>=230
+	local width=total-left-right-(arrows and 80 or 0)
+	local target=self.stacked and math.min(slot,o.FontSize*3+o.IconSize+16) or slot
+	local visible=overflow and math.min(count,math.max(1,math.floor((width-8+o.Gap)/(target+o.Gap)))) or count
+	local pitch=(width-8+o.Gap)/visible
+	local tabW=pitch-o.Gap
+	self.visibleCount,self.tabWidth=visible,pitch
+	nav.Size=px(width,o.Height+8)
+	nav.Position=u(.5,(left-right)/2,0,y)
+	nav.CanvasSize=px(pitch*count-o.Gap+8,0)
+	nav.ScrollingEnabled=overflow
+	self.prevTab.Position=u(.5,left+18-total/2,0,y)
+	self.nextTab.Position=u(.5,total/2-right-18,0,y)
+	self.prevTab.Visible,self.nextTab.Visible=arrows,arrows
+	menu.Position=u(.5,grouped and (left-8-total)/2 or total/2-22,0,y)
+	menu.Visible=grouped or overflow
+	local x=4
+	for _,page in ipairs(pages) do
+		local size=not overflow and slot>tabW and page.slot+(width-required)/count or tabW
+		page.nav.Size=px(size,o.Height)
+		page.nav.Position=px(x,4)
+		self:_styleTab(page)
+		x+=size+o.Gap
+	end
+end
+-- @endstudio
+
+function Window:_layout(animate)
+	local size=self.safe.AbsoluteSize
+	if size.X<1 or size.Y<1 then return end
+	if not self.popupLayout then self:_dismissPopup() end
+	self:_settlePages()
+	local t=animate and self.speed*1.4 or 0
+	local stacked=size.X<620 and (size.X<540 or size.Y>=size.X)
+	local short=not stacked and size.Y<=440
+	local s=math.clamp(math.min(size.X/864,size.Y/552),.8,1.16)
+	local maxW,maxH,edge=808,580,24
+	local side=not self.mini and self:_navSpace(size)
+	if stacked then
+		s=math.clamp(math.min((size.X-16)/400,(size.Y-16)/780),.81,1.12)
+		maxW,maxH,edge=436,816,16
+	elseif short then
+		-- A short viewport still has space for two full columns.
+		s=math.min((size.X-18)/700,math.clamp((size.Y-12)/404,.77,1.04))
+		maxW,maxH,edge=896,430,12
+	end
+	if side and not stacked then
+		s=math.min(s,math.max(.82,(size.X-edge)/964))
+		maxW=1050
+	end
+	if side then
+		-- Leave a usable single column even with the widest icon rail.
+		s=math.min(s,math.max(.5,(size.X-edge)/(300+self.navigation.CompactWidth)))
+	end
+	local w=math.min(maxW,math.floor((size.X-edge)/s))
+	local h=math.min(maxH,math.floor((size.Y-edge)/s))
+	local narrow=h<430 and not stacked
+	local pad,head,bar
+	if stacked then
+		pad,head,bar=13,112,55
+		if self.compact then pad,head,bar=10,98,47 end
+	else
+		pad,head=22,narrow and 62 or 80
+		if self.compact then pad,head=short and 10 or 14,short and 54 or 62 end
+		bar=head
+	end
+	local nav=self.navigation
+	self.sidebar=side
+	self.bottomTabs=nav.Position=="Bottom"
+	-- An explicit side is sticky. Fit the rail to the window, never overwrite
+	-- the user's saved collapse preference on a temporary resize.
+	local expandedBody=w-2*pad-10-nav.Width
+	self.forcedRail=side and (stacked or expandedBody<660 or expandedBody*s<580 or h-bar-8<nav.Height*5+38)
+	self.iconRail=side and (nav.Collapsed or self.forcedRail)
+	self.rail=side and (self.iconRail and nav.CompactWidth or nav.Width)+10 or 0
+	local tabH=nav.Height+8
+	local extra=self.bottomTabs and tabH+9 or 0
+	if self.bottomTabs or (stacked and side) then
+		head=bar+3
+	elseif stacked then
+		head+=tabH-44
+	elseif not side then
+		bar=math.max(bar,tabH+6)
+		head=bar
+	end
+	if self.mini then w=math.min(w,290) h=54 bar=54 end
+	self.navPad,self.navHead,self.height=pad,head,h
+	self.tabSpace=(stacked or self.bottomTabs) and w-pad*2 or math.min(w-304,556)
+	self.tabY=self.bottomTabs and h-tabH/2-6 or (stacked and bar+tabH/2 or bar/2)
+	self.stacked,self.width,self.narrow=stacked or (side and w-2*pad-self.rail<600),w,narrow
+	move(self.scale,0,{Scale=s})
+	self.resizing=t>0
+	self.frame.ClipsDescendants=t>0
+	local resize=move(self.frame,t,{Size=px(w,h)})
+	self.resize=resize
+	if resize then
+		resize.Completed:Once(function()
+			if self.resize~=resize or self.dead then return end
+			self.frame.ClipsDescendants=false
+			self.resizing=false
+			self:_position(self.offset)
+		end)
+	end
+	self.title.Size=u(1,0,0,bar)
+	self.searchButton.Visible=not self.mini
+	if self.mini or stacked then self.brand.Size=u(0,w-(self.mini and 164 or 206),1,0) end
+	self.logo.Position=u(0,36,.5,0)
+	self:_layoutTabs()
+	for _,layer in ipairs(self.layers) do layer:_layout() end
+	self:_placeNotices()
+	move(self.collapse.Icon,t,{Rotation=self.mini and 90 or 0})
+	local bodyWidth=w-2*pad-self.rail
+	move(self.deck,0,{Position=px(pad-3+(nav.Position=="Right" and 0 or self.rail),head-2)})
+	self.deck.Size=px(bodyWidth+6,math.max(0,h-head-9-extra))
+	self.deck.Visible=not self.mini
+	for _,page in ipairs(self.pages) do
+		page.body.Visible=page==self.current and not self.mini
+		page:_arrange(bodyWidth)
+	end
+	if self.lastView~=size then
+		self.lastView=size
+		self:_refreshHUD()
+	end
+	self:_position(self.offset)
+	if self.popupLayout then self.popupLayout() end
+end
+
+-- Keep both screens together. Ordinary LocalScripts cannot write to CoreGui.
+local function mountScreens(gui,backGui,parent)
+	local created
+	if not parent then
+		local ok,root=pcall(function()
+			local core=game:GetService("CoreGui")
+			local folder=core:FindFirstChild("AsterUI")
+			if not folder then
+				created=Instance.new("Folder")
+				created.Name="AsterUI"
+				created:SetAttribute("AsterUIContainer",true)
+				created.Parent=core
+				folder=created
+			elseif not folder:IsA("Folder") then
+				return nil
+			end
+			gui.Parent=folder
+			backGui.Parent=folder
+			return folder
+		end)
+		if ok and root then return root end
+		parent=Players.LocalPlayer:WaitForChild("PlayerGui")
+	end
+	gui.Parent=parent
+	backGui.Parent=parent
+	if created then created:Destroy() end
+	return nil
+end
+
+local function releaseContainer(folder)
+	-- Destroying may fire before the window is detached from the folder.
+	if folder.Parent and folder:GetAttribute("AsterUIContainer") and #folder:GetChildren()==0 then
+		folder:Destroy()
+	end
+end
+
+function UI.new(config)
+	config=config or {}
+	local order=config.DisplayOrder or 40
+	assert(config.TransitionTime==nil or (type(config.TransitionTime)=="number" and config.TransitionTime>=0 and config.TransitionTime<=1),"TransitionTime must be 0..1")
+	local self=setmetatable({pages={},visits={},undo={},redo={},recentColors={},layers={},flags={},flagOrder={},usedKeys={},paints={},shadows={},offset=Vector2.zero,speed=.16,version=0,
+		accent=config.Accent or defaultAccent,queue={},duration=config.Duration or 3,
+		maxNotices=math.clamp(math.floor(config.MaxNotifications or 3),1,3),noticeIcons=true,bottomNotice=config.BottomNotice==true},Window)
+	self:SetTooltips(if config.Tooltips==nil then true else config.Tooltips)
+	self.gui=new("ScreenGui",nil,{Name=config.Name or "AsterUI",ResetOnSpawn=false,DisplayOrder=order,
+		ScreenInsets=Enum.ScreenInsets.CoreUISafeInsets,ZIndexBehavior=Enum.ZIndexBehavior.Sibling})
+	self.backGui=new("ScreenGui",nil,{Name=self.gui.Name.."Backdrop",ResetOnSpawn=false,DisplayOrder=order-1,
+		ScreenInsets=Enum.ScreenInsets.None,ZIndexBehavior=Enum.ZIndexBehavior.Sibling})
+	self.transitionTime=config.TransitionTime or .28
+	self.compact=config.Density==nil or config.Density=="Compact"
+	self.balance=config.Balance~=false
+	self.headerHeight=self.compact and 46 or 60
+	self.rowHeight=self.compact and 48 or 62
+	self.mini=false
+	self.bindings,self.floats={},{}
+	self:SetMotion(config.Motion~=false)
+	local container=mountScreens(self.gui,self.backGui,config.Parent)
+	self.keys=new("InputContext",self.gui,{Name="AsterKeys",Enabled=true,Priority=1150,Sink=false})
+	local released=game:GetService("UserInputService").InputEnded:Connect(function(io)
+		if io.KeyCode.Name==self.capturedKey then self.capturedKey=nil end
+	end)
+	local blurred=game:GetService("UserInputService").WindowFocusReleased:Connect(function() self.capturedKey=nil end)
+	self.gui.Destroying:Connect(function()
+		self:CancelListening()
+		released:Disconnect()
+		blurred:Disconnect()
+		self.dead=true
+		for _,widget in ipairs(self.floats) do
+			if widget.tick then widget.tick:Disconnect() widget.tick=nil end
+			widget.dead=true
+		end
+		self:_dismissPopup()
+		self:ClearNotifications()
+		self.backGui:Destroy()
+		if container then task.defer(releaseContainer,container) end
+	end)
+	self.backdrop=box(self.backGui,"Mist",px(0,0),full,glass)
+	self.backdrop.BackgroundTransparency=.9
+	self.scrim=box(self.backGui,"ModalShade",px(0,0),full,black)
+	self.scrim.BackgroundTransparency=1
+	self.safe=box(self.gui,"SafeArea",px(0,0),full)
+	self.frame=box(self.safe,"Window",pct(.5,.5),px(740,432),glass,23)
+	local win=self.frame
+	win.AnchorPoint,win.Active=center,true
+	self.scale=new("UIScale",win,{Scale=1})
+	self:SetGlass(config.Opacity or .87)
+	stroke(win,white,.14,1.45)
+	new("UIGradient",win,{Color=ColorSequence.new(white,hex("1E1F25")),Rotation=58})
+	-- The shadow frames sit behind the glass, outside its child hierarchy.
+	for i=1,12 do
+		local shadow=box(self.safe,"Shadow",win.Position,win.Size,hex("172966"),23+i*1.9)
+		shadow.ZIndex,shadow.AnchorPoint,shadow.BackgroundTransparency=0,center,1-.038*(1-i/14)
+		table.insert(self.shadows,shadow)
+	end
+	local function syncShadows()
+		for i,shadow in ipairs(self.shadows) do
+			shadow.Size=px(win.AbsoluteSize.X+i*4,win.AbsoluteSize.Y+i*4)
+			shadow.Position=win.Position+px(0,4+i*.82)
+			shadow.Visible=win.Visible and self.shadowEnabled~=false
+		end
+	end
+	win:GetPropertyChangedSignal("AbsoluteSize"):Connect(syncShadows)
+	win:GetPropertyChangedSignal("Position"):Connect(syncShadows)
+	win:GetPropertyChangedSignal("Visible"):Connect(syncShadows)
+	self.title=box(win,"Header",px(0,0),u(1,0,0,80))
+	local drag=box(self.title,"DragArea",px(0,0),u(1,-137,1,0))
+	self.dragArea=drag
+	drag.ZIndex=2
+	self.detector=new("UIDragDetector",drag,{ResponseStyle=Enum.UIDragDetectorResponseStyle.CustomOffset})
+	local start,origin
+	self.detector.DragStart:Connect(function(at) start,origin=at,self.offset end)
+	self.detector.DragContinue:Connect(function(at) if start then self:_position(origin+at-start) end end)
+	local logo,paintLogo=mark(self.title,u(0,36,.5,0),28)
+	self.logo=logo
+	self.brand=text(self.title,"Brand",config.Title or "Aster",px(60,0),u(0,110,1,0),typeSize.brand,ink,bold)
+	self.nav=scroll(win,"Tabs")
+	self.nav.AnchorPoint=center
+	self.nav.BackgroundColor3,self.nav.BackgroundTransparency=hex("4E6FB3"),.83
+	self.nav.ScrollingDirection=Enum.ScrollingDirection.X
+	self.nav.ScrollBarThickness=0
+	self.nav.ScrollBarImageTransparency=1
+	corner(self.nav,15)
+	self.thumb=box(self.nav,"Selection",px(4,4),px(0,36),white,12)
+	self.thumb.Visible=false
+	self:_bind(function(c) if self.current then self:_selection(0) else self.thumb.BackgroundColor3=c end end)
+	self.deck=box(win,"Pages",px(0,0),full)
+	self.deck.ClipsDescendants=true
+	local function navigationButton(name,id,width,callback)
+		local b=button(win,name,px(0,0),px(width,40),white,14)
+		b.BackgroundTransparency=.52
+		b.AnchorPoint=center
+		icon(b,id,pct(.5,.5),16,muted)
+		hover(b,.08)
+		b.Activated:Connect(callback)
+		return b
+	end
+	self.prevTab=navigationButton("PreviousTab","left",34,function() self:_stepTab(-1) end)
+	self.nextTab=navigationButton("NextTab","right",34,function() self:_stepTab(1) end)
+	self.allTabs=navigationButton("AllTabs","down",48,function() self:ShowTabs() end)
+	self.allTabs.Icon.Position=u(1,-12,.5,0)
+	text(self.allTabs,"Count","0",px(2,0),u(1,-19,1,0),16,ink,bold,Enum.TextXAlignment.Center)
+	self:_initTabs(config.Navigation)
+	local function reveal() self:_revealCurrent() end
+	self.nav:GetPropertyChangedSignal("AbsoluteCanvasSize"):Connect(reveal)
+	self.nav:GetPropertyChangedSignal("AbsoluteWindowSize"):Connect(reveal)
+	local function windowButton(id,symbol,x,callback)
+		local b=button(self.title,id,u(1,x,.5,0),px(36,36),white,20)
+		b.AnchorPoint,b.BackgroundTransparency=center,.52
+		icon(b,symbol,pct(.5,.5),17,muted)
+		hover(b,.08)
+		b.Activated:Connect(callback)
+		return b
+	end
+	self.searchButton=windowButton("Search","search",-117,function() self:OpenSearch() end)
+	self.path=text(self.title,"Path","",px(0,0),px(0,0),18,ink,bold)
+	text(self.searchButton,"Caption","搜索标签和控件",px(37,0),u(1,-46,1,0),16,muted,medium)
+	self.collapse=windowButton("Minimize","minus",-76,function() self:SetMinimized(not self.mini) end)
+	windowButton("Close","close",-35,function() self:SetVisible(false) end)
+	self.launcher=button(self.safe,"Launcher",u(.5,0,0,12),px(48,48),glass,17)
+	self.launcher.Visible,self.launcher.ZIndex=false,9
+	stroke(self.launcher,white)
+	local _,paintSmall=mark(self.launcher,pct(.5,.5),27)
+	self:_attachLauncher(config.LauncherPosition,config.LauncherLayoutFlag)
+	self.tray=box(self.safe,"Notifications",px(0,0),px(316,0))
+	self.toastScale=new("UIScale",self.tray,{Scale=1})
+	self.tray.ZIndex=12
+	win:GetPropertyChangedSignal("AbsoluteSize"):Connect(function() self:_placeNotices() end)
+	self:_bind(function(c) paintLogo(c) paintSmall(c) end)
+	self.safe:GetPropertyChangedSignal("AbsoluteSize"):Connect(function() self:_layout() end)
+	self:_layout()
+	syncShadows()
+	if config.Watermark then self:Watermark(config.Watermark==true and {} or config.Watermark) end
+	if config.Hotkeys then self:Hotkeys(config.Hotkeys==true and {} or config.Hotkeys) end
+	self:_refreshHUD()
+	return self
+end
+
+
+-- Keep the original ScrollingFrames (and their individual scroll positions).
+-- Only the two pages in flight are visible, even in a long tab strip.
+function Window:_settlePages()
+	self.slide=nil
+	self.departing=nil
+	for _,page in ipairs(self.pages) do
+		local active=page==self.current and not self.mini
+		page.body.Visible=active
+		page.body.Interactable=active
+		move(page.body,0,{Position=px(0,0)})
+	end
+end
+
+function Page:Select()
+	local win=self.window
+	win:_dismiss()
+	local old=win.current
+	local t=win.speed>0 and old and old~=self and not win.mini and win.frame.Visible and win.transitionTime or 0
+	win.current=self
+	self.tabGroup.last=self
+	local group=self.pinned and win.pins or self.tabGroup
+	group.last=self
+	local folded=group.folded
+	group.folded=false
+	if win.sidebar or folded or (old and old.tabGroup~=self.tabGroup) then win:_layoutTabs("select") end
+	if old then old.paint() end
+	self.paint()
+	if old~=self then
+		win:_revealCurrent(t)
+		if t==0 then
+			win:_settlePages()
+		else
+			local from=old
+			-- Interrupt from whichever page is still occupying most of the viewport.
+			if win.departing and self~=win.departing and math.abs(old.body.Position.X.Scale)>.5 then
+				from=win.departing
+			end
+			local dir=self.index>from.index and 1 or -1
+			local reversing=win.departing==self
+			local start=reversing and self.body.Position or pct(dir,0)
+			local origin=reversing and from.body.Position or px(0,0)
+			win:_settlePages()
+			win.departing=from
+			local a,b=from.body,self.body
+			a.Visible,a.Interactable,b.Interactable=true,false,false
+			a.Position,b.Position=origin,start
+			move(a,t,{Position=pct(-dir,0)})
+			local slide=move(b,t,{Position=px(0,0)})
+			win.slide=slide
+			if slide then
+				slide.Completed:Once(function(state)
+					if not win.dead and win.slide==slide and state==Enum.PlaybackState.Completed then win:_settlePages() end
+				end)
+			else win:_settlePages() end
+		end
+	else
+		win:_revealCurrent()
+	end
+	if self.onSelect then self.onSelect() end
+end
+
+-- A group owns its rows for its entire lifetime. Only the card changes columns.
+local function placeGroup(item,x,y,width)
+	local group=item.owner
+	if group.fitters and group.fittedWidth~=width then
+		group.fittedWidth=width
+		for _,fit in pairs(group.fitters) do fit(width) end
+	end
+	local top=group.window.headerHeight
+	local nextY=top
+	local switches=group.window.stacked and group.switchWidths
+	local previous
+	for _,row in ipairs(group.rows) do
+		if not row.Visible then continue end
+		local h=row.Size.Y.Offset
+		local fits=switches and switches[row] and switches[row]+100<=width/2
+		if fits and previous then
+			-- Two adjacent short switches can share a row on narrow screens.
+			previous.Size=u(.5,0,0,h)
+			row.Position,row.Size=px(width/2,nextY-h),u(.5,0,0,h)
+			previous=nil
+		else
+			row.Position,row.Size=px(0,nextY),u(1,0,0,h)
+			nextY+=h
+			previous=fits and row or nil
+		end
+	end
+	local ratio=group.fold and group.fold.Value or 1
+	item.height=top+6+math.round((nextY-top)*ratio)
+	item.frame.Position,item.frame.Size=px(x,y),px(width,item.height)
+	return item.height
+end
+
+function Page:_arrange(width)
+	self.width=width or self.width
+	local win=self.window
+	local gap=win.compact and 10 or (win.stacked and 12 or 16)
+	local w=math.floor((self.width-gap)/2)
+	local items=self.items
+	local y,i=3,1
+	while i<=#items do
+		local first=items[i]
+		if not first.group then
+			first.frame.Position,first.frame.Size=px(3,y),px(self.width,first.height)
+			y+=first.height+gap
+			i+=1
+			continue
+		end
+		local stop=i+1
+		if not win.stacked and not first.full then
+			while items[stop] and items[stop].group and not items[stop].full do stop+=1 end
+		end
+		if stop==i+1 then
+			y+=placeGroup(first,3,y,self.width)+gap
+		else
+			local bottom={y,y}
+			for j=i,stop-1 do
+				local item=items[j]
+				local col=bottom[1]<=bottom[2] and 1 or 2
+				item.col,item.top=col,bottom[col]
+				bottom[col]+=placeGroup(item,3+(col-1)*(w+gap),item.top,w)+gap
+			end
+			y=math.max(bottom[1],bottom[2])
+		end
+		i=stop
+	end
+	self.body.CanvasSize=px(0,math.max(0,y-gap+5))
+end
+
+function Page:Custom(height)
+	local area=box(self.body,"Section"..(#self.items+1),px(0,0),full)
+	local item={frame=area,height=height}
+	table.insert(self.items,item)
+	self:_arrange()
+	return area,item
+end
+
+function Page:Group(title,symbol,opts)
+	local head=self.window.headerHeight
+	local area,item=self:Custom(head+6)
+	item.group=true
+	item.full=opts and opts.FullWidth==true
+	item.balance=not opts or opts.Balance~=false
+	area.BackgroundColor3,area.BackgroundTransparency=white,.075
+	corner(area,17)
+	stroke(area,white,.12,1.2)
+	local plate=box(area,"IconPlate",px(29,head/2+1),px(30,30),white,10)
+	plate.AnchorPoint=center
+	local _,tint=icon(plate,symbol or "window",pct(.5,.5),19,muted)
+	text(area,"Heading",title,px(53,0),u(1,opts and opts.Collapsible and -102 or -66,0,head+2),typeSize.heading,ink,bold)
+	self.window:_bind(function(c)
+		plate.BackgroundColor3=c:Lerp(white,.865)
+		tint(c:Lerp(ink,.07))
+	end)
+	local g=setmetatable({page=self,window=self.window,item=item,frame=area,count=0,rows={}},Group)
+	item.owner=g
+	g.searchable=not opts or opts.Searchable~=false
+	g.symbol=symbol or "window"
+	g:_flow()
+	if opts and opts.Collapsible then
+		local hit=button(area,"Fold",px(0,0),u(1,0,0,head))
+		g.caret=icon(hit,"down",u(1,-29,.5,0),16,muted)
+		hit.Activated:Connect(function() g:Collapse(not g.collapsed) end)
+		g:Collapse(opts.Collapsed==true,true)
+	end
+	return g
+end
+
+function Group:_refit(row)
+	if self.fitters and self.fitters[row] then
+		self.fittedWidth=nil
+		self.page:_arrange()
+	end
+end
+
+function Group:_flow()
+	local ratio=self.fold and self.fold.Value or (self.collapsed and 0 or 1)
+	for _,row in ipairs(self.rows) do
+		row.Visible=(ratio>0 or not self.collapsed) and not row:GetAttribute("Hidden")
+	end
+	self.frame.ClipsDescendants=ratio<1
+	self.page:_arrange()
+end
+
+function Group:Collapse(value,instant)
+	self.collapsed=value==true
+	if value and self.window.tipSession and self.window.tipSession.target:IsDescendantOf(self.frame) then self.window:HideTooltip(true) end
+	if value and self.window.holding and self.window.holding.group==self then self.window.holding:Cancel() end
+	local focused=game:GetService("UserInputService"):GetFocusedTextBox()
+	if value and focused and focused:IsDescendantOf(self.frame) then focused:ReleaseFocus() end
+	if value and self.window.colorOwner and self.window.colorOwner.group==self then self.window.colorOwner:Close() end
+	if value and self.window.popupOwner and self.window.popupOwner.group==self then
+		self.window:_dismissPopup()
+	end
+	local t=not instant and self.page==self.window.current and self.window.speed*1.35 or 0
+	if self.caret then move(self.caret,t,{Rotation=value and -90 or 0}) end
+	if not self.fold then
+		self.fold=new("NumberValue",self.frame,{Name="Expansion",Value=1})
+		self.fold.Changed:Connect(function() self:_flow() end)
+	end
+	move(self.fold,t,{Value=value and 0 or 1})
+	self:_flow()
+end
+
+function Group:_row(opts,height)
+	local y=self.item.height-6
+	local h=height or self.window.rowHeight
+	self.count+=1
+	local r=box(self.frame,opts.Id or ("Row"..self.count),px(0,y),u(1,0,0,h))
+	box(r,"Divider",px(20,0),u(1,-40,0,1),line).BackgroundTransparency=.74
+	local label=text(r,"Label",opts.Label,px(20,0),u(.5,-20,1,0),typeSize.label,labelColor,medium)
+	if opts.Searchable==false then r:SetAttribute("Searchable",false) end
+	local words=type(opts.Keywords)=="table" and table.concat(opts.Keywords," ") or opts.Keywords or ""
+	r:SetAttribute("SearchTerms",(opts.Flag or "").." "..words)
+	table.insert(self.rows,r)
+	if opts.Tooltip then self.window:SetTooltip(r,opts.Tooltip) end
+	self:_flow()
+	return r,label
+end
+
+function Group:Value(opts)
+	local row=self:_row(opts)
+	return text(row,"Value",opts.Text or "",pct(.45,0),u(.55,-20,1,0),typeSize.value,ink,bold,Enum.TextXAlignment.Right)
+end
+
+-- Shared state and lifecycle for all value controls.
+local HttpService=game:GetService("HttpService")
+local UserInputService=game:GetService("UserInputService")
+local danger=hex("CE2241")
+local function copy(value)
+	return type(value)=="table" and table.clone(value) or value
+end
+local function same(a,b)
+	if type(a)~="table" or type(b)~="table" then return a==b end
+	if #a~=#b then return false end
+	for i,v in ipairs(a) do if v~=b[i] then return false end end
+	return true
+end
+
+local function wrap(p,name,str,pos,size,sz,c)
+	local t=text(p,name,str,pos,size,sz,c or muted,regular)
+	t.TextWrapped=true
+	t.TextYAlignment=Enum.TextYAlignment.Center
+	return t
+end
+
+-- A common drawing surface for editors and pickers. Roblox handles only native
+-- editing (IME composition, cursor, selection, clipboard and soft keyboard).
+local function surface(root,win)
+	local rim=stroke(root,line,.38,1)
+	local halo=box(root,"Halo",px(0,0),full,nil,11)
+	local ring=stroke(halo,win.accent,1,3.5)
+	halo.ZIndex=0
+	local hot,focused,invalid=false,false,false
+	local function paint(instant)
+		local t=instant and 0 or math.min(win.speed,.12)
+		local color=invalid and danger or win.accent
+		local edge=(focused or invalid) and color or (hot and color:Lerp(line,.45) or line)
+		local bg=focused and white or (hot and hex("22232A") or hex("1A1B21"))
+		move(root,t,{BackgroundColor3=bg})
+		move(rim,t,{Color=edge,Transparency=(focused or invalid) and .05 or (hot and .2 or .46)})
+		move(ring,t,{Color=color,Transparency=focused and .84 or 1})
+	end
+	root.MouseEnter:Connect(function() hot=true paint() end)
+	root.MouseLeave:Connect(function() hot=false paint() end)
+	paint(true)
+	return function(active,bad)
+		focused,invalid=active,bad
+		paint()
+	end
+end
+
+local function limitText(s,maximum)
+	local count=0
+	for i in utf8.graphemes(s) do
+		if count==maximum then return s:sub(1,i-1),count,true end
+		count+=1
+	end
+	return s,count,false
+end
+
+-- Take complete graphemes without counting markup or leaving an open span.
+local function richLimit(s,maximum)
+	if not s:find("[<&]") then return limitText(s,maximum) end
+	local value=rich(s)
+	local _,count,over=limitText(plain(value),maximum)
+	if not over then return s,count,false end
+	if maximum==0 then return "",0,true end
+	local parts,stack={},{}
+	local i,n=1,0
+	while i<=#value and n<maximum do
+		local a,b,closing,name,rest=value:find("^<(/?)(%a+)([^>]*)>",i)
+		if a and tags[name] and (rest=="" or rest:match("^[%s/]")) then
+			if name=="br" then n+=1
+			elseif closing=="/" then table.remove(stack)
+			elseif not rest:match("/%s*$") then table.insert(stack,name) end
+			table.insert(parts,value:sub(a,b))
+			i=b+1
+		else
+			local _,e,key=value:find("^&(%a+);",i)
+			if e and entities[key] then
+				table.insert(parts,value:sub(i,e))
+				i=e+1
+				n+=1
+			else
+				local stop=value:find("[<&]",i+1) or #value+1
+				local prefix,size=limitText(value:sub(i,stop-1),maximum-n)
+				table.insert(parts,prefix)
+				i=stop
+				n+=size
+			end
+		end
+	end
+	for j=#stack,1,-1 do table.insert(parts,"</"..stack[j]..">") end
+	return table.concat(parts),n,true
+end
+
+-- Native editing still receives the original string, including tag syntax.
+local function richField(o)
+	local preview
+	local function paint()
+		local empty=o.Text==""
+		local source=empty and o.PlaceholderText or o.Text
+		local show=not o:IsFocused() and source:find("[<&]")~=nil and rich(source)~=plain(source)
+		o.RichText=not o:IsFocused()
+		o.TextTransparency=show and 1 or 0
+		if show then
+			if not preview then
+				preview=text(o,"Formatted","",px(0,0),full,o.TextSize,ink,o.Font)
+			end
+			preview.Text,preview.TextColor3=rich(source),empty and o.PlaceholderColor3 or o.TextColor3
+			preview.TextSize,preview.FontFace=o.TextSize,o.FontFace
+			preview.TextWrapped=o.TextWrapped
+			preview.TextXAlignment,preview.TextYAlignment=o.TextXAlignment,o.TextYAlignment
+		end
+		if preview then preview.Visible=show end
+	end
+	o:GetPropertyChangedSignal("Text"):Connect(paint)
+	o:GetPropertyChangedSignal("PlaceholderText"):Connect(paint)
+	o.Focused:Connect(paint)
+	o.FocusLost:Connect(paint)
+	paint()
+end
+
+local function field(p,name,pos,size,placeholder,value,win,opts)
+	opts=opts or {}
+	local root=box(p,name.."Surface",pos,size,white,11)
+	local paint=surface(root,win)
+	local multi=opts.MultiLine==true
+	local left=opts.Icon and 39 or (opts.Compact and 5 or 13)
+	local clearable=opts.Clearable~=false and not opts.Compact
+	local top=multi and 11 or 0
+	local right=clearable and 36 or (opts.Compact and 5 or 13)
+	local parent=root
+	local areaPos,areaSize=px(left,top),u(1,-left-right,1,-2*top)
+	if multi then
+		parent=scroll(root,"Lines")
+		parent.Position,parent.Size=areaPos,areaSize
+		areaPos,areaSize=px(0,0),u(1,-5,1,0)
+	end
+	local o=new("TextBox",parent,{Name=name,Position=areaPos,Size=areaSize,BackgroundTransparency=1,BorderSizePixel=0,
+		Text=value or "",PlaceholderText=placeholder or "",TextSize=17,TextColor3=ink,PlaceholderColor3=subtle,
+		Font=regular,ClearTextOnFocus=false,ClipsDescendants=true,MultiLine=multi,TextWrapped=multi,
+		TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=multi and Enum.TextYAlignment.Top or Enum.TextYAlignment.Center,
+		AutoLocalize=false})
+	if opts.RichText~=false then richField(o) end
+	if multi then
+		local measure=game:GetService("TextService")
+		local function follow()
+			local scale=win.scale.Scale
+			local width=(o.AbsoluteSize.X/scale)
+			local viewport=parent.AbsoluteWindowSize.Y
+			if width<=1 or viewport<=1 then return end
+			local function lines(s)
+				if s=="" or s:sub(-1)=="\n" then s=s.." " end
+				return measure:GetTextSize(s,o.TextSize,o.Font,Vector2.new(width,1e6)).Y
+			end
+			local value=o.Text
+			if opts.RichText~=false and not o:IsFocused() then value=plain(value) end
+			local height=math.max(1,math.floor(viewport/scale),lines(value)+3)
+			o.Size=u(1,-5,0,height)
+			parent.CanvasSize=px(0,height)
+			if not o:IsFocused() or o.CursorPosition<1 then return end
+			-- CursorPosition is a byte offset, even for a composed character.
+			local bottom=(lines(value:sub(1,o.CursorPosition-1))+2)*scale
+			local y=math.max(0,math.min(bottom-20*scale,math.max(bottom-viewport,parent.CanvasPosition.Y)))
+			parent.CanvasPosition=Vector2.new(0,y)
+		end
+		parent:GetPropertyChangedSignal("AbsoluteWindowSize"):Connect(follow)
+		o:GetPropertyChangedSignal("FontFace"):Connect(follow)
+		o:GetPropertyChangedSignal("TextSize"):Connect(follow)
+		o:GetPropertyChangedSignal("Text"):Connect(follow)
+		o:GetPropertyChangedSignal("CursorPosition"):Connect(follow)
+		o.Focused:Connect(follow)
+		o.FocusLost:Connect(follow)
+		follow()
+	end
+	local tint,clear
+	local function focus()
+		if root.Parent and root.Interactable and not o:IsFocused() then o:CaptureFocus() end
+	end
+	local hit=button(root,"Inset",px(0,0),full)
+	hit.ZIndex=0
+	hit.Activated:Connect(focus)
+	if opts.Icon then
+		local lead=button(root,"Lead",px(0,0),px(38,multi and 40 or size.Y.Offset))
+		local _,set=icon(lead,opts.Icon,pct(.55,.5),17,subtle)
+		tint=set
+		lead.Activated:Connect(focus)
+	end
+	if clearable then
+		clear=button(root,"Clear",u(1,-36,0,0),px(36,multi and 40 or size.Y.Offset))
+		local disk=box(clear,"Disk",pct(.46,.5),px(17,17),hex("6B5A3A"),10)
+		disk.AnchorPoint=center
+		icon(disk,"close",pct(.5,.5),11,muted)
+		clear.MouseEnter:Connect(function() move(disk,.1,{BackgroundColor3=line}) end)
+		clear.MouseLeave:Connect(function() move(disk,.1,{BackgroundColor3=hex("6B5A3A")}) end)
+		clear.Activated:Connect(function() o.Text="" focus() end)
+		local function refresh() clear.Visible=o.Text~="" end
+		o:GetPropertyChangedSignal("Text"):Connect(refresh)
+		refresh()
+	end
+	local view={root=root,focus=focus}
+	local bad=false
+	function view:Paint(invalid)
+		if invalid~=nil then bad=invalid end
+		local active=o:IsFocused()
+		paint(active,bad)
+		if tint then tint(bad and danger or (active and win.accent or subtle)) end
+	end
+	local function redraw()
+		if not multi then
+			o.TextTruncate=o:IsFocused() and Enum.TextTruncate.None or Enum.TextTruncate.AtEnd
+		end
+		view:Paint()
+	end
+	o.Focused:Connect(redraw)
+	o.FocusLost:Connect(redraw)
+	redraw()
+	return o,view
+end
+
+function Window:_tabField(parent,name,pos,size,value,placeholder)
+	return field(parent,name,pos,size,placeholder,value,self,{Clearable=false})
+end
+
+local function paintButton(b,variant,c)
+	local filled=variant=="Primary" or variant=="Danger"
+	b.Caption.TextSize=filled and 18 or typeSize.value
+	local bg=variant=="Danger" and danger or c
+	if variant=="Primary" then
+		b.BackgroundColor3=hex("1C1A14")
+		b.BackgroundTransparency=0
+		b.Caption.TextColor3=c
+	else
+		b.BackgroundColor3=filled and bg or (variant=="Ghost" and c or white)
+		b.BackgroundTransparency=variant=="Ghost" and .93 or 0
+		b.Caption.TextColor3=filled and readable(bg) or (variant=="Ghost" and c:Lerp(ink,.3) or muted)
+	end
+	local rim=b:FindFirstChild("Outline")
+	if rim then
+		if variant=="Primary" then rim.Enabled=true rim.Color=c rim.Transparency=.45
+		else rim.Enabled=not filled and variant~="Ghost" end
+	end
+end
+
+local function action(p,name,title,pos,size,variant,c,cb)
+	local b=button(p,name,pos,size,white,11)
+	text(b,"Caption",title,px(4,0),u(1,-8,1,0),17,ink,bold,Enum.TextXAlignment.Center)
+	stroke(b,line,.2).Name="Outline"
+	paintButton(b,variant,c)
+	local wash=box(b,"Hover",px(0,0),full,ink,11)
+	wash.BackgroundTransparency=1
+	b.MouseEnter:Connect(function() move(wash,.12,{BackgroundTransparency=.94}) end)
+	b.MouseButton1Down:Connect(function() move(wash,.07,{BackgroundTransparency=.84}) end)
+	b.MouseButton1Up:Connect(function() move(wash,.12,{BackgroundTransparency=.94}) end)
+	b.MouseLeave:Connect(function() move(wash,.14,{BackgroundTransparency=1}) end)
+	if cb then onActivate(b,function() if b.Interactable then cb() end end) end
+	return b
+end
+
+local function attach(group,row,opts)
+	local c={Frame=row,enabled=true,visible=true,group=group}
+	function c:SetTooltip(value)
+		group.window:SetTooltip(self.tooltipTarget or row,value)
+		if self._updateHelp then self:_updateHelp() end
+		return self
+	end
+	function c:GetTooltip() return group.window:GetTooltip(self.tooltipTarget or row) end
+	function c:ShowTooltip() return group.window:ShowTooltip(self.tooltipTarget or row) end
+	function c:HideTooltip()
+		local s=group.window.tipSession
+		if s and (s.target==row or s.target:IsDescendantOf(row)) then group.window:HideTooltip(true) end
+		return self
+	end
+	local veil=box(row,"Disabled",px(1,1),u(1,-2,1,-2),white,12)
+	veil.ZIndex,veil.BackgroundTransparency,veil.Visible=7,.5,false
+	function c:SetEnabled(value)
+		self.enabled=value==true
+		if not self.enabled and self._deactivate then self:_deactivate() end
+		veil.Visible=not self.enabled
+		if self.shortcut or self.hasShortcut then group.window:_queueHUD() end
+		row.Interactable=self.enabled and not self.loading
+		for _,v in ipairs(row:GetDescendants()) do
+			if v:IsA("UIDragDetector") then v.Enabled=self.enabled end
+		end
+		return self
+	end
+	function c:SetVisible(value)
+		self.visible=value==true
+		if not self.visible then self:HideTooltip() end
+		if not self.visible and self._deactivate then self:_deactivate() end
+		row:SetAttribute("Hidden",not self.visible)
+		if self.shortcut then group.window:_queueHUD() end
+		group:_flow()
+		return self
+	end
+	function c:SetLabel(value)
+		row.Label.Text=value
+		if group.switchWidths and group.switchWidths[row] then
+			group.switchWidths[row]=captionWidth(value,typeSize.label)
+			group.page:_arrange()
+		else
+			group:_refit(row)
+		end
+		if self.shortcut then group.window:_queueHUD() end
+		return self
+	end
+	if opts.Disabled then c:SetEnabled(false) end
+	if opts.Visible==false then c:SetVisible(false) end
+	return c
+end
+
+local function control(group,row,opts,draw,normalize)
+	local c=attach(group,row,opts)
+	local win=group.window
+	local expected=typeof(opts.Default)
+	function c:Get() return copy(self.value) end
+	function c:_normalize(value)
+		assert(typeof(value)==expected,"Wrong type for "..tostring(opts.Label))
+		if expected=="string" then assert(utf8.len(value),"Invalid UTF-8") end
+		if expected=="number" then assert(value==value and math.abs(value)<math.huge,"Invalid number") end
+		if normalize then return normalize(value) end
+		return value
+	end
+	function c:Set(value,silent)
+		local nextValue=copy(self:_normalize(value))
+		local old=self.value
+		self.value=nextValue
+		draw(nextValue,old==nil)
+		if self.shortcut or self.hasShortcut or (self.hotkeyReaders or 0)>0 then win:_queueHUD() end
+		if not silent and not same(nextValue,old) and opts.Changed then opts.Changed(copy(nextValue),copy(old)) end
+		return self
+	end
+	c:Set(opts.Default,true)
+	c.default=c:Get()
+	function c:Reset(silent) return self:Set(self.default,silent) end
+	if opts.Flag then
+		assert(type(opts.Flag)=="string" and not win.flags[opts.Flag],"Duplicate or invalid flag")
+		win.flags[opts.Flag]=c
+		table.insert(win.flagOrder,opts.Flag)
+	end
+	return c
+end
+
+function Window:GetControl(flag) return self.flags[flag] end
+
+function Window:ExportConfig(pretty)
+	local lines={}
+	for _,flag in ipairs(self.flagOrder) do
+		local v=self.flags[flag]:Get()
+		if typeof(v)=="Color3" then v="#"..v:ToHex() end
+		local key=HttpService:JSONEncode(flag)
+		local value=HttpService:JSONEncode(v)
+		table.insert(lines,(pretty and "  " or "")..key..(pretty and ": " or ":")..value)
+	end
+	if #lines==0 then return "{}" end
+	return pretty and "{\n"..table.concat(lines,",\n").."\n}" or "{"..table.concat(lines,",").."}"
+end
+
+local function checkKeys(win,changes)
+	-- Check the final map, allowing a swap such as K <-> J.
+	local occupied=table.clone(win.usedKeys)
+	for _,pair in ipairs(changes) do
+		local c=pair[1]
+		if c.shortcut then occupied[c:Get()]=nil end
+	end
+	for _,pair in ipairs(changes) do
+		local c,v=pair[1],pair[2]
+		if c.shortcut and v~="None" then
+			if occupied[v] then return false,"快捷键 "..v.." 已被占用" end
+			occupied[v]=c.shortcut
+		end
+	end
+	return true
+end
+
+local function applyValues(win,changes,silent)
+	local valid,why=checkKeys(win,changes)
+	if not valid then return false,why end
+	win:CancelListening()
+	for _,pair in ipairs(changes) do
+		local c=pair[1]
+		if c.shortcut then
+			win.usedKeys[c:Get()]=nil
+			c.shortcut.Enabled=false
+		end
+	end
+	for _,pair in ipairs(changes) do if pair[1].shortcut then pair[1]:Set(pair[2],silent) end end
+	for _,pair in ipairs(changes) do if not pair[1].shortcut then pair[1]:Set(pair[2],silent) end end
+	return true,#changes
+end
+
+local function sameSetting(c,a,b)
+	if c.equals then return c.equals(a,b) end
+	if not c.layoutLabel then return same(a,b) end
+	return a.Collapsed==b.Collapsed and same(a.Position,b.Position)
+		and same(a.Landscape,b.Landscape) and same(a.Portrait,b.Portrait)
+end
+
+-- Decode and validate independently of rendering or writing settings.
+local function prepare(win,source)
+	local ok,values=pcall(function() return HttpService:JSONDecode(source) end)
+	if not ok or type(values)~="table" or not source:match("^%s*{") then
+		return nil,"请粘贴完整的 JSON 配置对象"
+	end
+	local changes,preview={},{}
+	for _,flag in ipairs(win.flagOrder) do
+		local raw,c=values[flag],win.flags[flag]
+		if raw~=nil then
+			local name=c.layoutLabel or c.Frame.Label.Text
+			local valid,value=pcall(function()
+				if typeof(c.default)=="Color3" then
+					assert(type(raw)=="string" and raw:match("^#%x%x%x%x%x%x$"))
+					raw=hex(raw:sub(2))
+				end
+				local normalized=c:_normalize(raw)
+				if c.validate then assert(c.validate(normalized)) end
+				return normalized
+			end)
+			if not valid then return nil,"请检查「"..name.."」的值（"..flag.."）" end
+			local old=c:Get()
+			table.insert(changes,{c,value})
+			if not sameSetting(c,old,value) then
+				table.insert(preview,{Flag=flag,Label=name,Page=c.tabLayout and "导航" or c.layoutLabel and "悬浮组件" or c.group.page.title,
+					Before=old,After=copy(value),Layout=c.layoutLabel})
+			end
+		end
+	end
+	if #changes==0 then return nil,"没有与当前窗口匹配的设置" end
+	local safe,err=checkKeys(win,changes)
+	if not safe then return nil,err end
+	return changes,preview
+end
+
+function Window:PreviewConfig(source)
+	local changes,report=prepare(self,source)
+	if not changes then return false,report end
+	return true,report,#changes
+end
+
+-- Each history record only owns the fields changed by this operation.
+-- Later edits to those fields must never be overwritten by undo or redo.
+local function pushRecord(stack,record)
+	table.insert(stack,record)
+	if #stack>15 then table.remove(stack,1) end
+end
+
+function Window:ImportConfig(source,silent)
+	local changes,report=prepare(self,source)
+	if not changes then return false,report end
+	local ok,result=applyValues(self,changes,silent)
+	if ok and #report>0 then
+		pushRecord(self.undo,report)
+		table.clear(self.redo)
+	end
+	return ok,result
+end
+
+local function restoreConfig(win,from,to,expected,target,silent)
+	local record=from[#from]
+	if not record then return false,"目前没有可恢复的配置" end
+	local changes={}
+	for _,part in ipairs(record) do
+		local c=win.flags[part.Flag]
+		if not c or c.layoutLabel~=part.Layout then return false,"「"..part.Label.."」已移除或替换" end
+		if not sameSetting(c,c:Get(),part[expected]) then return false,"「"..part.Label.."」已修改，未覆盖当前设置" end
+		local valid,value=pcall(function()
+			local v=c:_normalize(part[target])
+			assert(sameSetting(c,v,part[target]))
+			return v
+		end)
+		if not valid then return false,"「"..part.Label.."」的可选范围已更改" end
+		table.insert(changes,{c,value})
+	end
+	local ok,result=applyValues(win,changes,silent)
+	if ok then pushRecord(to,table.remove(from)) end
+	return ok,result
+end
+
+function Window:UndoConfig(silent)
+	return restoreConfig(self,self.undo,self.redo,"After","Before",silent)
+end
+
+function Window:RedoConfig(silent)
+	return restoreConfig(self,self.redo,self.undo,"Before","After",silent)
+end
+
+function Window:ConfigHistory()
+	return #self.undo,#self.redo
+end
+
+function Window:ResetConfig(silent)
+	local values={}
+	for _,k in ipairs(self.flagOrder) do
+		local c=self.flags[k]
+		table.insert(values,{c,c.default})
+	end
+	return applyValues(self,values,silent)
+end
+
+-- Capture is transient. Only InputActions handle assigned shortcuts.
+local allowedKeys={}
+for _,k in ipairs(Enum.KeyCode:GetEnumItems()) do
+	local n=k.Name
+	if k.Value>0 and k.Value<1000 and n~="Escape" and n~="Backspace" and n~="Delete"
+		and n~="Left" and n~="Right" and n~="Unknown" and not n:match("^World") then
+		allowedKeys[n]=k
+	end
+end
+
+function Window:CancelListening()
+	local capture=self.listening
+	if not capture then return end
+	self.listening=nil
+	for _,signal in ipairs(capture.signals) do signal:Disconnect() end
+	if capture.button.Parent then capture.paint() end
+end
+
+function Window:Toggle()
+	self:SetVisible(not self.frame.Visible or self.mini==true)
+end
+
+function Group:Keybind(opts)
+	local row=self:_row(opts)
+	local win=self.window
+	local owningPage=self.page
+	local b=action(row,"Bind","None",u(1,-19,.5,0),u(.44,0,0,37),"Secondary",win.accent)
+	b.AnchorPoint=Vector2.new(1,.5)
+	local input=new("InputAction",win.keys,{Name="Shortcut",Type=Enum.InputActionType.Bool,Enabled=false})
+	local binding=new("InputBinding",input,{Name="Key"})
+	local c
+	local function normalize(name)
+		if name=="None" then return name end
+		assert(allowedKeys[name],"Unsupported key "..tostring(name))
+		return name
+	end
+	local function paint(name)
+		local active=win.listening and win.listening.button==b
+		local value=name or c:Get()
+		local empty=not active and value=="None"
+		paintButton(b,active and "Primary" or "Secondary",win.accent)
+		b.Caption.Text=active and "请按键…" or value
+		b.Caption.Font=empty and medium or bold
+		if empty then b.Caption.TextColor3=subtle end
+	end
+	local function assign(name)
+		if name~="None" and win.usedKeys[name] and win.usedKeys[name]~=input then error("Key already bound: "..name) end
+		if input.Enabled then win.usedKeys[binding.KeyCode.Name]=nil end
+		input.Enabled=false
+		if name~="None" then
+			win.usedKeys[name]=input
+			binding.KeyCode=allowedKeys[name]
+			input.Enabled=true
+		end
+		paint(name)
+	end
+	opts.Default=opts.Default or "None"
+	if typeof(opts.Default)=="EnumItem" then opts.Default=opts.Default.Name end
+	c=control(self,row,opts,assign,normalize)
+	c.shortcut=input
+	c.target,c.windowToggle=opts.Target,opts.WindowToggle==true
+	c.showInHotkeys=opts.ShowInHotkeys
+	function c:SetHotkeyLabel(value)
+		assert(value==nil or type(value)=="string","Expected a label or nil")
+		self.hotkeyLabel=value
+		win:_queueHUD()
+		return self
+	end
+	function c:SetHotkeyValue(value)
+		if value==self.hotkeyValue then return self end
+		if type(value)=="table" then
+			assert(value.group and value.group.window==win and value.Get and
+				(type(value.value)=="number" or type(value.value)=="string"),
+				"Expected a number or text control from this window")
+			value.hotkeyReaders=(value.hotkeyReaders or 0)+1
+		end
+		local old=self.hotkeyValue
+		if type(old)=="table" then old.hotkeyReaders-=1 end
+		self.hotkeyValue=value
+		win:_queueHUD()
+		return self
+	end
+	c:SetHotkeyLabel(opts.HotkeyLabel)
+	c:SetHotkeyValue(opts.HotkeyValue)
+	if c.target then c.target.hasShortcut=true end
+	if opts.ShowInHotkeys~=false then table.insert(win.bindings,c) end
+	win:_queueHUD()
+	local set=c.Set
+	function c:Set(value,silent)
+		if typeof(value)=="EnumItem" then
+			if value.EnumType~=Enum.KeyCode then return false,"不支持此键" end
+			value=value.Name
+		end
+		if value==nil then value="None" end
+		if win.listening and win.listening.button==b then win:CancelListening() end
+		if value~="None" and not allowedKeys[value] then return false,"不支持此键" end
+		if value~="None" and win.usedKeys[value] and win.usedKeys[value]~=input then return false,"按键已占用" end
+		return set(self,value,silent)
+	end
+	function c:Clear() self:Set("None") end
+	function c:Cancel()
+		if win.listening and win.listening.button==b then win:CancelListening() end
+	end
+	function c:Listen()
+		if not self.enabled or not row.Visible or not owningPage.body.Visible or not win.frame.Visible or win.mini or win.popup or #win.layers>0 then return end
+		if win.listening and win.listening.button==b then self:Cancel() return end
+		win:CancelListening()
+		local state={button=b,signals={},paint=paint}
+		win.listening=state
+		paint()
+		local function cancel()
+			if win.listening==state then win:CancelListening() end
+		end
+		local function listen(signal,fn) table.insert(state.signals,signal:Connect(fn)) end
+		listen(UserInputService.TextBoxFocused,cancel)
+		listen(UserInputService.WindowFocusReleased,cancel)
+		listen(game:GetService("GuiService").MenuOpened,cancel)
+		listen(UserInputService.InputBegan,function(io,processed)
+			if win.listening~=state or io.UserInputType~=Enum.UserInputType.Keyboard then return end
+			local name=io.KeyCode.Name
+			if name=="Escape" then cancel() return end
+			if processed or UserInputService:GetFocusedTextBox() then return end
+			if name=="Backspace" or name=="Delete" then cancel() c:Clear() return end
+			if not allowedKeys[name] then return end
+			if win.usedKeys[name] and win.usedKeys[name]~=input then
+				b.Caption.Text="按键已占用"
+				return
+			end
+			-- Suppress the capture press until its release, including a held key.
+			win.capturedKey=name
+			cancel()
+			c:Set(name)
+		end)
+	end
+	onActivate(b,function() c:Listen() end)
+	row:GetPropertyChangedSignal("Visible"):Connect(function() if not row.Visible then c:Cancel() end end)
+	row:GetPropertyChangedSignal("Interactable"):Connect(function() if not row.Interactable then c:Cancel() end end)
+	function c:Trigger()
+		if win.dead or not c.enabled or win.listening or win.popup or #win.layers>0
+			or UserInputService:GetFocusedTextBox() or game:GetService("GuiService").MenuIsOpen
+			or (c.target and not c.target.enabled) then return false end
+		if c.windowToggle then win:Toggle() end
+		if c.target then c.target:Set(not c.target:Get()) end
+		if not c.target and not c.windowToggle then
+			local token={}
+			c.flash=token
+			win:_queueHUD()
+			task.delay(.28,function()
+				if c.flash==token then c.flash=nil win:_queueHUD() end
+			end)
+		end
+		if opts.Activated then opts.Activated(c:Get()) end
+		return true
+	end
+	input.Pressed:Connect(function()
+		if win.capturedKey~=c:Get() and c:Get()~="None" then c:Trigger() end
+	end)
+	return c
+end
+
+-- Modal layers are owned by the window. Back removes only the top layer.
+local Layer={}
+Layer.__index=Layer
+function Layer:_layout()
+	local win=self.win
+	local scale=math.clamp(win.scale.Scale,.82,1.12)
+	local safe=win.safe.AbsoluteSize/scale
+	local w=math.min(self.width,safe.X-24)
+	local h=math.min(self.height,safe.Y-20)
+	self.scale.Scale=scale
+	self.panel.Size=px(w,h)
+	local dim=self.root.Dim
+	dim.Position,dim.Size,dim.UIScale.Scale=win.frame.Position,win.frame.Size,win.scale.Scale
+end
+
+function Layer:Close(reason)
+	if self.closed then return end
+	local win=self.win
+	local i=table.find(win.layers,self)
+	if not i then return end
+	local closed={}
+	for j=#win.layers,i,-1 do
+		local old=table.remove(win.layers)
+		old.closed=true
+		old.root:Destroy()
+		table.insert(closed,old)
+	end
+	local top=win.layers[#win.layers]
+	if top then
+		top.panel.Position=u(.5,-22,.5,0)
+		top.root.Visible=true
+		move(top.panel,win.speed*1.2,{Position=pct(.5,.5)})
+	else
+		win.frame.Interactable=true
+		move(win.scrim,win.speed,{BackgroundTransparency=1})
+	end
+	for _,old in ipairs(closed) do
+		if old.onClose then old.onClose(reason or "cancel") end
+	end
+end
+
+function Window:_sheet(title,symbol,w,h,options)
+	options=options or {}
+	self:_dismissPopup()
+	local top=self.layers[#self.layers]
+	if top then top.root.Visible=false else self.frame.Interactable=false end
+	local root=box(self.safe,"Modal"..(#self.layers+1),px(0,0),full)
+	root.ZIndex=32
+	local shade=button(root,"Backdrop",px(-160,-160),u(1,320,1,320),ink)
+	shade.BackgroundTransparency=1
+	local dim=box(root,"Dim",self.frame.Position,self.frame.Size,black,23)
+	dim.AnchorPoint,dim.BackgroundTransparency=center,1
+	new("UIScale",dim,{Scale=self.scale.Scale})
+	move(dim,self.speed,{BackgroundTransparency=.8})
+	move(self.scrim,self.speed,{BackgroundTransparency=.86})
+	local panel=box(root,"Panel",pct(.5,.5),px(w,h),glass,20)
+	panel.Active,panel.AnchorPoint=true,center
+	local scale=new("UIScale",panel,{Scale=1})
+	stroke(panel,white,0,1.5)
+	local layer=setmetatable({root=root,panel=panel,win=self,scale=scale,width=w,height=h,onClose=options.Closed},Layer)
+	table.insert(self.layers,layer)
+	local c=options.Danger and danger or self.accent
+	local badge=button(panel,"Badge",px(18,15),px(36,36),c:Lerp(white,.88),12)
+	badge.Interactable=top~=nil
+	icon(badge,top and "left" or symbol or "message",pct(.5,.5),21,c)
+	if top then badge.Activated:Connect(function() layer:Close("back") end) end
+	text(panel,"Title",title,px(65,0),u(1,-121,0,66),21,ink,bold)
+	local close=button(panel,"Close",u(1,-49,0,16),px(34,34),white,18)
+	icon(close,"close",pct(.5,.5),16,muted)
+	close.Activated:Connect(function() layer:Close("cancel") end)
+	if options.Dismissible~=false then shade.Activated:Connect(function() layer:Close("cancel") end) end
+	layer.body=scroll(panel,"Content")
+	layer.body.Size=u(1,-32,1,-(options.Footer and 136 or 80))
+	layer.body.Position=px(16,64)
+	layer.body.CanvasSize=px(0,h-(options.Footer and 136 or 80))
+	layer:_layout()
+	if self.speed>0 then
+		panel.Position=top and u(.5,32,.5,0) or u(.5,0,.5,20)
+		move(panel,self.speed*1.25,{Position=pct(.5,.5)})
+		local target=scale.Scale
+		scale.Scale=target*.96
+		move(scale,self.speed*1.3,{Scale=target},Enum.EasingStyle.Back)
+	end
+	return layer
+end
+
+function Layer:Buttons(list)
+	local n=#list
+	assert(n>0 and n<=3,"Use 1 to 3 dialog buttons")
+	self.actions={}
+	local bar=box(self.panel,"Actions",u(0,18,1,-60),u(1,-36,0,42))
+	for i,item in ipairs(list) do
+		local function click()
+			if self.closed or self.busy or self.win.layers[#self.win.layers]~=self then return false end
+			self.busy=true
+			local ok,keep=pcall(function() if item.Activated then return item.Activated(self) end end)
+			self.busy=false
+			if not ok then warn(keep) return false end
+			if keep~=false and not self.closed then self:Close(item.Id or "submit") end
+			return keep~=false
+		end
+		local id=item.Id or ("Action"..i)
+		self.actions[id]=click
+		local button=action(bar,id,item.Label,u((i-1)/n,8*(i-1)/n,0,0),
+			u(1/n,-8*(n-1)/n,1,0),item.Variant or (i==n and "Primary" or "Secondary"),self.win.accent,click)
+		if item.Disabled then button.Interactable=false button.Caption.TextTransparency=.55 end
+	end
+end
+
+function Layer:Activate(id)
+	if self.closed or not self.actions or not self.actions[id] or not self.panel.Actions[id].Interactable then return false end
+	return self.actions[id]()
+end
+
+local function pairActions(opts,submit)
+	return {
+		{Id="Cancel",Label=opts.CancelText or "取消"},
+		{Id="Confirm",Label=opts.ConfirmText or "确定",Variant=opts.Danger and "Danger" or "Primary",Activated=submit}
+	}
+end
+
+function Window:Dialog(opts)
+	local prompt=opts.Input
+	local custom=opts.Render
+	local contentHeight=opts.ContentHeight or (prompt and 132 or 70)
+	local layer=self:_sheet(opts.Title or "提示",opts.Icon or (opts.Danger and "alert" or "message"),
+		opts.Width or 410,136+contentHeight,{Danger=opts.Danger,Footer=true,Dismissible=opts.Dismissible,
+		Closed=function(why)
+			if (why=="cancel" or why=="back" or why=="Cancel") and opts.Cancelled then opts.Cancelled() end
+			if opts.Closed then opts.Closed(why) end
+		end})
+	local body=layer.body
+	if custom then
+		custom(body,layer)
+	else
+		local t=wrap(body,"Message",opts.Message or "",px(6,1),u(1,-12,0,prompt and 47 or contentHeight-8),18,muted)
+		t.TextYAlignment=Enum.TextYAlignment.Top
+		if prompt then
+			layer.field,layer.editor=field(body,"Input",px(4,50),u(1,-8,0,42),opts.Placeholder,opts.Default,self,
+				{Icon=opts.InputIcon or "type",Clearable=opts.Clearable})
+			layer.error=text(body,"Error","",px(5,94),u(1,-10,0,28),16,danger)
+			layer.field:GetPropertyChangedSignal("Text"):Connect(function()
+				layer.error.Text=""
+				layer.editor:Paint(false)
+			end)
+		end
+	end
+	local function submit()
+		local value=prompt and layer.field.Text or nil
+		if prompt and opts.Validate then
+			local valid,why=opts.Validate(value)
+			if not valid then layer.editor:Paint(true) layer.error.Text=why or "请检查输入内容" return false end
+		end
+		if opts.Confirmed then return opts.Confirmed(value,layer) end
+	end
+	local buttons=opts.Buttons or pairActions(opts,submit)
+	if opts.Alert then buttons={buttons[#buttons]} end
+	layer:Buttons(buttons)
+	if layer.field and prompt and not opts.Buttons then
+		layer.field.FocusLost:Connect(function(enter)
+			if enter and opts.SubmitOnEnter~=false and not opts.Danger then layer:Activate("Confirm") end
+		end)
+		if opts.AutoFocus then task.defer(function()
+			if not layer.closed and self.layers[#self.layers]==layer then layer.field:CaptureFocus() end
+		end) end
+	end
+	return layer
+end
+
+function Window:Confirm(opts) return self:Dialog(opts) end
+function Window:Alert(opts)
+	local copyOpts=table.clone(opts)
+	copyOpts.Alert=true
+	return self:Dialog(copyOpts)
+end
+function Window:Prompt(opts)
+	local copyOpts=table.clone(opts)
+	copyOpts.Input=true
+	return self:Dialog(copyOpts)
+end
+
+function Window:Menu(opts)
+	local layer=self:_sheet(opts.Title or "更多操作",opts.Icon or "stack",390,80+60*#opts.Items,opts)
+	local root=self.layers[1]
+	for i,item in ipairs(opts.Items) do
+		local color=item.Danger and danger or self.accent
+		local b=button(layer.body,item.Id or ("Item"..i),px(2,60*(i-1)+2),u(1,-5,0,54),white,12)
+		b.BackgroundTransparency=.1
+		hover(b,.41)
+		local hasHint=item.Hint and item.Hint~=""
+		icon(b,item.Icon or (item.Children and "stack" or "controls"),u(0,24,.5,0),19,color)
+		text(b,"Label",item.Label,px(46,hasHint and 4 or 0),u(1,-80,0,hasHint and 23 or 54),18,item.Danger and danger or ink,medium)
+		if hasHint then text(b,"Hint",item.Hint,px(46,26),u(1,-74,0,22),15,subtle,regular) end
+		if item.Children then icon(b,"right",u(1,-20,.5,0),16,subtle) end
+		if item.Disabled then
+			b.Interactable=false
+			b.Label.TextColor3=line
+		end
+		b.Activated:Connect(function()
+			if item.Disabled or layer.closed then return end
+			if item.Children then self:Menu({Title=item.Label,Items=item.Children}) return end
+			if not item.KeepOpen then root:Close("select") end
+			if item.Activated then item.Activated(layer) end
+		end)
+	end
+	return layer
+end
+
+function Group:Button(opts)
+	local inset=self.window.compact and 6 or 12
+	local row=self:_row({Label="",Id=opts.Id,Searchable=opts.Searchable,Keywords=opts.Keywords},40+2*inset)
+	row:SetAttribute("SearchLabel",opts.Label)
+	local win=self.window
+	local c=attach(self,row,opts)
+	local side=opts.Secondary
+	local gap=opts.Items and 51 or (side and (side.Width or 108)+8 or 0)
+	local function run()
+		if c.loading or not c.enabled then return end
+		if opts.Activated then opts.Activated(c)
+		elseif opts.Items then win:Menu({Title=opts.Label,Items=opts.Items}) end
+	end
+	local main=action(row,"Main",opts.Label,px(18,inset),u(1,-36-gap,0,40),opts.Variant or "Primary",win.accent,run)
+	if side and side.Tooltip then c.tooltipTarget=main end
+	if opts.Tooltip then c:SetTooltip(opts.Tooltip) end
+	local spinner=box(main,"Busy",u(0,20,.5,0),px(16,16),nil,10)
+	spinner.AnchorPoint,spinner.Visible=center,false
+	local ring=stroke(spinner,white,0,2)
+	new("UIGradient",ring,{Transparency=NumberSequence.new(1,0)})
+	local spin=TweenService:Create(spinner,TweenInfo.new(.82,Enum.EasingStyle.Linear,Enum.EasingDirection.In,-1),{Rotation=360})
+	local function refresh(color)
+		paintButton(main,opts.Variant or "Primary",color)
+		ring.Color=main.Caption.TextColor3
+	end
+	win:_bind(refresh)
+	if opts.Items then
+		local arrow=button(row,"More",u(1,-61,0,inset),px(43,40),white,10)
+		icon(arrow,"down",pct(.5,.5),16,muted)
+		stroke(arrow,line,.25)
+		onActivate(arrow,function()
+			if c.enabled and not c.loading then win:Menu({Title=opts.MenuTitle or opts.Label,Items=opts.Items}) end
+		end)
+	elseif side then
+		local second=action(row,"Secondary",side.Label,u(1,-gap-10,0,inset),px(gap-8,40),
+			side.Variant or "Secondary",win.accent,function()
+				if c.enabled and not c.loading and side.Activated then side.Activated(c) end
+			end)
+		if side.Tooltip then win:SetTooltip(second,side.Tooltip) end
+		win:_bind(function(color) paintButton(second,side.Variant or "Secondary",color) end)
+	end
+	function c:SetLabel(value)
+		opts.Label=value
+		row:SetAttribute("SearchLabel",value)
+		if not self.loading then main.Caption.Text=value end
+		return self
+	end
+	function c:SetLoading(value,caption)
+		self.loading=value
+		self.busyCaption=caption
+		row.Interactable=self.enabled and not value
+		main.Caption.Text=value and (caption or "处理中…") or opts.Label
+		local show=value and win.speed>0 and main.AbsoluteSize.X/win.scale.Scale>118
+		spinner.Visible=show
+		main.Caption.Position=px(show and 27 or 4,0)
+		main.Caption.Size=u(1,show and -31 or -8,1,0)
+		if show then spin:Play() else spin:Cancel() end
+		return self
+	end
+	win.gui:GetAttributeChangedSignal("ReducedMotion"):Connect(function()
+		if c.loading then c:SetLoading(true,c.busyCaption) end
+	end)
+	main.Destroying:Connect(function() spin:Cancel() end)
+	return c
+end
+
+function Group:Submenu(opts)
+	local o=table.clone(opts)
+	o.Variant=o.Variant or "Secondary"
+	return self:Button(o)
+end
+
+function Group:Checkbox(opts)
+	local row,label=self:_row(opts,self.window.compact and 44 or 52)
+	local b=button(row,"Checkbox",px(0,0),full)
+	label.Size=u(1,-77,1,0)
+	local markBox=box(b,"Box",u(1,-29,.5,0),px(22,22),white,7)
+	markBox.AnchorPoint=center
+	local rim=stroke(markBox,line)
+	local tick,tintTick=icon(markBox,"check",pct(.5,.5),16,white)
+	opts.Default=opts.Default==true
+	local function paint(on,initial)
+		local win=self.window
+		local t=initial and 0 or win.speed
+		move(markBox,t,{BackgroundColor3=on and win.accent or white})
+		move(rim,t,{Color=on and win.accent or line})
+		tintTick(readable(win.accent))
+		if not initial then pulse(markBox,win,true) end
+		tick.Visible=on
+	end
+	local c=control(self,row,opts,paint)
+	self.window:_bind(function() paint(c:Get(),true) end)
+	onActivate(b,function() c:Set(not c:Get()) end)
+	return c
+end
+
+local function finite(v)
+	return type(v)=="number" and v==v and math.abs(v)<math.huge
+end
+
+local function bounds(lo,hi,step)
+	assert(finite(lo) and finite(hi) and finite(step) and hi>lo and step>0,"Invalid numeric range")
+	return function(n)
+		assert(finite(n),"Invalid number")
+		if n<=lo then return lo elseif n>=hi then return hi end
+		local snapped=lo+math.round((n-lo)/step)*step
+		if math.abs(hi-n)<math.abs(snapped-n) then return hi end
+		return math.clamp(tonumber(string.format("%.12g",snapped)),lo,hi)
+	end
+end
+
+-- Mouse placement can move the caret again after Focused. Re-select once
+-- after that layout pass, unless the player has already changed the text.
+local function selectText(entry)
+	local initial=entry.Text
+	local function selectAll()
+		if entry.Parent and entry:IsFocused() and entry.Text==initial then
+			entry.CursorPosition=#initial+1
+			entry.SelectionStart=1
+		end
+	end
+	selectAll()
+	task.delay(.045,selectAll)
+end
+
+local function editNumber(entry,get,set,format)
+	local function show() entry.Text=format(get()) end
+	entry.Focused:Connect(function()
+		entry.Text=tostring(get())
+		selectText(entry)
+	end)
+	entry.FocusLost:Connect(function()
+		local n=tonumber(entry.Text)
+		if finite(n) then set(n) end
+		show()
+	end)
+	return show
+end
+
+local function slider(group,opts,dual)
+	opts=table.clone(opts)
+	local tight=group.window.compact
+	local row,caption=group:_row(opts,opts.Height or (tight and 66 or 84))
+	local win=group.window
+	local lo,hi,step=opts.Min or 0,opts.Max or 100,opts.Step or 1
+	local snap=bounds(lo,hi,step)
+	local gap=dual and (opts.MinGap or 0) or 0
+	assert(gap>=0 and gap<=hi-lo,"Invalid MinGap")
+	local count=dual and 2 or 1
+	local function normalize(n)
+		if not dual then return snap(n) end
+		assert(#n==2 and finite(n[1]) and finite(n[2]),"Range needs two numbers")
+		local a,b=snap(math.min(n[1],n[2])),snap(math.max(n[1],n[2]))
+		if b-a<gap then b=math.min(hi,a+gap) a=math.max(lo,b-gap) end
+		return {a,b}
+	end
+	opts.Default=opts.Default or (dual and {lo,hi} or lo)
+	local width=dual and 65 or 79
+	local function format(n) return string.format("%.8g",n)..(opts.Unit or "") end
+	caption.Size=u(1,dual and -193 or -123,0,tight and 38 or 46)
+	local entries,thumbs,halos={},{},{}
+	for i=1,count do
+		local x=-18-width-(count-i)*(width+19)
+		local entry=field(row,i==1 and "Value" or "Upper",u(1,x,0,tight and 5 or 8),px(width,tight and 28 or 31),"",nil,win,{Compact=true})
+		entry.TextXAlignment,entry.TextSize,entry.Font=Enum.TextXAlignment.Center,16,bold
+		entries[i]=entry
+	end
+	if dual then box(row,"Separator",u(1,-width-32,0,tight and 19 or 23),px(9,2),line,2) end
+	local area=button(row,"Slider",px(25,tight and 33 or 36),u(1,-50,1,tight and -34 or -40))
+	if tight and not dual and not opts.Height then
+		-- Keep a full-width track for fine steps, long names and narrow cards.
+		local valueBox=entries[1].Parent
+		group.fitters=group.fitters or {}
+		group.fitters[row]=function(space)
+			local minTrack=math.max(132,math.ceil((hi-lo)/step))
+			local x=math.max(110,captionWidth(caption.Text,caption.TextSize)+46)
+			local inline=space-x-118>=minTrack
+			row.Size=u(row.Size.X.Scale,0,0,inline and win.rowHeight or 66)
+			caption.Size=inline and px(x-38,win.rowHeight) or u(1,-123,0,38)
+			valueBox.Position=u(1,-18-width,0,inline and (win.rowHeight-32)/2 or 5)
+			valueBox.Size=px(width,inline and 32 or 28)
+			area.Position=inline and px(x,0) or px(25,33)
+			area.Size=inline and u(1,-x-118,1,0) or u(1,-50,1,-34)
+		end
+		group:_refit(row)
+	end
+	local track=box(area,"Track",u(0,0,.5,-3.5),u(1,0,0,7),trackColor,9)
+	local fill=box(track,"Fill",px(0,0),full,white,9)
+	local sheen=new("UIGradient",fill,{})
+	local ticks=opts.Ticks
+	if ticks then
+		local n=math.clamp(math.floor(ticks==true and ((hi-lo)/step) or ticks),2,24)
+		for i=1,n-1 do
+			local mark=box(track,"Stop",pct(i/n,.5),px(3,3),white,3)
+			mark.AnchorPoint,mark.BackgroundTransparency=center,.34
+		end
+	end
+	for i=1,count do
+		local thumb=box(track,i==1 and "Thumb" or "UpperThumb",pct(0,.5),px(21,21),white,14)
+		thumb.AnchorPoint,thumb.ZIndex=center,2
+		local halo=box(thumb,"Halo",pct(.5,.5),px(24,24),win.accent,24)
+		halo.AnchorPoint,halo.BackgroundTransparency,halo.ZIndex=center,1,0
+		local cap=box(thumb,"Cap",pct(.5,.5),full,white,14)
+		cap.AnchorPoint=center
+		stroke(cap,win.accent,0,2)
+		local dot=box(cap,"Dot",pct(.5,.5),px(8,8),win.accent,7)
+		dot.AnchorPoint=center
+		thumbs[i],halos[i]=thumb,halo
+	end
+	local active,over
+	local function paint(v,initial)
+		local t=(initial or active) and 0 or win.speed
+		local first=dual and (v[1]-lo)/(hi-lo) or 0
+		local last=((dual and v[2] or v)-lo)/(hi-lo)
+		move(fill,t,{Position=pct(first,0),Size=pct(last-first,1)})
+		for i,thumb in ipairs(thumbs) do
+			local n=dual and v[i] or v
+			move(thumb,t,{Position=pct((n-lo)/(hi-lo),.5)})
+			entries[i].Text=format(n)
+		end
+	end
+	local c=control(group,row,opts,paint,normalize)
+	local function read(i) return dual and c.value[i] or c.value end
+	local function set(i,n)
+		if not c.enabled then return end
+		if not dual then c:Set(n) return end
+		local v=c:Get()
+		v[i]=i==1 and math.min(n,v[2]-gap) or math.max(n,v[1]+gap)
+		c:Set(v)
+	end
+	for i,entry in ipairs(entries) do
+		editNumber(entry,function() return read(i) end,function(v) set(i,v) end,format)
+	end
+	win:_bind(function(accent)
+		sheen.Color=ColorSequence.new(accent:Lerp(white,.23),accent)
+		for i,thumb in ipairs(thumbs) do
+			local color=opts.Color or accent
+			if opts.Color then sheen.Color=ColorSequence.new(color:Lerp(white,.3),color) end
+			thumb.Cap.UIStroke.Color,thumb.Cap.Dot.BackgroundColor3,halos[i].BackgroundColor3=color,color,color
+			entries[i].TextColor3=color:Lerp(ink,.35)
+		end
+	end)
+	local function heat()
+		for i,thumb in ipairs(thumbs) do
+			local down=active==i
+			local near=not active and over==i
+			local size=down and 39 or (near and 33 or 24)
+			move(halos[i],win.speed,{Size=px(size,size),BackgroundTransparency=down and .77 or near and .86 or 1})
+			local d=down and 12 or near and 10 or 8
+			move(thumb.Cap.Dot,win.speed,{Size=px(d,d)})
+			thumb.ZIndex=(down or near) and 3 or 2
+		end
+	end
+	local function mapped(x)
+		return lo+(hi-lo)*math.clamp((x-track.AbsolutePosition.X)/math.max(1,track.AbsoluteSize.X),0,1)
+	end
+	local function nearest(n)
+		if not dual then return 1 end
+		return n<(read(1)+read(2))/2 and 1 or 2
+	end
+	area.MouseMoved:Connect(function(x)
+		local nextIndex=nearest(mapped(x))
+		if over~=nextIndex then over=nextIndex heat() end
+	end)
+	area.MouseLeave:Connect(function() over=nil heat() end)
+	local detector=new("UIDragDetector",area,{ResponseStyle=Enum.UIDragDetectorResponseStyle.CustomOffset,
+		DragStyle=Enum.UIDragDetectorDragStyle.TranslateLine,DragAxis=Vector2.new(1,0),Enabled=c.enabled})
+	local before
+	local function slide(at)
+		if not active or not c.enabled then return end
+		local n=mapped(at.X)
+		if dual and read(1)==read(2) then
+			local nextIndex=nearest(n)
+			if nextIndex~=active then active=nextIndex heat() end
+		end
+		if snap(n)~=read(active) then set(active,n) end
+	end
+	detector.DragStart:Connect(function(at)
+		if not c.enabled then return end
+		before=c:Get()
+		active=nearest(mapped(at.X))
+		heat() slide(at)
+	end)
+	detector.DragContinue:Connect(slide)
+	detector.DragEnd:Connect(function(at)
+		if not active then return end
+		slide(at)
+		active=nil heat()
+		if opts.DragEnded and c.enabled then opts.DragEnded(c:Get(),before) end
+	end)
+	function c:_deactivate()
+		active,over=nil,nil
+		heat()
+		for _,entry in ipairs(entries) do if entry:IsFocused() then entry:ReleaseFocus() end end
+	end
+	function c:SetRange(min,max,increment)
+		assert(max-min>=gap,"Range too small")
+		local nextStep=increment or step
+		snap=bounds(min,max,nextStep)
+		lo,hi,step=min,max,nextStep
+		group:_refit(row)
+		self.default=normalize(self.default)
+		return self:Set(self:Get())
+	end
+	function c:Increment(delta,index)
+		local i=dual and index==2 and 2 or 1
+		set(i,read(i)+(delta or step))
+		return self
+	end
+	return c
+end
+
+function Group:Slider(opts) return slider(self,opts,false) end
+function Group:RangeSlider(opts) return slider(self,opts,true) end
+
+function Group:Stepper(opts)
+	local row,label=self:_row(opts)
+	local win=self.window
+	local lo,hi,step=opts.Min or 0,opts.Max or 100,opts.Step or 1
+	local snap=bounds(lo,hi,step)
+	opts.Default=opts.Default or lo
+	label.Size=u(1,-222,1,0)
+	local panel=box(row,"Stepper",u(1,-190,.5,-21),px(172,42),hex("1A1B21"),12)
+	stroke(panel,line,.45)
+	local value=field(panel,"Value",px(45,4),px(82,34),"",nil,win,{Compact=true})
+	value.TextXAlignment,value.Font=Enum.TextXAlignment.Center,bold
+	local keys={}
+	local function draw(n)
+		value.Text=string.format("%.8g",n)
+		for i,key in ipairs(keys) do
+			local enabled=i==1 and n>lo or i==2 and n<hi
+			key.button.Interactable=enabled
+			key.tint(enabled and win.accent:Lerp(ink,.31) or line)
+			move(key.button,win.speed,{BackgroundTransparency=enabled and 0 or .72})
+		end
+	end
+	local c=control(self,row,opts,draw,function(v) return snap(v) end)
+	local ticket=0
+	function c:Increment(amount)
+		if self.enabled then self:Set(self:Get()+(amount or step)) end
+		return self
+	end
+	function c:SetRange(min,max,increment)
+		snap=bounds(min,max,increment or step)
+		lo,hi,step=min,max,increment or step
+		self.default=snap(self.default)
+		return self:Set(self:Get())
+	end
+	function c:_deactivate()
+		ticket+=1
+		if value:IsFocused() then value:ReleaseFocus() end
+	end
+	for i,delta in ipairs({-1,1}) do
+		local name=delta==-1 and "Minus" or "Plus"
+		local b=button(panel,name,px(i==1 and 4 or 131,4),px(37,34),white,9)
+		local symbol,tint=icon(b,delta==-1 and "minus" or "plus",pct(.5,.5),16,muted)
+		feedback(b,symbol)
+		keys[i]={button=b,tint=tint}
+		local repeated=false
+		local function stop() ticket+=1 end
+		b.MouseButton1Down:Connect(function()
+			stop()
+			repeated=false
+			local token=ticket
+			if opts.Repeat==false then return end
+			task.delay(.38,function()
+				while ticket==token and c.enabled and row.Parent and row.Visible and b.Interactable and self.page.body.Visible
+					and win.frame.Visible and not win.popup and #win.layers==0 do
+					repeated=true
+					c:Increment(delta*step)
+					task.wait(.085)
+				end
+			end)
+		end)
+		b.MouseButton1Up:Connect(stop)
+		b.MouseLeave:Connect(stop)
+		onActivate(b,function()
+			if not repeated and b.Interactable then c:Increment(delta*step) end
+			repeated=false
+		end)
+	end
+	editNumber(value,function() return c:Get() end,function(n) if c.enabled then c:Set(n) end end,tostring)
+	win:_bind(function(color) value.TextColor3=color:Lerp(ink,.32) draw(c:Get()) end)
+	return c
+end
+
+function Group:Progress(opts)
+	local height=opts.Height or (self.window.compact and 56 or 73)
+	local row,title=self:_row(opts,height)
+	title.Size=u(1,-105,0,height-20)
+	local value=text(row,"Value","",u(1,-92,0,0),px(72,height-20),16,ink,bold,Enum.TextXAlignment.Right)
+	local track=box(row,"Track",px(20,height-19),u(1,-40,0,8),trackColor,5)
+	local fill=box(track,"Fill",px(0,0),full,white,5)
+	local gradient=new("UIGradient",fill,{})
+	self.window:_bind(function(c)
+		gradient.Color=ColorSequence.new(c:Lerp(white,.28),c)
+		value.TextColor3=c:Lerp(ink,.27)
+	end)
+	opts.Default=opts.Default or 0
+	return control(self,row,opts,function(n,initial)
+		value.Text=tostring(math.round(n)).."%"
+		move(fill,initial and 0 or self.window.speed*1.15,{Size=pct(n/100,1)})
+	end,function(v) return math.clamp(v,0,100) end)
+end
+
+function Group:Summary(opts)
+	local row,label=self:_row(opts,62)
+	label.TextSize=19
+	local swatch=box(row,"Swatch",px(20,11),px(40,40),opts.Color or self.window.accent,12)
+	stroke(swatch,ink,.9)
+	local _,tint=icon(swatch,opts.Icon or "bookmark",pct(.5,.5),20,readable(swatch.BackgroundColor3))
+	label.Position,label.Size,label.Font,label.TextColor3=px(72,5),u(1,-89,0,27),bold,ink
+	local detail=text(row,"Detail",opts.Text or "",px(72,31),u(1,-89,0,24),typeSize.detail,subtle,regular)
+	local c=attach(self,row,opts)
+	local win=self.window
+	function c:Set(title,description,color)
+		label.Text=title
+		detail.Text=description or ""
+		if color then
+			tint(readable(color))
+			move(swatch,win.speed,{BackgroundColor3=color})
+		end
+		return self
+	end
+	return c
+end
+
+function Group:Paragraph(opts)
+	local row,label=self:_row(opts,opts.Height or 85)
+	label.Size=u(1,-38,0,35)
+	label.TextColor3,label.Font,label.TextSize=ink,bold,19
+	local message=wrap(row,"Message",opts.Text or "",px(20,33),u(1,-40,1,-39),typeSize.detail,muted)
+	message.TextYAlignment=Enum.TextYAlignment.Top
+	local c=attach(self,row,opts)
+	function c:Set(value) message.Text=value return self end
+	function c:Get() return message.Text end
+	return c
+end
+
+function Group:Divider(label)
+	local row,t=self:_row({Label=label or "",Searchable=false},label and 40 or 12)
+	t.Size=u(1,-40,1,0)
+	t.TextSize,t.Font,t.TextColor3=15,bold,subtle
+	return row
+end
+
+local function optionButtons(group,opts,radio)
+	assert(#opts.Options>0,"Options required")
+	local count=#opts.Options
+	local row,label=group:_row(opts,radio and 42+count*38 or 84)
+	label.Size=u(1,-40,0,40)
+	local area=box(row,"Choices",px(17,39),u(1,-34,1,-50),radio and nil or trackColor,11)
+	area.BackgroundTransparency=radio and 1 or .62
+	local thumb
+	if not radio then
+		thumb=box(area,"Selection",px(3,3),u(1/count,-6,1,-6),white,9)
+		stroke(thumb,ink,.91)
+	end
+	local buttons={}
+	for i,name in ipairs(opts.Options) do
+		local b=button(area,"Choice"..i,radio and px(0,(i-1)*38) or u((i-1)/count,3,0,3),
+			radio and u(1,0,0,38) or u(1/count,-6,1,-6),white,9)
+		if radio then
+			local dot=box(b,"Radio",px(5,11),px(17,17),nil,10)
+			stroke(dot,line,0,1.5)
+			box(dot,"Selected",pct(.5,.5),px(11,11),group.window.accent,8).AnchorPoint=center
+		end
+		text(b,"Title",name,px(radio and 34 or 0,0),u(1,radio and -38 or 0,1,0),17,ink,medium,
+			radio and Enum.TextXAlignment.Left or Enum.TextXAlignment.Center)
+		buttons[i]=b
+	end
+	local function paint(value,initial)
+		local t=initial and 0 or group.window.speed
+		for i,b in ipairs(buttons) do
+			local chosen=opts.Options[i]==value
+			local c=group.window.accent
+			b.BackgroundTransparency=1
+			move(b.Title,t,{TextColor3=chosen and c:Lerp(ink,.22) or muted})
+			if chosen and thumb then move(thumb,t*1.23,{Position=u((i-1)/count,3,0,3)},Enum.EasingStyle.Quart) end
+			b.Title.Font=chosen and bold or medium
+			if radio then
+				b.Radio.Selected.BackgroundColor3=c
+				move(b.Radio.Selected,t,{Size=chosen and px(11,11) or px(0,0),BackgroundTransparency=chosen and 0 or 1})
+				move(b.Radio.UIStroke,t,{Color=chosen and c or line})
+			end
+		end
+	end
+	opts.Default=opts.Default or opts.Options[1]
+	local c=control(group,row,opts,paint,function(v) assert(table.find(opts.Options,v),"Unknown option") return v end)
+	group.window:_bind(function() paint(c:Get(),true) end)
+	for i,b in ipairs(buttons) do onActivate(b,function() c:Set(opts.Options[i]) end) end
+	return c
+end
+
+function Group:Radio(opts) return optionButtons(self,opts,true) end
+function Group:Segmented(opts) return optionButtons(self,opts,false) end
+
+-- Pickers use the safe area so a clipped/scrolled page cannot crop the menu.
+-- A circular pool keeps just the visible rows and a small overscan margin.
+-- The logical index is independent of both the pool slot and the filtered rank.
+local function listPool(list,pitch,scale,make,bind,capacity)
+	local slots={}
+	local state={count=0}
+	local function paint(force)
+		local n=state.count
+		local first=math.clamp(math.floor(list.CanvasPosition.Y/(pitch*scale()))-1,1,math.max(1,n-capacity+1))
+		if not force and state.first==first then return end
+		state.first=first
+		local last=math.min(n,first+capacity-1)
+		for i,slot in pairs(slots) do
+			if slot.rank and (slot.rank<first or slot.rank>last or force) then
+				slot.rank=nil
+				slot.node.Visible=false
+			end
+		end
+		for rank=first,last do
+			local i=(rank-1)%capacity+1
+			local slot=slots[i]
+			if not slot then
+				slot={}
+				slot.node=make(slot)
+				slots[i]=slot
+			end
+			if slot.rank~=rank then
+				slot.rank=rank
+				slot.node.Position=px(2,(rank-1)*pitch+2)
+				bind(slot,rank)
+				slot.node.Visible=true
+			end
+		end
+	end
+	function state:Set(count,offset)
+		self.count=count
+		list.CanvasSize=px(0,count*pitch)
+		list.CanvasPosition=Vector2.new(0,offset or 0)
+		paint(true)
+	end
+	function state:Reveal(rank)
+		local step=pitch*scale()
+		local y=math.min((rank-1)*step,math.max(list.CanvasPosition.Y,rank*step-list.AbsoluteWindowSize.Y))
+		list.CanvasPosition=Vector2.new(0,math.max(0,y))
+		paint(false)
+	end
+	list:GetPropertyChangedSignal("CanvasPosition"):Connect(function() paint(false) end)
+	return state
+end
+
+-- Search the live labels, never the contents of text boxes.
+local function displayValue(v)
+	if typeof(v)=="Color3" then return "#"..v:ToHex():upper() end
+	if type(v)=="boolean" then return v and "开启" or "关闭" end
+	if type(v)=="table" then
+		if type(v[1])=="number" then return tostring(v[1]).." – "..tostring(v[2]) end
+		return #v>0 and table.concat(v,"、") or "未选择"
+	end
+	return tostring(v)
+end
+
+function Window:Find(query)
+	local q=(query or ""):lower():match("^%s*(.-)%s*$")
+	local found={}
+	local function add(page,group,row,label,icon,extra)
+		if label=="" or not row.Parent or row:GetAttribute("Hidden") then return end
+		local groupName=group and group.frame.Heading.Text or ""
+		local title=plain(label):lower()
+		local section=self.grouped and page.tabGroup.title or ""
+		local aliases=page.options.Keywords or ""
+		if type(aliases)=="table" then aliases=table.concat(aliases," ") end
+		local haystack=plain(table.concat({title,section,page.title,aliases,groupName,extra or ""}," ")):lower()
+		for term in q:gmatch("%S+") do
+			if not haystack:find(term,1,true) then return end
+		end
+		local rank=title==q and 0 or (title:find(q,1,true)==1 and 1 or (title:find(q,1,true) and 2 or 3))
+		if q=="" then
+			local visit=table.find(self.visits,row)
+			rank=visit or (row==page.body and 10 or 20)
+		end
+		table.insert(found,{Page=page,Group=group,Frame=row,Label=label,Icon=icon,Rank=rank,Index=#found+1})
+	end
+	for _,page in ipairs(self.pages) do
+		add(page,nil,page.body,page.title,self.navigation.Icons and page.options.Icon or "stack",string.format("%02d",page.index))
+		for _,item in ipairs(page.items) do
+			local group=item.owner
+			if group and group.searchable then
+				for _,row in ipairs(group.rows) do
+					if row:GetAttribute("Searchable")~=false then
+						local label=row:GetAttribute("SearchLabel") or row.Label.Text
+						add(page,group,row,label,group.symbol,row:GetAttribute("SearchTerms"))
+					end
+				end
+			elseif item.actions then
+				for _,b in ipairs(item.actions) do
+					if b.Visible and b:GetAttribute("Searchable")~=false then
+						add(page,nil,b,b.Label.Text,"controls",b:GetAttribute("SearchTerms"))
+					end
+				end
+			end
+		end
+	end
+	table.sort(found,function(a,b)
+		if a.Rank==b.Rank then return a.Index<b.Index end
+		return a.Rank<b.Rank
+	end)
+	return found
+end
+
+function Window:Reveal(result)
+	if self.dead or type(result)~="table" or not result.Page or result.Page.window~=self then return false end
+	local target,page=result.Frame,result.Page
+	if not target.Parent or target:GetAttribute("Hidden") then return false end
+	if not self.frame.Visible then self:SetVisible(true) elseif self.mini then self:SetMinimized(false) end
+	if result.Group and result.Group.collapsed then result.Group:Collapse(false,true) end
+	page:Select()
+	local visits=self.visits
+	local old=table.find(visits,target)
+	if old then table.remove(visits,old) end
+	table.insert(visits,1,target)
+	if #visits>5 then table.remove(visits) end
+	if target==page.body then return true end
+	task.defer(function()
+		if self.dead or self.current~=page or not target.Parent or not target.Visible then return end
+		local body=page.body
+		local y=target.AbsolutePosition.Y-body.AbsolutePosition.Y+body.CanvasPosition.Y
+		local h=body.AbsoluteWindowSize.Y
+		local destination=math.clamp(y-(h-target.AbsoluteSize.Y)/2,0,math.max(0,body.AbsoluteCanvasSize.Y-h))
+		if y<body.CanvasPosition.Y+3 or y+target.AbsoluteSize.Y>body.CanvasPosition.Y+h-3 then
+			move(body,self.speed,{CanvasPosition=Vector2.new(0,destination)})
+		end
+		if self.spotlight then self.spotlight:Destroy() end
+		local flash=box(target,"Spotlight",px(3,2),u(1,-6,1,-4),self.accent,12)
+		self.spotlight=flash
+		flash.BackgroundTransparency,flash.ZIndex=.90,6
+		local edge=stroke(flash,self.accent,.27,1.5)
+		task.delay(.72,function()
+			if not flash.Parent then return end
+			move(flash,self.speed*2,{BackgroundTransparency=1})
+			move(edge,self.speed*2,{Transparency=1})
+			task.wait(self.speed*2)
+			if self.spotlight==flash then self.spotlight=nil end
+			flash:Destroy()
+		end)
+	end)
+	return true
+end
+
+function Window:OpenSearch(initial)
+	if self.dead or #self.pages==0 or #self.layers>0 then return end
+	if not self.frame.Visible then self:SetVisible(true) elseif self.mini then self:SetMinimized(false) end
+	local layer=self:_sheet("快速查找","search",488,424)
+	local body=layer.body
+	body.CanvasSize=px(0,0)
+	body.ScrollingEnabled=false
+	local search=field(body,"Query",px(5,5),u(1,-10,0,42),"搜索标签、控件或设置名称",initial or "",self)
+	layer.field=search
+	local summary=text(body,"Summary","",px(8,50),u(.5,-8,0,32),15,subtle)
+	local help=text(body,"Hint","上下键选择，回车定位",u(.5,-6,0,50),u(.5,0,0,32),14,subtle,regular,Enum.TextXAlignment.Right)
+	help.Visible=UserInputService.PreferredInput==Enum.PreferredInput.KeyboardAndMouse
+	local results=scroll(body,"Results")
+	results.Position,results.Size=px(2,82),u(1,-4,1,-82)
+	local empty=text(results,"Empty","未找到匹配项，试试更短的关键词",px(0,0),full,16,muted,medium,Enum.TextXAlignment.Center)
+	local items,nodes={},{}
+	local active=1
+	local function draw(slot,animated)
+		local b=slot.node
+		local on=slot.rank==active
+		move(b,animated and self.speed*.7 or 0,{BackgroundTransparency=on and 0 or 1})
+		b.IconPlate.BackgroundColor3=on and self.accent or self.accent:Lerp(white,.87)
+		slot.tint(on and readable(self.accent) or self.accent:Lerp(ink,.17))
+		b.Title.TextColor3=on and self.accent:Lerp(ink,.5) or ink
+		b.Go.Visible=on
+	end
+	local pool
+	local function selectIndex(i,reveal)
+		if not items[i] then return end
+		active=i
+		if reveal then pool:Reveal(i) end
+		for _,slot in ipairs(nodes) do if slot.rank then draw(slot,true) end end
+	end
+	local function activate(i)
+		if layer.closed or not items[i] then return end
+		layer:Close("select")
+		self:Reveal(items[i])
+	end
+	local function make(slot)
+		local b=button(results,"Result",px(2,0),u(1,-7,0,48),self.accent:Lerp(white,.845),12)
+		box(b,"IconPlate",px(9,7),px(34,34),white,10)
+		text(b,"Title","",px(54,3),u(1,-94,0,23),17,ink,bold)
+		text(b,"Path","",px(54,24),u(1,-94,0,20),14,subtle,regular)
+		icon(b,"right",u(1,-22,.5,0),15,self.accent:Lerp(ink,.16)).Name="Go"
+		b.MouseMoved:Connect(function()
+			if slot.rank and slot.rank~=active then selectIndex(slot.rank,false) end
+		end)
+		b.Activated:Connect(function() activate(slot.rank) end)
+		table.insert(nodes,slot)
+		return b
+	end
+	local function bind(slot,i)
+		local b,hit=slot.node,items[i]
+		b.Name="Result"..i
+		b.Title.Text=hit.Label
+		local prefix=self.grouped and hit.Page.tabGroup.title.."   /   " or ""
+		if hit.Frame==hit.Page.body then
+			b.Path.Text=prefix..string.format("标签  %02d  /  %02d",hit.Page.index,#self.pages)
+		else
+			b.Path.Text=prefix..hit.Page.title.."   /   "..(hit.Group and hit.Group.frame.Heading.Text or "页面操作")
+		end
+		if slot.icon then slot.icon:Destroy() end
+		slot.icon,slot.tint=icon(b.IconPlate,hit.Icon,pct(.5,.5),18,self.accent)
+		draw(slot,false)
+	end
+	pool=listPool(results,52,function() return layer.scale.Scale end,make,bind,9)
+	local function refresh()
+		if layer.closed then return end
+		items=self:Find(search.Text)
+		active=1
+		local blank=not search.Text:match("%S")
+		summary.Text=blank and (#self.visits>0 and "最近访问与全部设置" or "全部标签与控件") or ("匹配 "..#items.." 项")
+		empty.Visible=#items==0
+		pool:Set(#items,0)
+	end
+	search:GetPropertyChangedSignal("Text"):Connect(refresh)
+	refresh()
+	local key=UserInputService.InputBegan:Connect(function(input)
+		if layer.closed or self.layers[#self.layers]~=layer or input.UserInputType~=Enum.UserInputType.Keyboard then return end
+		local k=input.KeyCode
+		if k==Enum.KeyCode.Escape then layer:Close("cancel") return end
+		if #items==0 then return end
+		if k==Enum.KeyCode.Up or k==Enum.KeyCode.Down then
+			selectIndex((active-1+(k==Enum.KeyCode.Up and -1 or 1))%#items+1,true)
+		elseif k==Enum.KeyCode.Return or k==Enum.KeyCode.KeypadEnter then
+			activate(active)
+		end
+	end)
+	layer.root.Destroying:Connect(function() key:Disconnect() end)
+	layer.onClose=function() key:Disconnect() end
+	search.FocusLost:Connect(function(enter) if enter then activate(active) end end)
+	if UserInputService.PreferredInput==Enum.PreferredInput.KeyboardAndMouse then
+		task.defer(function() if not layer.closed then search:CaptureFocus() end end)
+	end
+	return layer
+end
+
+-- Configuration transfer keeps draft text in the lower dialog while reviewing.
+local function configText(part,value,other)
+	if part.Layout=="标签布局" then
+		local n=0
+		for _ in pairs(value.Pages) do n+=1 end
+		return string.format("%s · %d 项置顶 · %d 项自定义",value.Collapsed and "图标栏" or "展开",#value.Pins,n)
+	end
+	if not part.Layout then return displayValue(value) end
+	local fields={}
+	local function position(label,p,previous)
+		if same(p,previous) then return end
+		local description="自动"
+		if p then
+			if p[1]==0 and p[3]==0 then
+				description=("%d, %d"):format(p[2],p[4])
+			else
+				description=("%g%% %+d, %g%% %+d"):format(p[1]*100,p[2],p[3]*100,p[4])
+			end
+		end
+		table.insert(fields,label.." "..description)
+	end
+	if value.Collapsed~=other.Collapsed then table.insert(fields,value.Collapsed and "折叠" or "展开") end
+	position("横屏",value.Landscape,other.Landscape)
+	position("竖屏",value.Portrait,other.Portrait)
+	position("位置",value.Position,other.Position)
+	return table.concat(fields," / ")
+end
+
+function Window:ConfigDialog(mode,options)
+	assert(mode=="Import" or mode=="Export","Use Import or Export")
+	options=options or {}
+	local export=mode=="Export"
+	local layer=self:_sheet(export and "导出配置" or "导入配置","stack",492,385,{Footer=true})
+	local body=layer.body
+	local caption=export and "选中并复制下方文本，保存到本地。" or "粘贴配置文本，确认更改后才会生效。"
+	text(body,"Hint",caption,px(6,0),u(1,-12,0,30),16,muted)
+	local initial=export and self:ExportConfig(true) or (options.Text or "")
+	local entry,editor=field(body,"JSON",px(5,38),u(1,-10,0,170),"粘贴 JSON 配置",initial,self,
+		{MultiLine=true,Clearable=not export,RichText=false})
+	layer.field=entry
+	entry.Font,entry.TextSize=Enum.Font.Code,16
+	local status=text(body,"Status","",px(7,214),u(1,-14,0,30),15,muted)
+	local function resetStatus()
+		editor:Paint(false)
+		status.TextColor3=muted
+		status.Text=export and string.format("共 %d 项设置",#self.flagOrder) or
+			(entry.Text=="" and "未输入配置" or string.format("已输入 %d 个字符",utf8.len(entry.Text) or 0))
+	end
+	local function issue(message)
+		editor:Paint(true)
+		status.TextColor3=danger
+		status.Text=message
+		return false
+	end
+	entry:GetPropertyChangedSignal("Text"):Connect(function()
+		if export and entry.Text~=initial then entry.Text=initial end
+		resetStatus()
+	end)
+	resetStatus()
+	function layer:SelectAll()
+		if self.closed then return end
+		entry:CaptureFocus()
+		selectText(entry)
+	end
+	if export then
+		layer:Buttons({
+			{Id="SelectAll",Label="全选文本",Activated=function() layer:SelectAll() return false end},
+			{Id="Done",Label="完成",Variant="Primary"},
+		})
+		return layer
+	end
+	local function review()
+		local source=entry.Text
+		local ok,changes,matched=self:PreviewConfig(source)
+		if not ok then return issue(changes) end
+		if #changes==0 then
+			status.TextColor3=muted
+			status.Text="配置与当前设置一致，无需导入"
+			return false
+		end
+		if entry:IsFocused() then entry:ReleaseFocus() end
+		local preview=self:_sheet("检查更改","stack",492,math.min(454,184+54*#changes),{Footer=true})
+		local list=preview.body
+		local y=41
+		text(list,"Summary",string.format("将更新 %d 项，保留 %d 项相同设置",#changes,matched-#changes),px(7,0),u(1,-14,0,35),16,muted)
+		for i,part in ipairs(changes) do
+			local oldText=configText(part,part.Before,part.After)
+			local newText=configText(part,part.After,part.Before)
+			local long=math.max(utf8.len(oldText),utf8.len(newText))>9
+			local strip=box(list,"Change"..i,px(4,y),u(1,-12,0,long and 78 or 49),white,10)
+			y+=long and 83 or 54
+			text(strip,"Label",part.Label,px(12,3),u(.45,-18,0,24),16,ink,bold)
+			text(strip,"Page",part.Page,px(12,25),u(.45,-18,0,19),14,subtle,regular)
+			local before=text(strip,"Before",oldText,u(.4,0,0,0),u(.27,-8,1,0),15,subtle,regular,Enum.TextXAlignment.Right)
+			local arrow=icon(strip,"right",pct(.70,.5),13,subtle)
+			local after=text(strip,"After",newText,u(.73,4,0,0),u(.27,-12,1,0),15,self.accent:Lerp(ink,.34),bold)
+			if long then
+				before.Position,before.Size=px(6,47),u(.5,-19,0,24)
+				after.Position,after.Size=u(.5,13,0,47),u(.5,-19,0,24)
+				arrow.Position=u(.5,0,0,59)
+			end
+		end
+		list.CanvasSize=px(0,y+4)
+		preview:Buttons({
+			{Id="Back",Label="返回编辑"},
+			{Id="Apply",Label="确认导入",Variant="Primary",Activated=function()
+				local success,result=self:ImportConfig(source)
+				if not success then preview:Close("back") return issue(result) end
+				layer:Close("applied")
+				if options.Applied then options.Applied(#changes) end
+				self:Notify({Title="配置已导入",Message=string.format("已更新 %d 项设置。",#changes)})
+			end},
+		})
+		return false
+	end
+	layer:Buttons({
+		{Id="Cancel",Label="取消"},
+		{Id="Review",Label="检查更改",Variant="Primary",Activated=review},
+	})
+	return layer
+end
+
+local function checkedOptions(list)
+	assert(type(list)=="table" and #list>0,"Options required")
+	local seen={}
+	for _,name in ipairs(list) do
+		assert(type(name)=="string" and not seen[name],"Options must be unique strings")
+		seen[name]=true
+	end
+	return table.clone(list),seen
+end
+
+local function picker(group,opts,multi)
+	opts=table.clone(opts)
+	local validOptions
+	opts.Options,validOptions=checkedOptions(opts.Options)
+	local win=group.window
+	local row,label=group:_row(opts,opts.Height or win.rowHeight)
+	local limit=opts.MaxSelected or math.huge
+	assert(not multi or (limit>=1 and (limit==math.huge or limit%1==0)),"Invalid MaxSelected")
+	label.Size=u(.44,-26,1,0)
+	local open=button(row,"Dropdown",u(.44,0,.5,0),u(.56,-18,0,40),white,11)
+	open.AnchorPoint=Vector2.new(0,.5)
+	if multi then
+		open.Position,open.Size=u(.35,0,.5,0),u(.65,-18,0,42)
+		label.Size=u(.35,-22,1,0)
+	end
+	local paint=surface(open,win)
+	local arrow,tint=icon(open,"down",u(1,-20,.5,0),16,muted)
+	local decorated=(opts.Colors or opts.Icons) and not multi
+	local start=decorated and 43 or 13
+	local value=text(open,"Value","",px(start,0),u(1,-start-(multi and 63 or 36),1,0),typeSize.value,ink)
+	local badge,c,refreshMenu
+	local chips={}
+	local function glyph(parent,name,at)
+		local col=opts.Colors and opts.Colors[name]
+		local id=opts.Icons and opts.Icons[name]
+		if not col and not id then return end
+		col=col or win.accent
+		local dot=box(parent,"Symbol",at,px(24,24),col:Lerp(white,.84),12)
+		dot.AnchorPoint=center
+		if id then icon(dot,id,pct(.5,.5),15,col)
+		else
+			local inner=box(dot,"Dot",pct(.5,.5),px(13,13),col,9)
+			inner.AnchorPoint=center
+		end
+		return dot
+	end
+	if multi then
+		badge=box(open,"Count",u(1,-48,.5,0),px(29,24),white,8)
+		badge.AnchorPoint=center
+		text(badge,"Number","",px(0,0),full,14,ink,bold,Enum.TextXAlignment.Center)
+		for i=1,2 do
+			local chip=button(open,"Tag"..i,u(0,7,.5,0),px(62,28),white,8)
+			chip.AnchorPoint=Vector2.new(0,.5)
+			text(chip,"NameLabel","",px(7,0),u(1,-25,1,0),15,ink,medium)
+			local remove=button(chip,"Remove",u(1,-25,0,0),u(0,25,1,0))
+			local cross=icon(remove,"close",pct(.5,.5),11,subtle)
+			feedback(remove,cross)
+			hover(chip,.25)
+			onActivate(chip,function() c:Open() end)
+			onActivate(remove,function()
+				if not c.enabled then return end
+				local list=c:Get()
+				if list[i] then table.remove(list,i) c:Set(list) end
+			end)
+			chips[i]=chip
+		end
+	end
+	local function showTags(v)
+		local width=math.floor(open.AbsoluteSize.X/win.scale.Scale)
+		local n=math.min(#v,width>=166 and 2 or 1)
+		if n==2 and #v>2 and width<194 then n=1 end
+		local more=#v-n
+		local free=math.max(34,width-40-(more>0 and 33 or 0))
+		local each=math.min(n==2 and 78 or 112,math.floor((free-5)/math.max(n,1)))
+		for i,chip in ipairs(chips) do
+			chip.Visible=i<=n
+			if chip.Visible then
+				local col=opts.Colors and opts.Colors[v[i]] or win.accent
+				chip.BackgroundColor3=col:Lerp(white,.81)
+				chip.NameLabel.TextColor3=col:Lerp(ink,.45)
+				chip.NameLabel.Text=v[i]
+				chip.Position=u(0,7+(each+5)*(i-1),.5,0)
+				chip.Size=px(each,28)
+			end
+		end
+		badge.Visible=more>0
+		badge.Number.Text="+"..more
+		value.Visible=n==0
+	end
+	local function normalize(v)
+		if not multi then assert(validOptions[v],"Unknown value") return v end
+		for k in pairs(v) do assert(type(k)=="number" and k>=1 and k<=#v and k%1==0,"Expected list") end
+		local list,used={},{}
+		for _,name in ipairs(v) do
+			assert(validOptions[name],"Unknown value")
+			if not used[name] then table.insert(list,name) used[name]=true end
+		end
+		assert(#list<=limit,"Too many selected options")
+		return list
+	end
+	local symbol
+	local function draw(v)
+		if multi then
+			value.Text=#v==0 and (opts.Placeholder or "未选择") or table.concat(v,"、")
+			value.TextColor3=#v==0 and subtle or ink
+			showTags(v)
+		else
+			value.Text=v
+			if symbol then symbol:Destroy() end
+			if decorated then symbol=glyph(open,v,u(0,22,.5,0)) end
+		end
+	end
+	opts.Default=opts.Default or (multi and {} or opts.Options[1])
+	c=control(group,row,opts,draw,normalize)
+	if multi then
+		open:GetPropertyChangedSignal("AbsoluteSize"):Connect(function() showTags(c.value) end)
+		function c:Clear() return self:Set({}) end
+		function c:ToggleOption(name)
+			local list=self:Get()
+			local index=table.find(list,name)
+			if index then table.remove(list,index)
+			elseif #list>=limit or not table.find(opts.Options,name) then return false
+			else table.insert(list,name) end
+			self:Set(list)
+			return true
+		end
+	end
+	local set=c.Set
+	function c:Set(nextValue,silent)
+		self:Close()
+		return set(self,nextValue,silent)
+	end
+	local function highlight(active)
+		paint(active)
+		tint(active and win.accent or muted)
+		move(arrow,win.speed,{Rotation=active and 180 or 0})
+	end
+	win:_bind(function(color)
+		if badge then
+			showTags(c.value)
+			badge.BackgroundColor3=color:Lerp(white,.81)
+			badge.Number.TextColor3=color:Lerp(ink,.32)
+		end
+		if decorated then draw(c:Get()) end
+		highlight(win.popupOwner==c)
+		if refreshMenu then refreshMenu() end
+	end)
+	function c:IsOpen() return win.popupOwner==self end
+	function c:Close()
+		if self:IsOpen() then win:_dismissPopup() end
+		return self
+	end
+	c._deactivate=c.Close
+	function c:SetOptions(options)
+		local list,valid=checkedOptions(options)
+		self:Close()
+		opts.Options,validOptions=list,valid
+		local function keep(v)
+			if not multi then return table.find(list,v) and v or list[1] end
+			local result={}
+			for _,o in ipairs(v) do if validOptions[o] then table.insert(result,o) end end
+			return result
+		end
+		self.default=keep(self.default)
+		return self:Set(keep(self:Get()))
+	end
+
+	function c:Open()
+		if self:IsOpen() then return true end
+		if win.dead or not self.enabled or not row.Visible or group.page~=win.current or win.mini or not win.frame.Visible
+			or #win.layers>0 then return false end
+		win:_dismiss()
+		local draft=self:Get()
+		local searchable=opts.Search==true or (opts.Search==nil and (multi or #opts.Options>=7))
+		local step=win.stacked and 46 or 42
+		local top=searchable and 57 or (multi and 46 or 8)
+		local bottom=multi and 60 or 8
+		local desired=math.min(#opts.Options,6)*step+top+bottom
+		local shield=box(win.safe,"DropdownLayer",px(0,0),full)
+		shield.ZIndex=18
+		local outside=button(shield,"Dismiss",px(-220,-220),u(1,440,1,440),ink)
+		outside.BackgroundTransparency=1
+		win.popup,win.popupOwner=shield,self
+		highlight(true)
+		local dock=box(shield,"Dock",px(0,0),px(0,0))
+		dock.ZIndex=2
+		local dockScale=new("UIScale",dock,{Scale=win.scale.Scale})
+		local dim,scale,rows,blurInput
+		local matches=#opts.Options
+		-- Reuse the same TextBox, draft and list while the keyboard changes the safe area.
+		local function layout(animate)
+			if win.popup~=shield then return end
+			-- FocusLost precedes Activated. Keep the touched option under the finger until release.
+			if blurInput and blurInput.UserInputType==Enum.UserInputType.Touch
+				and (blurInput.UserInputState==Enum.UserInputState.Begin or blurInput.UserInputState==Enum.UserInputState.Change) then return end
+			local bounds=win.safe.AbsoluteSize
+			local height=bounds.Y
+			local keyboard=searchable and UserInputService.OnScreenKeyboardVisible
+			if keyboard then
+				local inset=game:GetService("GuiService"):GetGuiInset()
+				local edge=UserInputService.OnScreenKeyboardPosition.Y-inset.Y-win.safe.AbsolutePosition.Y
+				if edge>0 then height=math.min(height,edge) end
+			end
+			scale=win.scale.Scale
+			if keyboard then scale=math.min(scale,math.max(.55,height/(top+bottom+step+24))) end
+			dockScale.Scale=scale
+			local safe=Vector2.new(bounds.X,height)/scale
+			local anchor=(open.AbsolutePosition-win.safe.AbsolutePosition)/scale
+			local extent=open.AbsoluteSize/scale
+			local gap=8
+			local w=math.min(safe.X-22,math.max(extent.X,multi and 306 or (searchable and 274 or 198)))
+			local below=safe.Y-anchor.Y-extent.Y-gap-10
+			local above=anchor.Y-gap-10
+			local up=below<desired and above>below
+			local room=up and above or below
+			local side=not keyboard and multi and not win.stacked and room<desired
+				and math.max(safe.X-anchor.X-extent.X,anchor.X)>w+21
+			local floating=not side and (keyboard or anchor.Y<0 or anchor.Y+extent.Y>safe.Y
+				or room<math.min(desired,top+bottom+3*step) or (win.stacked and (searchable or multi)))
+			local free=math.min(desired,(side or floating) and safe.Y-24 or room)
+			rows=math.max(0,math.floor((free-top-bottom)/step))
+			local h=rows>0 and rows*step+top+bottom or free
+			local x=math.clamp(anchor.X+extent.X-w,11,math.max(11,safe.X-w-11))
+			local y=up and anchor.Y-h-gap or anchor.Y+extent.Y+gap
+			if side then
+				x=safe.X-anchor.X-extent.X>w+21 and anchor.X+extent.X+gap or anchor.X-w-gap
+				y=math.clamp(anchor.Y+extent.Y/2-h/2,11,math.max(11,safe.Y-h-11))
+			elseif floating then
+				w=math.min(safe.X-24,math.max(w,318))
+				x,y=(safe.X-w)/2,(safe.Y-h)/2
+				local origin=win.frame.AbsolutePosition-win.safe.AbsolutePosition
+				dim=dim or box(outside,"Dim",px(0,0),full,ink,23*scale)
+				dim.Position=px(220+origin.X,220+origin.Y)
+				dim.Size=px(win.frame.AbsoluteSize.X,win.frame.AbsoluteSize.Y)
+				dim.BackgroundTransparency=.84
+			end
+			if dim then dim.Visible=floating end
+			local needed=math.min(h,top+bottom+math.max(1,matches)*step)
+			if up and not floating and not side then y+=h-needed end
+			dock.Size=px(w,needed)
+			local target=px(math.round(x*scale),math.round(y*scale))
+			if animate and win.speed>0 then dock.Position=target+px(0,up and 5 or -5) end
+			move(dock,animate and win.speed or 0,{Position=target})
+		end
+		layout(true)
+		for i=1,8 do
+			local shadow=box(dock,"Shadow",px(-i,i*.2),u(1,i*2,1,i*1.5),hex("132C67"),16+i)
+			shadow.BackgroundTransparency=1-.046*(1-i/10)
+		end
+		local menu=box(dock,"Menu",px(0,0),full,hex("17181C"),16)
+		menu.Active=true
+		menu.BackgroundTransparency=.015
+		stroke(menu,line,.5)
+		local search,selectAll
+		if multi then
+			selectAll=action(menu,"SelectAll","全选",u(1,-83,0,searchable and 10 or 6),px(73,searchable and 39 or 34),"Ghost",win.accent)
+			selectAll.Caption.TextSize=15
+			if not searchable then text(menu,"Heading",label.Text,px(16,0),u(1,-105,0,46),17,ink,bold) end
+		end
+		if searchable then
+			search=field(menu,"Search",px(10,10),u(1,multi and -102 or -20,0,39),opts.SearchPlaceholder or ("搜索"..opts.Label),"",win,{Icon="search"})
+		end
+		local list=scroll(menu,"Options")
+		local signals={}
+		-- Activated can fire after a swipe, even if the finger returns to its
+		-- starting point. Only accept taps that began on this open popup.
+		local touches={}
+		local function inside(node,p)
+			local a=node.AbsolutePosition
+			local b=a+node.AbsoluteSize
+			return p.X>=a.X and p.Y>=a.Y and p.X<b.X and p.Y<b.Y
+		end
+		table.insert(signals,UserInputService.InputBegan:Connect(function(io)
+			if io.UserInputType~=Enum.UserInputType.Touch then return end
+			touches[io]={start=io.Position,outside=not inside(menu,io.Position),scroll=list.CanvasPosition.Y,
+				editing=search and (search:IsFocused() or UserInputService.OnScreenKeyboardVisible)}
+		end))
+		table.insert(signals,UserInputService.InputChanged:Connect(function(io)
+			local press=touches[io]
+			if press and (io.Position-press.start).Magnitude>10 then touches[io]=nil end
+		end))
+		table.insert(signals,UserInputService.InputEnded:Connect(function(io)
+			if io.UserInputType~=Enum.UserInputType.Touch then return end
+			-- Keep a strong reference through the button's Activated event.
+			if touches[io] then task.defer(function() touches[io]=nil end) end
+			if io==blurInput then task.defer(layout) end
+		end))
+		table.insert(signals,UserInputService.WindowFocusReleased:Connect(function() table.clear(touches) end))
+		local function onTap(target,callback)
+			onActivate(target,function(io)
+				if win.popup~=shield or not target.Interactable then return end
+				local press=touches[io]
+				if io and io.UserInputType==Enum.UserInputType.Touch then
+					touches[io]=nil
+					if not press or io.UserInputState==Enum.UserInputState.Cancel
+						or (io.Position-press.start).Magnitude>10 then return end
+					if target==outside then
+						if not press.outside or inside(menu,io.Position) then return end
+					elseif press.outside or not inside(target,press.start) or not inside(target,io.Position) then
+						return
+					elseif target.Parent==list and math.abs(list.CanvasPosition.Y-press.scroll)>2 then
+						return
+					end
+				end
+				callback(io,press)
+			end)
+		end
+		onTap(outside,function(input,press)
+			-- A tap that ends touch editing must not also discard the selection.
+			if search and ((press and press.editing) or (input and input==blurInput) or UserInputService.OnScreenKeyboardVisible) then
+				if search:IsFocused() then search:ReleaseFocus() end
+				return
+			end
+			c:Close()
+		end)
+		list.Position,list.Size=px(7,top),u(1,-14,1,-top-bottom)
+		list.ScrollBarImageTransparency=.55
+		local empty=text(list,"Empty","没有匹配的选项",px(0,0),full,16,subtle,medium,Enum.TextXAlignment.Center)
+		local entries,filtered,positions={},{},{}
+		local cursor=0
+		local pool
+		local virtual=#opts.Options>32
+		local clear,apply
+		local selected={}
+		local function mark(i,refresh)
+			local b=entries[i]
+			if not b or not positions[i] then return end
+			local name=opts.Options[i]
+			local chosen=multi and selected[name] or draft==name
+			local active=filtered[cursor]==i
+			local mutedItem=multi and not chosen and #draft>=limit
+			local state=chosen and 2 or active and 1 or 0
+			local previous=b:GetAttribute("State")
+			if state~=previous or refresh then
+				b:SetAttribute("State",state)
+				move(b,not refresh and previous and win.speed or 0,{BackgroundColor3=chosen and win.accent:Lerp(white,.84) or hex("1E1F25"),
+					BackgroundTransparency=(chosen or active) and 0 or 1})
+			end
+			b.Title.TextTransparency=mutedItem and .46 or 0
+			b.Title.TextColor3=chosen and win.accent:Lerp(ink,.34) or ink
+			b.Title.Font=chosen and bold or medium
+			b.Cursor.Enabled=active
+			if multi then
+				b.Tick.BackgroundColor3=chosen and win.accent or white
+				b.Tick.Edge.Color=chosen and win.accent or line
+				if chosen and previous~=2 then pulse(b.Tick,win,previous~=nil) end
+				b.Tick.Icon.Visible=chosen
+				b.Tick.Edge.Transparency=mutedItem and .7 or .12
+			else b.Tick.Visible=chosen end
+		end
+		local function selectIndex(index,scrollTo)
+			local previous=filtered[cursor]
+			cursor=index
+			if previous then mark(previous) end
+			if not filtered[index] then return end
+			mark(filtered[index])
+			if scrollTo and pool then pool:Reveal(index)
+			elseif scrollTo then
+				local low=(index-1)*step*scale
+				local high=index*step*scale-list.AbsoluteWindowSize.Y
+				local offset=list.CanvasPosition.Y
+				list.CanvasPosition=Vector2.new(0,math.max(0,math.min(low,math.max(high,offset))))
+			end
+		end
+		local allVisible=false
+		local function update()
+			if multi then
+				table.clear(selected)
+				for _,name in ipairs(draft) do selected[name]=true end
+				allVisible=#filtered>0
+				for _,i in ipairs(filtered) do if not selected[opts.Options[i]] then allVisible=false break end end
+				selectAll.Caption.Text=allVisible and "取消全选" or "全选"
+				selectAll.Interactable=#filtered>0 and (allVisible or #draft<limit)
+				selectAll.Caption.TextTransparency=selectAll.Interactable and 0 or .45
+				local amount=tostring(#draft)..(limit<math.huge and "/"..limit or "")
+				apply.Caption.Text=(opts.ConfirmText or "确定").."  ("..amount..")"
+				clear.Interactable=#draft>0
+				clear.Caption.TextTransparency=#draft==0 and .5 or 0
+			end
+			for i in pairs(entries) do mark(i) end
+		end
+		local function choose(i)
+			if win.popup~=shield or not i then return end
+			local name=opts.Options[i]
+			if not multi then c:Close() c:Set(name) return end
+			local ix=table.find(draft,name)
+			if ix then table.remove(draft,ix)
+			elseif #draft<limit then table.insert(draft,name)
+			else pulse(apply.Caption,win,true) return end
+			update()
+		end
+		if multi then
+			onTap(selectAll,function()
+				if allVisible then
+					local remove={}
+					for _,i in ipairs(filtered) do remove[opts.Options[i]]=true end
+					local keep={}
+					for _,name in ipairs(draft) do if not remove[name] then table.insert(keep,name) end end
+					draft=keep
+				else
+					for _,i in ipairs(filtered) do
+						if #draft>=limit then break end
+						if not selected[opts.Options[i]] then table.insert(draft,opts.Options[i]) end
+					end
+				end
+				update()
+			end)
+			box(menu,"Rule",u(0,14,1,-56),u(1,-28,0,1),trackColor)
+			clear=action(menu,"Clear","清空",u(0,10,1,-47),px(65,37),"Ghost",win.accent)
+			onTap(clear,function()
+				table.clear(draft) update()
+			end)
+			local cancel=action(menu,"Cancel",opts.CancelText or "取消",u(1,-191,1,-47),px(72,37),"Secondary",win.accent)
+			onTap(cancel,function() c:Close() end)
+			apply=action(menu,"Apply","",u(1,-111,1,-47),px(101,37),"Primary",win.accent)
+			onTap(apply,function()
+				c:Close() c:Set(draft)
+			end)
+		end
+		local function makeOption(slot)
+			local b=button(list,"Option",px(2,0),u(1,-6,0,step-4),white,10)
+			stroke(b,win.accent,.52).Name="Cursor"
+			text(b,"Title","",px(13,0),u(1,-55,1,0),17,ink)
+			if multi then
+				local tick=box(b,"Tick",u(1,-23,.5,0),px(19,19),white,6)
+				tick.AnchorPoint=center
+				stroke(tick,line,.12).Name="Edge"
+				icon(tick,"check",pct(.5,.5),14,readable(win.accent))
+			else
+				local tick=box(b,"Tick",u(1,-22,.5,0),px(16,16),nil,10)
+				tick.AnchorPoint=center
+				local accent=win.accent:Lerp(ink,.16)
+				stroke(tick,accent,0,1.5)
+				local dot=box(tick,"Fill",pct(.5,.5),px(9,9),accent,10)
+				dot.AnchorPoint=center
+			end
+			b.MouseMoved:Connect(function()
+				local index=positions[slot.id]
+				if index and cursor~=index then selectIndex(index,false) end
+			end)
+			b.MouseLeave:Connect(function()
+				if filtered[cursor]==slot.id then selectIndex(0,false) end
+			end)
+			onTap(b,function()
+				if b.Visible and positions[slot.id] then choose(slot.id) end
+			end)
+			return b
+		end
+		local function assignOption(slot,i)
+			local b=slot.node
+			if slot.id and entries[slot.id]==b then entries[slot.id]=nil end
+			entries[i],slot.id=b,i
+			b.Name="Option"..i
+			b:SetAttribute("State",nil)
+			if b:FindFirstChild("Symbol") then b.Symbol:Destroy() end
+			local name=opts.Options[i]
+			local at=glyph(b,name,u(0,22,.5,0)) and 43 or 13
+			b.Title.Text,b.Title.Position,b.Title.Size=name,px(at,0),u(1,-at-42,1,0)
+			mark(i)
+		end
+		if virtual then
+			pool=listPool(list,step,function() return scale end,makeOption,function(slot,rank)
+				assignOption(slot,filtered[rank])
+			end,11)
+		else
+			for i=1,#opts.Options do
+				local slot={}
+				slot.node=makeOption(slot)
+				assignOption(slot,i)
+			end
+		end
+		local function filter()
+			if win.popup~=shield then return end
+			local query=search and search.Text:lower():match("^%s*(.-)%s*$") or ""
+			table.clear(filtered)
+			table.clear(positions)
+			cursor=0
+			for i,name in ipairs(opts.Options) do
+				local matches=query=="" or plain(name):lower():find(query,1,true)~=nil
+				if matches then
+					table.insert(filtered,i)
+					positions[i]=#filtered
+				end
+				if not virtual then
+					local b=entries[i]
+					b.Visible=matches
+					if matches then b.Position=px(2,(#filtered-1)*step+2) end
+				end
+			end
+			empty.Visible=#filtered==0
+			if searchable and matches~=#filtered then
+				matches=#filtered
+				layout(false)
+			end
+			local current=not multi and query=="" and table.find(opts.Options,draft) or 1
+			local first=math.clamp(current-2,0,math.max(0,#filtered-rows))
+			if pool then
+				pool:Set(#filtered,first*step*scale)
+			else
+				list.CanvasSize=px(0,step*#filtered)
+				list.CanvasPosition=Vector2.new(0,first*step*scale)
+			end
+			update()
+		end
+		-- Safe-area changes also affect lists without a search box. Reflow
+		-- the existing popup without discarding the draft or its scroll offset.
+		win.popupLayout=layout
+		if search then
+			search:GetPropertyChangedSignal("Text"):Connect(filter)
+			search.FocusLost:Connect(function(_,input)
+				if input and (input.UserInputType==Enum.UserInputType.Touch or UserInputService.OnScreenKeyboardVisible) then
+					blurInput=input
+				end
+			end)
+			for _,property in ipairs({"OnScreenKeyboardVisible","OnScreenKeyboardPosition","OnScreenKeyboardSize"}) do
+				table.insert(signals,UserInputService:GetPropertyChangedSignal(property):Connect(layout))
+			end
+		end
+		filter()
+		local keys=UserInputService.InputBegan:Connect(function(io)
+			if win.popup~=shield or io.UserInputType~=Enum.UserInputType.Keyboard then return end
+			-- Mobile Done/Back can arrive after FocusLost and keyboard dismissal.
+			if search and (io==blurInput or UserInputService.OnScreenKeyboardVisible
+				or UserInputService.PreferredInput==Enum.PreferredInput.Touch) then return end
+			local key=io.KeyCode
+			if key==Enum.KeyCode.Escape then c:Close() return end
+			if #filtered==0 then return end
+			if key==Enum.KeyCode.PageDown or key==Enum.KeyCode.PageUp then
+				local delta=math.max(1,rows)*(key==Enum.KeyCode.PageDown and 1 or -1)
+				selectIndex(math.clamp(math.max(1,cursor)+delta,1,#filtered),true)
+			elseif key==Enum.KeyCode.Down or key==Enum.KeyCode.Up then
+				local nextIndex=cursor+(key==Enum.KeyCode.Down and 1 or -1)
+				if nextIndex<1 then nextIndex=#filtered elseif nextIndex>#filtered then nextIndex=1 end
+				selectIndex(nextIndex,true)
+			elseif key==Enum.KeyCode.Return or key==Enum.KeyCode.KeypadEnter then
+				choose(filtered[cursor] or filtered[1])
+			end
+		end)
+		refreshMenu=function()
+			for i,b in pairs(entries) do
+				b.Cursor.Color=win.accent
+				mark(i,true)
+			end
+			if multi then
+				paintButton(selectAll,"Ghost",win.accent)
+				selectAll.Caption.TextSize=15
+				paintButton(clear,"Ghost",win.accent)
+				paintButton(apply,"Primary",win.accent)
+			end
+		end
+		win.popupCleanup=function()
+			refreshMenu=nil
+			keys:Disconnect()
+			for _,signal in ipairs(signals) do signal:Disconnect() end
+			if search and search:IsFocused() then search:ReleaseFocus() end
+			if not win.dead then highlight(false) end
+		end
+		if search and UserInputService.PreferredInput==Enum.PreferredInput.KeyboardAndMouse then task.defer(function()
+			if win.popup==shield then search:CaptureFocus() end
+		end) end
+		return true
+	end
+	onActivate(open,function() if c:IsOpen() then c:Close() else c:Open() end end)
+	return c
+end
+function Group:MultiSelect(opts) return picker(self,opts,true) end
+function Group:Dropdown(opts) return picker(self,opts,opts.Multi==true or opts.MultiSelect==true) end
+
+function Group:ColorPicker(opts)
+	local owner=self.page
+	local row,label=self:_row(opts)
+	local win=self.window
+	local open=button(row,"ColorPicker",u(.44,0,.5,0),u(.56,-18,0,40),white,11)
+	open.AnchorPoint=Vector2.new(0,.5)
+	label.Size=u(.44,-26,1,0)
+	local outline=surface(open,win)
+	local swatch=box(open,"Swatch",px(9,8),px(24,24),white,8)
+	stroke(swatch,ink,.86)
+	local code=text(open,"Hex","",px(43,0),u(1,-69,1,0),16,ink,bold)
+	icon(open,"edit",u(1,-19,.5,0),16,muted)
+	opts.Default=opts.Default or win.accent
+	local c=control(self,row,opts,function(v,initial)
+		move(swatch,initial and 0 or win.speed,{BackgroundColor3=v})
+		code.Text="#"..v:ToHex():upper()
+	end)
+	local layer
+	local recent=win.recentColors
+	local function remember(col)
+		for i,v in ipairs(recent) do
+			if v:ToHex()==col:ToHex() then table.remove(recent,i) break end
+		end
+		table.insert(recent,1,col)
+		if #recent>6 then table.remove(recent) end
+	end
+	function c:IsOpen() return layer~=nil and not layer.closed end
+	function c:Close()
+		if self:IsOpen() then layer:Close("cancel") end
+		return self
+	end
+	c._deactivate=c.Close
+	local set=c.Set
+	function c:Set(nextValue,silent)
+		self:Close()
+		return set(self,nextValue,silent)
+	end
+	function c:Open()
+		if self:IsOpen() then return layer end
+		if win.dead or not self.enabled or not row.Visible or win.current~=owner
+			or win.mini or not win.frame.Visible or #win.layers>0 then return end
+		local original=self:Get()
+		local picked=original
+		local hue,sat,val=original:ToHSV()
+		local selectors={}
+		local panel=win:_sheet(label.Text,"palette",410,436,{Footer=true,Closed=function(reason)
+			layer,win.colorOwner=nil,nil
+			outline(false)
+			if reason~="Confirm" and opts.Cancelled then opts.Cancelled(original) end
+		end})
+		layer,win.colorOwner=panel,self
+		outline(true)
+		local body=panel.body
+		local plane=button(body,"Saturation",px(8,6),u(1,-16,0,113),white,12)
+		local gradient=new("UIGradient",plane,{})
+		local shade=box(plane,"Value",px(0,0),full,black,12)
+		new("UIGradient",shade,{Transparency=NumberSequence.new(1,0),Rotation=90})
+		stroke(plane,ink,.88)
+		local cursor=box(plane,"Pointer",pct(0,0),px(17,17),white,15)
+		cursor.AnchorPoint=center
+		stroke(cursor,white,0,2.5)
+		stroke(box(cursor,"Outline",px(-3,-3),u(1,6,1,6),nil,18),ink,.63,1)
+		local rail=button(body,"Hue",px(8,0),u(1,-16,0,35))
+		local spectrum=box(rail,"Spectrum",u(0,0,.5,-6),u(1,0,0,12),white,9)
+		local seq={}
+		for i=0,6 do table.insert(seq,ColorSequenceKeypoint.new(i/6,Color3.fromHSV(i/6,1,1))) end
+		new("UIGradient",spectrum,{Color=ColorSequence.new(seq)})
+		local thumb=box(spectrum,"Thumb",pct(0,.5),px(16,16),white,10)
+		thumb.AnchorPoint=center
+		stroke(thumb,white,0,3)
+		stroke(box(thumb,"Edge",px(-3,-3),u(1,6,1,6),nil,14),ink,.7)
+		local compare=box(body,"Compare",px(6,0),u(1,-12,0,40))
+		local before=button(compare,"Original",px(0,0),px(43,40),original,10)
+		icon(before,"reset",pct(.5,.5),19,readable(original))
+		stroke(before,ink,.83)
+		local preview=box(compare,"Preview",px(47,0),px(43,40),original,10)
+		stroke(preview,ink,.83)
+		local entry,editor=field(compare,"Hex",px(100,0),u(1,-100,0,40),"#RRGGBB","",win,{Clearable=false})
+		entry.TextXAlignment,entry.Font=Enum.TextXAlignment.Center,bold
+		entry.Focused:Connect(function() selectText(entry) end)
+		local channels=box(body,"Channels",px(6,0),u(1,-12,0,37))
+		local fields,views={},{}
+		for i,id in ipairs({"R","G","B"}) do
+			local group=box(channels,id,u((i-1)/3,(i-1)*3,0,0),u(1/3,-6,1,0))
+			local f,v=field(group,"Value",px(0,0),full,"0","",win,{Compact=true})
+			f.Position,f.Size,f.TextXAlignment=px(24,0),u(1,-29,1,0),Enum.TextXAlignment.Center
+			local col=({hex("A75D58"),hex("33745F"),hex("4E7098")})[i]
+			text(v.root,"Channel",id,px(10,0),px(17,37),16,col,bold)
+			fields[i],views[i]=f,v
+			f.Focused:Connect(function() selectText(f) end)
+		end
+		local strip=box(body,"Palette",px(7,0),u(1,-14,0,38))
+		text(strip,"Hint",#recent>0 and "最近使用" or "常用颜色",px(0,0),px(80,38),15,muted)
+		local samples=box(strip,"Samples",px(80,0),u(1,-80,1,0))
+		local function layout()
+			local available=math.floor(body.AbsoluteWindowSize.Y/panel.scale.Scale+.5)
+			local compact=available<250
+			local h=math.clamp(available-(compact and 171 or 183),56,117)
+			plane.Size=u(1,-16,0,h)
+			rail.Position=px(8,h+(compact and 6 or 9))
+			compare.Position=px(6,h+(compact and 43 or 49))
+			channels.Position=px(6,h+(compact and 88 or 98))
+			strip.Position=px(7,h+(compact and 131 or 143))
+			body.CanvasSize=px(0,h+(compact and 170 or 182))
+		end
+		body:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout)
+		panel.scale:GetPropertyChangedSignal("Scale"):Connect(layout)
+		layout()
+		local function paint(notify)
+			preview.BackgroundColor3,cursor.BackgroundColor3=picked,picked
+			local tint=Color3.fromHSV(hue,1,1)
+			gradient.Color=ColorSequence.new(white,tint)
+			cursor.Position=pct(sat,1-val)
+			thumb.Position,thumb.BackgroundColor3=pct(hue,.5),tint
+			entry.Text="#"..picked:ToHex():upper()
+			entry.TextColor3=ink
+			editor:Paint(false)
+			for i,v in ipairs({picked.R,picked.G,picked.B}) do
+				fields[i].Text=tostring(math.round(255*v))
+				views[i]:Paint(false)
+			end
+			for _,item in ipairs(selectors) do item.tick.Visible=item.color:ToHex()==picked:ToHex() end
+			if notify and opts.Preview then opts.Preview(picked) end
+		end
+		local function selectColor(col)
+			picked=col
+			local nextHue,s,v=col:ToHSV()
+			if s>0 then hue=nextHue end
+			sat,val=s,v
+			paint(true)
+		end
+		local function parse(input)
+			local digits=entry.Text:match("^%s*#?(%x+)%s*$")
+			if not digits or (#digits~=3 and #digits~=6) then
+				entry.TextColor3=danger editor:Paint(true)
+				return false
+			end
+			if #digits==3 then digits=digits:gsub("%x","%0%0") end
+			local nums={}
+			local valid=true
+			for i,box in ipairs(fields) do
+				local n=tonumber(box.Text)
+				local bad=not finite(n) or n%1~=0 or n<0 or n>255
+				views[i]:Paint(bad)
+				if bad then valid=false else nums[i]=n end
+			end
+			if not valid then return false end
+			if input==entry or digits:lower()~=picked:ToHex():lower() then
+				selectColor(hex(digits))
+			elseif input or nums[1]~=math.round(picked.R*255) or nums[2]~=math.round(picked.G*255) or nums[3]~=math.round(picked.B*255) then
+				selectColor(rgb(nums[1],nums[2],nums[3]))
+			end
+			return true
+		end
+		entry.FocusLost:Connect(function() if not panel.closed then parse(entry) end end)
+		for _,box in ipairs(fields) do box.FocusLost:Connect(function() if not panel.closed then parse(box) end end) end
+		before.Activated:Connect(function() selectColor(original) end)
+		local colors=table.clone(recent)
+		for _,col in ipairs(opts.Presets or {win.accent,hex("517FA0"),hex("8273A1"),hex("B17469"),hex("D5AD62"),hex("374652")}) do
+			if #colors>=6 then break end
+			local duplicate=false
+			for _,old in ipairs(colors) do if col:ToHex()==old:ToHex() then duplicate=true end end
+			if not duplicate then table.insert(colors,col) end
+		end
+		for i,col in ipairs(colors) do
+			local button=button(samples,"Color"..i,pct((i-1)/#colors,0),pct(1/#colors,1))
+			local tile=box(button,"Tile",pct(.5,.5),px(25,25),col,9)
+			tile.AnchorPoint=center
+			stroke(tile,ink,.87)
+			feedback(button,tile)
+			local tick=icon(tile,"check",pct(.5,.5),15,readable(col))
+			table.insert(selectors,{tick=tick,color=col})
+			button.Activated:Connect(function() selectColor(col) end)
+		end
+		local function drag(b,handle,fn)
+			local d=new("UIDragDetector",b,{ResponseStyle=Enum.UIDragDetectorResponseStyle.CustomOffset})
+			local scale=new("UIScale",handle,{Scale=1})
+			local function change(at)
+				if panel.closed then return end
+				local f=(at-b.AbsolutePosition)/b.AbsoluteSize
+				fn(math.clamp(f.X,0,1),math.clamp(f.Y,0,1))
+				picked=Color3.fromHSV(hue,sat,val)
+				paint(true)
+			end
+			d.DragStart:Connect(function(at) move(scale,.11,{Scale=1.18}) change(at) end)
+			d.DragContinue:Connect(change)
+			d.DragEnd:Connect(function(at) move(scale,.15,{Scale=1}) change(at) end)
+		end
+		drag(plane,cursor,function(x,y) sat,val=x,1-y end)
+		drag(rail,thumb,function(x) hue=x end)
+		function panel:GetDraft() return picked end
+		function panel:TryApply()
+			if self.closed or not parse() then return false end
+			remember(picked)
+			self:Close("Confirm")
+			set(c,picked)
+			return true
+		end
+		paint(false)
+		panel:Buttons(pairActions(opts,function() return panel:TryApply() end))
+		return panel
+	end
+	onActivate(open,function() c:Open() end)
+	return c
+end
+
+function Group:Toggle(opts)
+	local r,label=self:_row(opts,self.window.compact and 44 or 62)
+	local win=self.window
+	if win.compact and win.balance and self.item.balance and not self.item.full and not opts.Settings and not opts.Keybind then
+		self.switchWidths=self.switchWidths or {}
+		self.switchWidths[r]=captionWidth(label.Text,typeSize.label)
+		if win.stacked then self.page:_arrange() end
+	end
+	local hit=button(r,"Toggle",px(0,0),full,nil,12)
+	label.Size=u(1,opts.Settings and -150 or -92,1,0)
+	local track=box(hit,"Switch",u(1,opts.Settings and -64 or -18,.5,0),px(49,27),hex("14120E"),16)
+	track.AnchorPoint=Vector2.new(1,.5)
+	local rim=stroke(track,line,.44)
+	local glow=box(track,"Halo",pct(.5,.5),u(1,8,1,8),win.accent,24)
+	glow.AnchorPoint,glow.BackgroundTransparency=center,1
+	glow.ZIndex=0
+	local knob=box(track,"Knob",pct(0,.5),px(21,21),win.accent,18)
+	knob.AnchorPoint=center
+	stroke(knob,ink,.88)
+	local yes,tint=icon(knob,"check",pct(.5,.5),14,win.accent)
+	local no=box(knob,"Dash",pct(.5,.5),px(8,2),subtle,2)
+	no.AnchorPoint=center
+	local dragging,hovered=false,false
+	local function paint(on,init)
+		local t=init and 0 or win.speed
+		local bg=hex("14120E")
+		move(track,t,{BackgroundColor3=bg})
+		move(rim,t,{Color=on and win.accent or hex("3A3121")})
+		move(knob,t*1.22,{Position=u(on and 1 or 0,on and -13.5 or 13.5,.5,0)},Enum.EasingStyle.Quart)
+		yes.Visible,no.Visible=on,not on
+		tint(hex("14120E"))
+		if not init then pulse(on and yes or no,win,true) end
+	end
+	opts.Default=opts.Default==true
+	local c=control(self,r,opts,paint)
+	local function light()
+		move(glow,win.speed,{BackgroundTransparency=dragging and .76 or (hovered and .87 or 1)})
+		move(knob,win.speed*.7,{Size=px(dragging and 24 or 21,21)})
+	end
+	hit.MouseEnter:Connect(function() hovered=true light() end)
+	hit.MouseLeave:Connect(function() hovered=false light() end)
+	win:_bind(function(col) glow.BackgroundColor3=col paint(c:Get(),true) end)
+	function c:Toggle() return self:Set(not self:Get()) end
+	if opts.Settings then
+		local more=button(r,"Settings",u(1,-49,.5,-17),px(34,34),white,9)
+		local symbol=icon(more,"sliders",pct(.5,.5),17,muted)
+		feedback(more,symbol)
+		stroke(more,line,.32)
+		onActivate(more,function() win:Menu({Title=opts.Label,Items=opts.Settings}) end)
+	end
+	if opts.Keybind then
+		local bind=table.clone(opts.Keybind)
+		bind.Label=bind.Label or opts.Label.."快捷键"
+		bind.Target=c
+		c.Keybind=self:Keybind(bind)
+	end
+	local detector=new("UIDragDetector",track,{ResponseStyle=Enum.UIDragDetectorResponseStyle.CustomOffset,
+		DragStyle=Enum.UIDragDetectorDragStyle.TranslateLine,DragAxis=Vector2.new(1,0),Enabled=c.enabled})
+	local start,ignore
+	local function ratio(at)
+		return math.clamp((at.X-track.AbsolutePosition.X)/math.max(track.AbsoluteSize.X,1),0,1)
+	end
+	detector.DragStart:Connect(function(at)
+		if not c.enabled then return end
+		start,dragging,ignore=at.X,true,true
+		light()
+	end)
+	detector.DragContinue:Connect(function(at)
+		if not dragging then return end
+		local f=math.clamp((ratio(at)*49-13.5)/22,0,1)
+		move(knob,0,{Position=u(0,13.5+22*f,.5,0)})
+		move(track,0,{BackgroundColor3=hex("2A2B31"):Lerp(win.accent,f)})
+	end)
+	function c:_deactivate()
+		dragging,hovered,ignore=false,false,false
+		light() paint(self:Get(),true)
+	end
+	detector.DragEnd:Connect(function(at)
+		if not dragging then return end
+		dragging=false
+		light()
+		task.defer(function() ignore=false end)
+		if not c.enabled or not r.Visible or not self.page.body.Visible then paint(c:Get(),true) return end
+		if math.abs(at.X-start)<4 then c:Toggle() else c:Set(ratio(at)>=.5) end
+	end)
+	onActivate(hit,function() if not ignore and c.enabled then c:Toggle() end end)
+	return c
+end
+
+function Group:Input(opts)
+	local win,page=self.window,self.page
+	local stacked=opts.Style=="Stacked" or opts.MultiLine==true
+	local limit=opts.MaxLength or 24
+	local truncate=opts.RichText==false and limitText or richLimit
+	assert(type(limit)=="number" and limit>=0 and limit%1==0,"Expected a whole MaxLength")
+	local height=opts.MultiLine and math.max(66,opts.Height or 72) or 40
+	local base=stacked and height+42 or win.rowHeight
+	local row,label=self:_row(opts,base)
+	local pos=stacked and px(20,33) or u(.44,0,0,(base-height)/2)
+	local size=stacked and u(1,-40,0,height) or u(.56,-18,0,height)
+	local count
+	if stacked then
+		row.Divider.Visible=false
+		label.Position,label.Size=px(21,0),u(1,-112,0,31)
+		if opts.Counter~=false then
+			count=text(row,"Count","",u(1,-100,0,0),px(79,31),15,subtle,medium,Enum.TextXAlignment.Right)
+		end
+	else
+		label.Size=u(.44,-26,0,base)
+	end
+	local input,view=field(row,"Input",pos,size,opts.Placeholder,"",win,opts)
+	local errorLine=text(row,"Error","",px(21,base-6),u(1,-42,0,24),15,danger)
+	if stacked then
+		errorLine.Position,errorLine.Size=u(.4,0,0,0),u(.6,-21,0,31)
+		errorLine.TextXAlignment=Enum.TextXAlignment.Right
+	end
+	errorLine.Visible=false
+	local function status(msg)
+		local show=msg~=nil and msg~=""
+		errorLine.Text=msg or ""
+		if show~=errorLine.Visible then
+			errorLine.Visible=show
+			if stacked then
+				label.Size=show and u(.4,-26,0,31) or u(1,-112,0,31)
+				if count then count.Visible=not show end
+			else
+				row.Size=u(1,0,0,base+(show and 23 or 0))
+				self:_flow()
+			end
+		end
+		view:Paint(show)
+	end
+	local function countText()
+		if not count then return end
+		local _,n,over=truncate(input.Text,limit)
+		count.Text=(over and tostring(n).."+" or tostring(n)).." / "..limit
+		count.TextColor3=over and danger or (input:IsFocused() and win.accent:Lerp(ink,.25) or subtle)
+	end
+	opts.Default=opts.Default or ""
+	local function normalize(s)
+		if not opts.MultiLine then s=s:gsub("[\r\n]+"," ") end
+		return (truncate(s,limit))
+	end
+	local last
+	local function draw(v)
+		last=v
+		if input.Text~=v then input.Text=v end
+		status(nil)
+		countText()
+	end
+	local c=control(self,row,opts,draw,normalize)
+	c.TextBox=input
+	c.validate=opts.Validate
+	function c:SetPlaceholder(s) input.PlaceholderText=s return self end
+	function c:SetError(msg) status(msg) return self end
+	function c:Focus()
+		if not win.dead and self.enabled and row.Visible and win.current==page and win.frame.Visible and not win.mini
+			and not win.popup and #win.layers==0 then view.focus() end
+		return self
+	end
+	function c:Commit()
+		local nextText=normalize(input.Text)
+		if opts.Validate then
+			local ok,why=opts.Validate(nextText)
+			if not ok then status(why or "请检查输入内容") return false,errorLine.Text end
+		end
+		self:Set(nextText)
+		return true
+	end
+	function c:Cancel()
+		draw(self:Get())
+		if input:IsFocused() then input:ReleaseFocus() end
+		return self
+	end
+	input:GetPropertyChangedSignal("Text"):Connect(function()
+		if input.Text==last then return end
+		last=input.Text
+		status(nil)
+		countText()
+		if opts.OnInput then opts.OnInput(last) end
+	end)
+	input.Focused:Connect(countText)
+	input.FocusLost:Connect(function()
+		countText()
+		if input.Text~=c:Get() then c:Commit() end
+	end)
+	win:_bind(function() view:Paint() countText() end)
+	function c:_deactivate() if input:IsFocused() then self:Cancel() end end
+	return c
+end
+
+function Group:Colors(opts)
+	assert(type(opts.Options)=="table" and #opts.Options>0,"Colors requires swatches")
+	local r,label=self:_row(opts)
+	local chips={}
+	local win=self.window
+	opts.Default=opts.Default or opts.Options[1]
+	local function draw(color,initial)
+		for _,item in ipairs(chips) do
+			local chosen=item.color:ToHex()==color:ToHex()
+			local changed=item.mark.Visible~=chosen
+			item.mark.Visible=chosen
+			if chosen and changed then pulse(item.swatch,win,not initial) end
+			move(item.edge,initial and 0 or win.speed,{Transparency=chosen and 0 or 1})
+		end
+	end
+	local c=control(self,r,opts,draw)
+	for i,color in ipairs(opts.Options) do
+		local hit=button(r,"Color"..i,px(0,0),px(36,40))
+		hit.AnchorPoint=center
+		local ring=box(hit,"Ring",pct(.5,.5),px(31,31),nil,20)
+		ring.AnchorPoint=center
+		local swatch=box(hit,"Swatch",pct(.5,.5),px(24,24),color,20)
+		swatch.AnchorPoint=center
+		local mark=icon(swatch,"check",pct(.5,.5),16,readable(color))
+		stroke(swatch,ink,.83)
+		chips[i]={color=color,mark=mark,swatch=swatch,hit=hit,edge=stroke(ring,color:Lerp(ink,.16),1,1.5)}
+		local scale=new("UIScale",swatch,{Name="Pop"})
+		hit.MouseEnter:Connect(function() move(scale,win.speed,{Scale=1.09}) end)
+		hit.MouseLeave:Connect(function() move(scale,win.speed,{Scale=1}) end)
+		onActivate(hit,function() c:Set(color) end)
+	end
+	local function arrange()
+		local width=r.AbsoluteSize.X/win.scale.Scale
+		if width<1 then return end
+		local inline=width-#chips*36>=123
+		local columns=inline and #chips or math.max(1,math.floor((width-36)/36))
+		local h=inline and win.rowHeight or 45+40*math.ceil(#chips/columns)
+		label.Size=inline and u(1,-#chips*36-42,1,0) or u(1,-40,0,36)
+		for i,item in ipairs(chips) do
+			local x=inline and width-36-(#chips-i)*36 or 36+((i-1)%columns)*36
+			local y=inline and h/2 or 56+math.floor((i-1)/columns)*40
+			item.hit.Position=px(x,y)
+		end
+		if r.Size.Y.Offset~=h then r.Size=u(1,0,0,h) self:_flow() end
+	end
+	r:GetPropertyChangedSignal("AbsoluteSize"):Connect(arrange)
+	arrange()
+	draw(c:Get(),true)
+	return c
+end
+
+-- Compound controls use the same value, flag, search and lifecycle paths as sliders.
+local function active(c)
+	local group=c.group
+	local win=group.window
+	return c.enabled and c.visible and not group.collapsed and not win.dead and not win.mini
+		and win.frame.Visible and group.page==win.current and not win.slide and not win.popup and #win.layers==0
+end
+
+-- @studio ViewportFrame Group,finite,attach,box,px,u,white,bold,ink,new,stroke,line,full,rgb,corner,text,subtle,medium,active,move,button,icon,pct,muted,feedback,onActivate
+-- Bounds ignore invisible rig roots and include rotated parts, even in tools or folders.
+local function previewBounds(root)
+	local lo,hi
+	local function include(part)
+		if not part:IsA("BasePart") or part.Transparency>=1 then return end
+		local cf,s=part.CFrame,part.Size*.5
+		local span=cf.XVector:Abs()*s.X+cf.YVector:Abs()*s.Y+cf.ZVector:Abs()*s.Z
+		local a,b=cf.Position-span,cf.Position+span
+		lo,hi=lo and lo:Min(a) or a,hi and hi:Max(b) or b
+	end
+	include(root)
+	for _,part in ipairs(root:GetDescendants()) do include(part) end
+	if lo then return (lo+hi)*.5,(hi-lo)*.5 end
+end
+
+local function previewCopy(source)
+	assert(typeof(source)=="Instance" and (source:IsA("BasePart") or source:IsA("Model")
+		or source:IsA("Tool") or source:IsA("Folder")),"ViewportFrame expects a Model, BasePart, Tool or Folder")
+	-- Characters often opt out of cloning. Restore the root before doing any UI work.
+	local archived=source.Archivable
+	if not archived then source.Archivable=true end
+	local ok,model=pcall(function() return source:Clone() end)
+	if not archived then source.Archivable=false end
+	assert(ok and model,"Could not clone preview model")
+	for _,v in ipairs(model:GetDescendants()) do
+		if v:IsA("LuaSourceContainer") or v:IsA("Sound") then v:Destroy() end
+	end
+	local target,half=previewBounds(model)
+	if not target then
+		model:Destroy()
+		error("ViewportFrame needs at least one visible part",3)
+	end
+	return model,target,half
+end
+
+function Group:ViewportFrame(opts)
+	opts=table.clone(opts or {})
+	opts.Label=opts.Label or "模型预览"
+	local win=self.window
+	local height=opts.Height or (win.compact and 242 or 278)
+	local yaw,pitch,zoom=opts.Yaw or -26,opts.Pitch or 16,opts.Zoom or 1
+	local fov,speed=opts.FieldOfView or 35,opts.RotationSpeed or 24
+	assert(finite(height) and height>=140,"ViewportFrame Height must be at least 140")
+	assert(finite(fov) and fov>=10 and fov<=100,"FieldOfView must be 10..100")
+	assert(finite(speed),"Invalid RotationSpeed")
+	local function pose(y,p,z)
+		assert(finite(y) and finite(p) and finite(z),"Invalid preview angle or zoom")
+		return Vector3.new(y,math.clamp(p,-85,85),math.clamp(z,.5,3))
+	end
+	local home=pose(yaw,pitch,zoom)
+	local model,target,half
+	if opts.Model then model,target,half=previewCopy(opts.Model) end
+	local row,label=self:_row(opts,height)
+	local c=attach(self,row,opts)
+	local interactive=opts.Interactive~=false
+	label.Size,label.TextSize,label.Font,label.TextColor3=u(1,interactive and -204 or -40,0,48),19,bold,ink
+	local stage=box(row,"Stage",px(16,48),u(1,-32,1,-62),white,14)
+	local gradient=new("UIGradient",stage,{Rotation=65})
+	local rim=stroke(stage,line,.43)
+	local viewport=new("ViewportFrame",stage,{Name="ViewportFrame",Size=full,BackgroundTransparency=1,
+		BorderSizePixel=0,Ambient=opts.Ambient or rgb(172,176,184),LightColor=opts.LightColor or rgb(255,246,231),
+		LightDirection=opts.LightDirection or Vector3.new(-.6,-1,.75)})
+	corner(viewport,14)
+	local world=new("WorldModel",viewport,{Name="World"})
+	local camera=new("Camera",viewport,{Name="Camera",CameraType=Enum.CameraType.Scriptable,FieldOfView=fov})
+	viewport.CurrentCamera=camera
+	c.ViewportFrame,c.Camera,c.WorldModel=viewport,camera,world
+	local empty=text(stage,"Empty",opts.EmptyText or "暂无模型",px(12,0),u(1,-24,1,0),16,subtle,medium,Enum.TextXAlignment.Center)
+	local view=new("Vector3Value",row,{Name="View",Value=home})
+	local tools=box(row,"Tools",u(1,-180,0,5),px(164,38))
+	local percent=text(tools,"Percent","",px(34,0),px(52,38),16,ink,bold,Enum.TextXAlignment.Center)
+	local dragging,origin,spin
+	local targetZoom=home.Z
+	local auto=opts.AutoRotate==true
+	local resume=0
+	local function render()
+		if not model then return end
+		local size=viewport.AbsoluteSize
+		if size.X<1 or size.Y<1 then return end
+		local v=view.Value
+		local a,b=math.rad(v.X),math.rad(v.Y)
+		local dir=Vector3.new(math.sin(a)*math.cos(b),math.sin(b),-math.cos(a)*math.cos(b))
+		local basis=CFrame.lookAt(Vector3.zero,-dir)
+		-- Fit the eight corners to both axes of the perspective frustum.
+		local ty=math.tan(math.rad(camera.FieldOfView)*.5)*.86
+		local tx=ty*size.X/size.Y
+		local distance,near=0,0
+		if auto and speed~=0 then
+			-- Bound all headings by a cylinder so a turntable never pumps the zoom.
+			local radius=math.sqrt(half.X^2+half.Z^2)
+			local h,s,t=half.Y,math.abs(math.sin(b)),math.cos(b)
+			near=radius*t+h*s
+			distance=math.max(radius*math.sqrt(t*t+1/(tx*tx))+h*s,
+				radius*math.abs(t-s/ty)+h*(s+t/ty),radius*(t+s/ty)+h*math.abs(s-t/ty))
+		else
+			for x=-1,1,2 do
+				for y=-1,1,2 do
+					for z=-1,1,2 do
+						local p=basis:VectorToObjectSpace(half*Vector3.new(x,y,z))
+						distance=math.max(distance,p.Z+math.max(math.abs(p.X)/tx,math.abs(p.Y)/ty))
+						near=math.max(near,p.Z)
+					end
+				end
+			end
+		end
+		camera.CFrame=basis+target+dir*math.max(near+.55,distance/v.Z)
+		camera.Focus=CFrame.new(target)
+		percent.Text=tostring(math.round(v.Z*100)).."%"
+	end
+	view.Changed:Connect(render)
+	viewport:GetPropertyChangedSignal("AbsoluteSize"):Connect(render)
+	camera:GetPropertyChangedSignal("FieldOfView"):Connect(render)
+	local function updateSpin()
+		if spin then spin:Disconnect() spin=nil end
+		if not (auto and model and speed~=0) then return end
+		spin=game:GetService("RunService").PreRender:Connect(function(dt)
+			if dragging or win.speed==0 or not active(c) or not win.gui.Enabled or os.clock()<resume then return end
+			local body=self.page.body
+			local y=stage.AbsolutePosition.Y-body.AbsolutePosition.Y
+			if y>=body.AbsoluteSize.Y or y+stage.AbsoluteSize.Y<=0 then return end
+			local v=view.Value
+			view.Value=Vector3.new((v.X+speed*dt+180)%360-180,v.Y,v.Z)
+		end)
+	end
+	row.Destroying:Connect(function()
+		if spin then spin:Disconnect() spin=nil end
+		model=nil
+	end)
+	local function aim(v,animate)
+		targetZoom=v.Z
+		resume=os.clock()+(animate and .9 or 0)
+		move(view,animate and win.speed or 0,{Value=v})
+	end
+	local function display()
+		if model then model.Parent=world end
+		empty.Visible=model==nil
+		tools.Visible=interactive and model~=nil
+		viewport.Visible=model~=nil
+		render()
+		updateSpin()
+	end
+	function c:SetModel(source)
+		local nextModel,centerPoint,extent
+		if source~=nil then nextModel,centerPoint,extent=previewCopy(source) end
+		if dragging then self:_deactivate() end
+		if model then model:Destroy() end
+		model,target,half=nextModel,centerPoint,extent
+		aim(home,false)
+		display()
+		if model then
+			viewport.ImageTransparency=.65
+			move(viewport,win.speed,{ImageTransparency=0})
+		end
+		return self
+	end
+	function c:Clear() return self:SetModel(nil) end
+	function c:GetModel() return model end
+	function c:Refresh()
+		if model then
+			local point,extent=previewBounds(model)
+			if point then target,half=point,extent render() end
+		end
+		return self
+	end
+	function c:GetView()
+		local v=view.Value
+		return v.X,v.Y,v.Z
+	end
+	function c:SetView(y,p,z)
+		aim(pose(y,p,z or view.Value.Z),false)
+		return self
+	end
+	function c:SetZoom(z)
+		return self:SetView(view.Value.X,view.Value.Y,z)
+	end
+	function c:ResetView()
+		aim(home,false)
+		return self
+	end
+	function c:SetAutoRotate(enabled,rate)
+		if rate~=nil then assert(finite(rate),"Invalid RotationSpeed") speed=rate end
+		auto=enabled==true
+		render()
+		updateSpin()
+		return self
+	end
+	local function theme(color)
+		local tint=opts.BackgroundColor3 or color:Lerp(white,.83)
+		gradient.Color=ColorSequence.new(tint:Lerp(white,.62),tint)
+		percent.TextColor3=color:Lerp(ink,.42)
+	end
+	win:_bind(theme)
+	function c:SetBackground(color)
+		opts.BackgroundColor3=color
+		theme(win.accent)
+		return self
+	end
+	if interactive then
+		local function tool(name,x,symbol,delta)
+			local b=button(tools,name,px(x,1),px(36,36),white,11)
+			stroke(b,line,.42)
+			local glyph=icon(b,symbol,pct(.5,.5),18,muted)
+			feedback(b,glyph)
+			onActivate(b,function()
+				if not active(c) or not model then return end
+				local v=view.Value
+				aim(delta and pose(v.X,v.Y,targetZoom+delta) or home,true)
+			end)
+		end
+		tool("ZoomOut",0,"minus",-.25)
+		tool("ZoomIn",84,"plus",.25)
+		tool("Reset",128,"focus")
+		local drag=new("UIDragDetector",viewport,{ResponseStyle=Enum.UIDragDetectorResponseStyle.CustomOffset,
+			DragStyle=Enum.UIDragDetectorDragStyle.TranslatePlane,Enabled=c.enabled})
+		local function release()
+			if not dragging then return end
+			dragging=nil
+			resume=os.clock()+1.2
+			move(rim,win.speed,{Color=line,Transparency=.43})
+		end
+		drag.DragStart:Connect(function(at)
+			if not active(c) or not model then return end
+			dragging,origin=at,view.Value
+			aim(origin,false)
+			move(rim,win.speed,{Color=win.accent,Transparency=.04})
+		end)
+		drag.DragContinue:Connect(function(at)
+			if not dragging or not active(c) then return end
+			local delta=at-dragging
+			local size=viewport.AbsoluteSize
+			view.Value=pose(origin.X+delta.X*220/math.max(1,size.X),origin.Y+delta.Y*130/math.max(1,size.Y),origin.Z)
+		end)
+		drag.DragEnd:Connect(release)
+		c._deactivate=release
+	end
+	display()
+	return c
+end
+Group.Viewport=Group.ViewportFrame
+-- @endstudio
+
+function Group:Rating(opts)
+	opts=table.clone(opts)
+	opts.Default=opts.Default or 0
+	assert(finite(opts.Default),"Rating needs a number")
+	local win=self.window
+	local row,label=self:_row(opts,win.compact and 82 or 90)
+	label.Size=u(1,-110,0,38)
+	local count=text(row,"Score","",u(1,-90,0,0),px(70,38),16,muted,bold,Enum.TextXAlignment.Right)
+	local strip=box(row,"Stars",px(18,36),u(1,-36,0,40))
+	local stars={}
+	local c,preview
+	local function paint(n,initial)
+		local t=initial and 0 or win.speed*.8
+		count.Text=n.." / 5"
+		for i,star in ipairs(stars) do
+			local selected=i<=n
+			local col=win.accent
+			star.tint(selected and col:Lerp(ink,.15) or subtle)
+			move(star.btn,t,{BackgroundColor3=selected and col:Lerp(white,.79) or glass})
+		end
+	end
+	for i=1,5 do
+		local b=button(strip,"Star"..i,u((i-1)/5,2,0,0),u(.2,-4,1,0),glass,11)
+		local symbol,tint=icon(b,"star",pct(.5,.5),22,muted)
+		feedback(b,symbol)
+		stars[i]={btn=b,tint=tint}
+		b.MouseEnter:Connect(function()
+			if active(c) then preview=i paint(i) end
+		end)
+		b.MouseLeave:Connect(function()
+			if preview==i then preview=nil paint(c:Get()) end
+		end)
+		onActivate(b,function()
+			if active(c) then c:Set(c:Get()==i and 0 or i) end
+		end)
+	end
+	c=control(self,row,opts,paint,function(n) return math.clamp(math.round(n),0,5) end)
+	c._deactivate=function() preview=nil paint(c:Get(),true) end
+	win:_bind(function() paint(c:Get(),true) end)
+	return c
+end
+
+-- Holding changes only the progress bar. Release, loss of focus, or navigation
+-- disarms the pending action. Reduced motion never shortens the required hold.
+function Group:HoldButton(opts)
+	local win=self.window
+	local duration=opts.Duration or 1
+	assert(type(duration)=="number" and duration>=.25 and duration<=30,"Duration must be 0.25..30")
+	local row,label=self:_row(opts,win.compact and 56 or 70)
+	label.Visible=false
+	local c=attach(self,row,opts)
+	local btn=button(row,"Hold",px(18,win.compact and 6 or 12),u(1,-36,1,win.compact and -12 or -24),white,12)
+	-- Keep long-press confirmation exclusive to the main button.
+	local help
+	function c:_updateHelp()
+		local spec=self:GetTooltip()
+		local show=spec and spec.Enabled~=false and win.tipDefaults.Enabled or false
+		if spec and not help then
+			help=button(row,"Help",u(1,-54,.5,-18),px(36,36),glass,11)
+			icon(help,"info",pct(.5,.5),19,muted)
+			stroke(help,line,.4)
+			onActivate(help,function() self:ShowTooltip() end)
+			local conn=win.gui:GetAttributeChangedSignal("TooltipsEnabled"):Connect(function() self:_updateHelp() end)
+			help.Destroying:Connect(function() conn:Disconnect() end)
+		end
+		if help then help.Visible=show end
+		btn.Size=u(1,show and -80 or -36,1,win.compact and -12 or -24)
+	end
+	if opts.Tooltip then c:_updateHelp() end
+	local fill=box(btn,"Fill",px(0,0),pct(0,1),white,12)
+	local title=text(btn,"Caption",opts.Label,px(5,0),u(1,-10,1,0),17,ink,bold,Enum.TextXAlignment.Center)
+	local edge=stroke(btn,line,.34)
+	local watch,focus,track
+	local function colors()
+		local color=opts.Danger and danger or win.accent
+		btn.BackgroundColor3=color:Lerp(white,.91)
+		fill.BackgroundColor3=color:Lerp(white,.63)
+		edge.Color=color:Lerp(white,.52)
+		title.TextColor3=color:Lerp(ink,.36)
+	end
+	win:_bind(colors)
+	function c:Cancel()
+		if win.holding==self then win.holding=nil end
+		self.pending=nil
+		if watch then watch:Disconnect() watch=nil end
+		if focus then focus:Disconnect() focus=nil end
+		if track then track:Cancel() track=nil end
+		title.Text=label.Text
+		move(fill,win.speed*.8,{Size=pct(0,1)})
+	end
+	function c:SetLabel(v)
+		label.Text=v
+		if not self.pending then title.Text=v end
+		return self
+	end
+	c._deactivate=c.Cancel
+	local function begin(io)
+		if not active(c) or c.pending then return end
+		if win.holding then win.holding:Cancel() end
+		win.holding=c
+		c.pending=io
+		title.Text=opts.HoldingText or "按住以确认"
+		move(fill,0,{Size=pct(0,1)})
+		if win.speed>0 then track=move(fill,duration,{Size=full},Enum.EasingStyle.Linear) end
+		focus=UserInputService.WindowFocusReleased:Connect(function() c:Cancel() end)
+		watch=io.Changed:Connect(function()
+			local state=io.UserInputState
+			local p,o,s=io.Position,btn.AbsolutePosition,btn.AbsoluteSize
+			if state==Enum.UserInputState.End or state==Enum.UserInputState.Cancel
+				or (io.UserInputType==Enum.UserInputType.Touch and
+					(p.X<o.X or p.Y<o.Y or p.X>o.X+s.X or p.Y>o.Y+s.Y)) then c:Cancel() end
+		end)
+		task.delay(duration,function()
+			if c.pending~=io then return end
+			local commit=active(c) and io.UserInputState~=Enum.UserInputState.End
+				and io.UserInputState~=Enum.UserInputState.Cancel
+			c:Cancel()
+			if commit and opts.Activated then opts.Activated(c) end
+		end)
+	end
+	btn.InputBegan:Connect(function(io)
+		if io.UserInputType==Enum.UserInputType.MouseButton1 or io.UserInputType==Enum.UserInputType.Touch
+			or io.KeyCode==Enum.KeyCode.ButtonA or io.KeyCode==Enum.KeyCode.Return then begin(io) end
+	end)
+	btn.MouseLeave:Connect(function() if c.pending then c:Cancel() end end)
+	btn.SelectionLost:Connect(function() if c.pending then c:Cancel() end end)
+	btn.Destroying:Connect(function() if c.pending then c:Cancel() end end)
+	return c
+end
+
+function Group:Banner(opts)
+	local row,label=self:_row(opts,opts.Height or (self.window.compact and 86 or 98))
+	local c=attach(self,row,opts)
+	local panel=box(row,"Banner",px(16,10),u(1,-32,1,-20),white,13)
+	local title=text(panel,"Heading","",px(44,7),u(1,-86,0,24),19,ink,bold)
+	local body=wrap(panel,"Body","",px(44,31),u(1,-53,1,-37),15,muted)
+	body.TextYAlignment=Enum.TextYAlignment.Top
+	label.Visible=false
+	if opts.Dismissible~=false then
+		local close=button(panel,"Close",u(1,-36,0,0),px(36,36))
+		icon(close,"close",pct(.5,.5),15,muted)
+		onActivate(close,function()
+			if active(c) then
+				c:SetVisible(false)
+				if opts.Dismissed then opts.Dismissed(c) end
+			end
+		end)
+	end
+	function c:SetLabel(v) label.Text=v title.Text=v return self end
+	function c:Set(heading,message,kind)
+		local style=kinds[kind or opts.Type or opts.Kind] or kinds.info
+		self:SetLabel(heading)
+		panel.BackgroundColor3=style[1]:Lerp(white,.89)
+		body.Text=message or ""
+		if self.symbol then self.symbol:Destroy() end
+		self.symbol=icon(panel,style[2],px(23,20),21,style[1])
+		title.TextColor3=style[1]:Lerp(ink,.3)
+		return self
+	end
+	return c:Set(opts.Label,opts.Text,opts.Kind)
+end
+
+local function checkList(values,limit)
+	assert(type(values)=="table" and #values<=limit,"Selection limit exceeded")
+	local n=0
+	for i in pairs(values) do
+		assert(type(i)=="number" and i%1==0 and i>=1 and i<=#values,"Array expected")
+		n+=1
+	end
+	assert(n==#values,"Sparse array")
+end
+
+function Group:Tags(opts)
+	opts=table.clone(opts)
+	opts.Default=opts.Default or {}
+	local limit,length=opts.MaxTags or 8,opts.MaxLength or 20
+	assert(finite(limit) and limit%1==0 and limit>=1 and limit<=100 and finite(length) and length%1==0 and length>0,"Invalid tag limit")
+	local win=self.window
+	local row,label=self:_row(opts,84)
+	label.Size=u(1,-94,0,34)
+	local count=text(row,"Count","",u(1,-81,0,0),px(61,34),15,subtle,medium,Enum.TextXAlignment.Right)
+	local entry,view=field(row,"Tag",px(18,34),u(1,-82,0,37),opts.Placeholder or "输入标签","",win)
+	local add=button(row,"Add",u(1,-56,0,34),px(38,37),white,11)
+	local plus,tint=icon(add,"plus",pct(.5,.5),19,white)
+	feedback(add,plus)
+	local errorLine=text(row,"Error","",px(19,73),u(1,-38,0,22),14,danger)
+	errorLine.Visible=false
+	local chips,c={},nil
+	local function layout()
+		local y=errorLine.Visible and 99 or 78
+		local width=row.AbsoluteSize.X/win.scale.Scale
+		local n=math.max(2,math.floor((width-28)/125))
+		for i,chip in ipairs(chips) do
+			chip.Position=u(((i-1)%n)/n,18-30*((i-1)%n)/n,0,y+math.floor((i-1)/n)*36)
+			chip.Size=u(1/n,-30/n-6,0,31)
+		end
+		local h=y+math.ceil(#chips/n)*36+5
+		if row.Size.Y.Offset~=h then
+			row.Size=u(row.Size.X.Scale,0,0,h)
+			self:_flow()
+		end
+	end
+	local function message(s)
+		errorLine.Text,errorLine.Visible=s or "",s~=nil
+		view:Paint(s~=nil)
+		layout()
+	end
+	local function paint(values)
+		count.Text=#values.." / "..limit
+		for i=#chips,#values+1,-1 do table.remove(chips):Destroy() end
+		for i,v in ipairs(values) do
+			local chip=chips[i]
+			if not chip then
+				chip=button(row,"Chip"..i,px(0,0),px(1,31),white,10)
+				local root=icon(chip,"close",u(1,-16,.5,0),13,muted)
+				root.Name="Remove"
+				text(chip,"Title","",px(10,0),u(1,-38,1,0),15,ink,medium)
+				onActivate(chip,function() if active(c) then c:Remove(chip:GetAttribute("TagValue")) end end)
+				chips[i]=chip
+			end
+			chip:SetAttribute("TagValue",v)
+			chip.Title.Text=v
+			chip.BackgroundColor3=win.accent:Lerp(white,.84)
+			chip.Title.TextColor3=win.accent:Lerp(ink,.55)
+		end
+		message(nil)
+	end
+	local function validate(v)
+		if type(v)~="string" or not utf8.len(v) then return nil,"标签格式无效" end
+		local s=v:match("^%s*(.-)%s*$")
+		if s=="" then return nil,"请填写标签" end
+		if s:find("%c") or select(3,richLimit(s,length)) then return nil,"请使用 "..length.." 字以内的单行文字" end
+		return s
+	end
+	c=control(self,row,opts,paint,function(values)
+		checkList(values,limit)
+		local result={}
+		for _,v in ipairs(values) do
+			local s=assert(validate(v))
+			assert(not table.find(result,s),"Duplicate tag")
+			table.insert(result,s)
+		end
+		return result
+	end)
+	c.TextBox=entry
+	function c:Add(v)
+		local s,err=validate(v)
+		if not s then return false,err end
+		local values=self:Get()
+		if table.find(values,s) then return false,"标签已存在" end
+		if #values>=limit then return false,"最多添加 "..limit.." 个标签" end
+		table.insert(values,s)
+		self:Set(values)
+		return true
+	end
+	function c:Remove(s)
+		local values=self:Get()
+		local i=table.find(values,s)
+		if not i then return false end
+		table.remove(values,i)
+		self:Set(values)
+		return true
+	end
+	local function submit()
+		if not active(c) then return end
+		local ok,err=c:Add(entry.Text)
+		if ok then entry.Text="" else message(err) end
+	end
+	onActivate(add,submit)
+	entry.FocusLost:Connect(function(enter) if enter then submit() end end)
+	entry:GetPropertyChangedSignal("Text"):Connect(function() if errorLine.Visible then message(nil) end end)
+	row:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout)
+	win:_bind(function(col)
+		add.BackgroundColor3=col
+		tint(readable(col))
+		paint(c:Get())
+	end)
+	function c:_deactivate()
+		if entry:IsFocused() then entry:ReleaseFocus() end
+	end
+	return c
+end
+
+function Group:ListBox(opts)
+	opts=table.clone(opts)
+	local win=self.window
+	local entries,valid=checkedOptions(opts.Options)
+	local multi=opts.Multi==true
+	local limit=opts.MaxSelected or math.huge
+	local capacity=opts.Rows or 4
+	assert(finite(capacity) and capacity%1==0 and capacity>=2 and capacity<=12,"Rows must be 2..12")
+	assert(limit==math.huge or (finite(limit) and limit>=1 and limit%1==0),"Invalid MaxSelected")
+	opts.Default=opts.Default or (multi and {} or entries[1])
+	assert((multi and type(opts.Default)=="table") or (not multi and type(opts.Default)=="string"),"Invalid default selection")
+	local top=opts.Search==false and 37 or 80
+	local pitch=win.compact and 36 or 43
+	local row,label=self:_row(opts,top+pitch*capacity+12)
+	label.Size=u(1,-121,0,36)
+	local count=text(row,"Count","",u(1,-110,0,0),px(90,36),15,subtle,medium,Enum.TextXAlignment.Right)
+	local search
+	if opts.Search~=false then search=field(row,"Query",px(17,36),u(1,-34,0,36),"筛选选项","",win,{Icon="search"}) end
+	local list=scroll(row,"List")
+	list.Position,list.Size=px(14,top),u(1,-28,0,pitch*capacity)
+	local empty=text(row,"Empty","没有匹配项",px(18,top),u(1,-36,0,pitch*capacity),16,subtle,medium,Enum.TextXAlignment.Center)
+	local filtered,pool,c={},nil,nil
+	local function create(slot)
+		local b=button(list,"Choice",px(0,0),u(1,-9,0,pitch-3),glass,10)
+		local tick=box(b,"Tick",u(1,-21,.5,0),px(18,18),white,multi and 6 or 10)
+		tick.AnchorPoint=center
+		stroke(tick,line,.18)
+		local check,tint=icon(tick,"check",pct(.5,.5),14,white)
+		slot.tint=tint
+		text(b,"Title","",px(12,0),u(1,-52,1,0),16,ink)
+		onActivate(b,function()
+			if slot.rank and active(c) then c:Choose(filtered[slot.rank]) end
+		end)
+		feedback(b,tick)
+		hover(b,.24)
+		return b
+	end
+	local function bind(slot,rank)
+		local b=slot.node
+		local name=filtered[rank]
+		local value=c.value
+		local chosen=multi and table.find(value,name)~=nil or value==name
+		local color=win.accent
+		b.Name="Choice"..rank
+		b.Title.Text=name
+		b.Title.TextColor3=chosen and color:Lerp(ink,.42) or muted
+		b.Title.Font=chosen and bold or medium
+		b.BackgroundColor3=chosen and color:Lerp(white,.84) or glass
+		b.Tick.BackgroundColor3=chosen and color or white
+		b.Tick.UIStroke.Enabled=not chosen
+		b.Tick.Icon.Visible=chosen
+		slot.tint(readable(color))
+		b.Interactable=chosen or not multi or #value<limit
+		b.Title.TextTransparency=b.Interactable and 0 or .52
+	end
+	pool=listPool(list,pitch,function() return win.scale.Scale end,create,bind,capacity+4)
+	local function refresh(reset)
+		if not c then return end
+		if reset then
+			local query=search and search.Text:lower() or ""
+			table.clear(filtered)
+			for _,name in ipairs(entries) do
+				if plain(name):lower():find(query,1,true) then table.insert(filtered,name) end
+			end
+		end
+		count.Text=multi and (#c.value.." / "..math.min(limit,#entries)) or (#filtered.." 项")
+		empty.Visible=#filtered==0
+		pool:Set(#filtered,reset and 0 or list.CanvasPosition.Y)
+	end
+	c=control(self,row,opts,function() refresh(false) end,function(values)
+		if not multi then assert(valid[values],"Unknown choice") return values end
+		checkList(values,limit)
+		local seen={}
+		for _,name in ipairs(values) do
+			assert(valid[name] and not seen[name],"Unknown or duplicate choice")
+			seen[name]=true
+		end
+		return values
+	end)
+	function c:Choose(name)
+		if not valid[name] then return false end
+		if not multi then self:Set(name) return true end
+		local values=self:Get()
+		local index=table.find(values,name)
+		if index then table.remove(values,index)
+		elseif #values>=limit then return false
+		else table.insert(values,name) end
+		self:Set(values)
+		return true
+	end
+	function c:SetOptions(options)
+		entries,valid=checkedOptions(options)
+		local function keep(v)
+			if not multi then return valid[v] and v or entries[1] end
+			local values={}
+			for _,key in ipairs(v) do if valid[key] then table.insert(values,key) end end
+			return values
+		end
+		self.default=keep(self.default)
+		self:Set(keep(self:Get()))
+		refresh(true)
+		return self
+	end
+	function c:Search(query)
+		if not search then return false end
+		search.Text=query
+		refresh(true)
+		return true
+	end
+	function c:_deactivate()
+		if search and search:IsFocused() then search:ReleaseFocus() end
+	end
+	if search then search:GetPropertyChangedSignal("Text"):Connect(function() refresh(true) end) end
+	win.scale:GetPropertyChangedSignal("Scale"):Connect(function() refresh(false) end)
+	win:_bind(function() refresh(false) end)
+	refresh(true)
+	if not multi then pool:Reveal(table.find(entries,c.value)) end
+	return c
+end
+
+-- Paginated data stays outside the settings snapshot. Sorting permutes
+-- original indices only, so callbacks can identify the same row after sorting.
+function Group:Table(opts)
+	local cols=opts.Columns
+	local n=#cols
+	local size=opts.PageSize or 5
+	assert(n>=2 and n<=4 and finite(size) and size%1==0 and size>=1 and size<=12,"Expected 2..4 columns, 1..12 rows")
+	local win=self.window
+	local pitch=win.compact and 35 or 42
+	local row,label=self:_row(opts,122+size*pitch)
+	local c=attach(self,row,opts)
+	label.Size=u(1,-110,0,37)
+	local count=text(row,"Count","",u(1,-94,0,0),px(75,37),15,subtle,medium,Enum.TextXAlignment.Right)
+	local head=box(row,"Head",px(15,37),u(1,-30,0,36),glass,10)
+	local area=box(row,"Data",px(15,75),u(1,-30,0,pitch*size))
+	local empty=text(area,"Empty",opts.EmptyText or "暂无数据",px(0,0),full,16,subtle,medium,Enum.TextXAlignment.Center)
+	local footer=box(row,"Pages",u(0,16,1,-44),u(1,-32,0,36))
+	local page=text(footer,"Number","",px(5,0),u(1,-96,1,0),15,muted,bold)
+	local buttons,headers={},{}
+	local data,order={},{}
+	local current,total=1,1
+	local key,desc=nil,false
+	for j,name in ipairs(cols) do
+		local b=button(head,"Column"..j,pct((j-1)/n,0),pct(1/n,1))
+		local arrow,tint=icon(b,"down",u(1,-12,.5,0),13,muted)
+		local cap=text(b,"Title",name,px(9,0),u(1,-12,1,0),15,muted,bold)
+		onActivate(b,function() if active(c) then c:Sort(j,key==j and not desc) end end)
+		headers[j]={arrow=arrow,tint=tint,cap=cap}
+	end
+	for i=1,size do
+		local b=button(area,"Row"..i,px(0,(i-1)*pitch),u(1,0,0,pitch-1),glass,8)
+		b.BackgroundTransparency=i%2==0 and .38 or 1
+		for j=1,n do
+			text(b,"Cell"..j,"",u((j-1)/n,9,0,0),u(1/n,-14,1,0),15,j==1 and ink or muted,j==1 and medium or regular)
+		end
+		if opts.Activated then
+			hover(b,.1)
+			onActivate(b,function()
+				local index=order[(current-1)*size+i]
+				if index and active(c) then opts.Activated(table.clone(data[index]),index) end
+			end)
+		else b.Selectable=false end
+		buttons[i]=b
+	end
+	local function nav(d,id,symbol)
+		local b=button(footer,id,u(1,d<0 and -82 or -38,0,0),px(38,36),white,10)
+		local glyph,tint=icon(b,symbol,pct(.5,.5),16,muted)
+		feedback(b,glyph)
+		onActivate(b,function() if active(c) then c:SetPage(current+d) end end)
+		return function(enabled)
+			b.Interactable=enabled
+			tint(enabled and win.accent:Lerp(ink,.25) or line)
+		end
+	end
+	local prev,nextPage=nav(-1,"Previous","left"),nav(1,"Next","right")
+	local function draw()
+		total=math.max(1,math.ceil(#data/size))
+		current=math.clamp(current,1,total)
+		empty.Visible=#data==0
+		count.Text=#data.." 条"
+		page.Text=current.." / "..total
+		prev(current>1)
+		nextPage(current<total)
+		for j,h in ipairs(headers) do
+			h.arrow.Visible=j==key
+			h.tint(win.accent)
+			h.cap.Size=u(1,j==key and -27 or -12,1,0)
+			h.cap.TextColor3=j==key and win.accent:Lerp(ink,.4) or muted
+			move(h.arrow,win.speed,{Rotation=desc and 0 or 180})
+		end
+		for i,b in ipairs(buttons) do
+			local index=order[(current-1)*size+i]
+			b.Visible=index~=nil
+			if index then
+				for j=1,n do b["Cell"..j].Text=tostring(data[index][j]) end
+			end
+		end
+	end
+	function c:GetPage() return current,total end
+	function c:SetPage(p)
+		assert(finite(p),"Page number required")
+		current=math.floor(p)
+		draw()
+		return self
+	end
+	function c:Sort(j,descending)
+		assert(j==nil or headers[j],"Invalid column")
+		key,desc=j,descending==true
+		table.sort(order,function(a,b)
+			if not j then return a<b end
+			local x,y=data[a][j],data[b][j]
+			if type(x)~=type(y) then return type(x)<type(y) end
+			if x==y then return a<b end
+			if desc then return x>y end
+			return x<y
+		end)
+		return self:SetPage(1)
+	end
+	function c:SetRows(rows)
+		local values,ids={},{}
+		checkList(rows,math.huge)
+		for i,record in ipairs(rows) do
+			assert(type(record)=="table" and #record==n,"Table row size mismatch")
+			local cells={}
+			for j=1,n do
+				local v=record[j]
+				assert(type(v)=="string" or finite(v),"Expected text or numeric cell")
+				cells[j]=v
+			end
+			values[i],ids[i]=cells,i
+		end
+		data,order=values,ids
+		return self:Sort(key,desc)
+	end
+	win:_bind(draw)
+	return c:SetRows(opts.Rows or {})
+end
+
+function Page:Actions(list)
+	local parent,item=self:Custom(44)
+	local result={}
+	item.actions=result
+	for i,opts in ipairs(list) do
+		local primary=opts.Primary
+		local width=opts.Width or (primary and 136 or 122)
+		local b=button(parent,opts.Id or "Action"..i,primary and pct(1,0) or px(0,0),px(width,44),white,13)
+		if primary then b.AnchorPoint=Vector2.new(1,0) end
+		local inset=opts.Icon and (primary and 19 or 8) or 0
+		local label=text(b,"Label",opts.Label,px(inset,0),u(1,-inset,1,0),18,primary and white or muted,bold,Enum.TextXAlignment.Center)
+		local tint
+		if opts.Icon then tint=select(2,icon(b,opts.Icon,px(primary and 25 or 15,22),18,label.TextColor3)) end
+		if primary then
+			self.window:_bind(function(c) b.BackgroundColor3=c label.TextColor3=readable(c) if tint then tint(label.TextColor3) end end)
+			hover(b,.1)
+		else
+			b.BackgroundTransparency=1
+			hover(b,.45)
+		end
+		onActivate(b,opts.Activated)
+		if opts.Tooltip then self.window:SetTooltip(b,opts.Tooltip) end
+		if opts.Searchable==false then b:SetAttribute("Searchable",false) end
+		b:SetAttribute("SearchTerms",type(opts.Keywords)=="table" and table.concat(opts.Keywords," ") or opts.Keywords or "")
+		table.insert(result,b)
+	end
+	return result
+end
+
+-- Screen-space widgets never inherit the window's scale or backdrop.
+local Float={}
+Float.__index=Float
+
+local function orientation(space)
+	return space.X<space.Y and "portrait" or "landscape"
+end
+
+-- Position and the two dragged orientations are separate so returning
+-- to a phone never overwrites a user's desktop placement.
+local function layoutPosition(p)
+	if not p then return false end
+	return {p.X.Scale,p.X.Offset,p.Y.Scale,p.Y.Offset}
+end
+
+local function decodePosition(v,dragged)
+	if v==false then return nil end
+	assert(type(v)=="table" and #v==4)
+	for i,x in pairs(v) do
+		assert(type(i)=="number" and i>=1 and i<=4 and type(x)=="number")
+		if i==1 or i==3 then
+			assert(math.abs(x)<=100 and (not dragged or x==0 or x==1))
+		else
+			assert(math.abs(x)<=1000000 and x%1==0)
+		end
+	end
+	return u(v[1],v[2],v[3],v[4])
+end
+
+local function checkLayoutFlag(win,flag,previous)
+	if flag==nil then return end
+	assert(type(flag)=="string" and #flag>0 and
+		(not win.flags[flag] or (previous and win.flags[flag]==previous.layout)),
+		"Duplicate or invalid layout flag")
+end
+
+local function bindLayout(widget,flag,label)
+	if flag==nil then return end
+	local win=widget.window
+	local setting={layoutLabel=label,flag=flag}
+	function setting:Get()
+		return {
+			Position=layoutPosition(widget.position),
+			Portrait=layoutPosition(widget.locations.portrait),
+			Landscape=layoutPosition(widget.locations.landscape),
+			Collapsed=widget.collapsed,
+		}
+	end
+	function setting:_normalize(v)
+		assert(type(v)=="table" and type(v.Collapsed)==type(widget.collapsed))
+		for key in pairs(v) do
+			assert(key=="Position" or key=="Portrait" or key=="Landscape" or key=="Collapsed")
+		end
+		return {
+			Position=layoutPosition(decodePosition(v.Position,false)),
+			Portrait=layoutPosition(decodePosition(v.Portrait,true)),
+			Landscape=layoutPosition(decodePosition(v.Landscape,true)),
+			Collapsed=v.Collapsed,
+		}
+	end
+	function setting:Set(value)
+		assert(not widget.dead,"Widget has been destroyed")
+		local layout=self:_normalize(value)
+		widget.position=decodePosition(layout.Position,false)
+		widget.locations.portrait=decodePosition(layout.Portrait,true)
+		widget.locations.landscape=decodePosition(layout.Landscape,true)
+		if layout.Collapsed~=nil then widget:SetCollapsed(layout.Collapsed)
+		else win:_refreshHUD() end
+		return self
+	end
+	setting.default=setting:Get()
+	function setting:Reset() return self:Set(self.default) end
+	widget.layout=setting
+	win.flags[flag]=setting
+	table.insert(win.flagOrder,flag)
+end
+
+local function floatAt(owner,node,options,position)
+	local widget=setmetatable({window=owner,Frame=node,opts=options,visible=options.Visible~=false,
+		home=position,position=options.Position,locations={},auto=options.AutoHide~=false},Float)
+	table.insert(owner.floats,widget)
+	return widget
+end
+
+-- Dragged, right-aligned Hotkeys store a margin internally. Public positions
+-- still address the top left, even while the header is changing width.
+function Float:_location(space)
+	local p=self.locations[orientation(space)]
+	if self.keepRight and p and p.X.Scale==1 then
+		return p-px(self.Frame.Size.X.Offset,0)
+	end
+	return p or self.position
+end
+
+function Float:_place()
+	local win,node=self.window,self.Frame
+	local space=win.safe.AbsoluteSize
+	if self.dead or space.X<1 or space.Y<1 then return end
+	local size=Vector2.new(node.Size.X.Offset,node.Size.Y.Offset)
+	local p=self:_location(space) or self.home(self,space,size)
+	local x=math.clamp(math.round(space.X*p.X.Scale+p.X.Offset),4,math.max(4,space.X-size.X-4))
+	local y=math.clamp(math.round(space.Y*p.Y.Scale+p.Y.Offset),4,math.max(4,space.Y-size.Y-4))
+	node.Position=px(x,y)
+	if node==win.launcher then return end
+	local show=self.visible and not self.empty
+	if show and self.auto and win.frame.Visible and not win.mini and not self.dragging then
+		local origin=win.frame.AbsolutePosition-win.safe.AbsolutePosition
+		local dim=win.frame.AbsoluteSize
+		show=x+size.X<=origin.X or y+size.Y<=origin.Y or x>=origin.X+dim.X or y>=origin.Y+dim.Y
+	end
+	if self.renderVisibility then self.renderVisibility(show) return end
+	node.Visible=show
+	if self.onDisplay then self.onDisplay(show) end
+end
+
+function Float:SetPosition(pos)
+	assert(pos==nil or typeof(pos)=="UDim2","Position must be a UDim2")
+	self.position=pos
+	table.clear(self.locations)
+	self:_place()
+	if self==self.window.watermark then self.window:_placeNotices() end
+	return self
+end
+function Float:GetPosition()
+	return self:_location(self.window.safe.AbsoluteSize) or self.Frame.Position
+end
+function Float:ResetPosition() return self:SetPosition(nil) end
+function Float:SetVisible(v)
+	self.visible=v==true
+	self.window:_refreshHUD()
+	return self
+end
+function Float:SetTitle(title)
+	self.caption.Text=title
+	self.window:_refreshHUD()
+	return self
+end
+function Float:Destroy()
+	if self.dead then return end
+	self.dead=true
+	local win=self.window
+	if self.tick then self.tick:Disconnect() self.tick=nil end
+	local i=table.find(win.floats,self)
+	if i then table.remove(win.floats,i) end
+	if self.layout then
+		local flag=self.layout.flag
+		win.flags[flag]=nil
+		table.remove(win.flagOrder,table.find(win.flagOrder,flag))
+	end
+	if win.hotkeys==self then win.hotkeys=nil end
+	if win.watermark==self then win.watermark=nil end
+	self.Frame:Destroy()
+	win:_refreshHUD()
+end
+
+-- A release after motion must never open the window or run a quick action.
+function Float:_drag(handle,clicked)
+	local detector=new("UIDragDetector",handle,{ResponseStyle=Enum.UIDragDetectorResponseStyle.CustomOffset})
+	local start,origin,lastEnd
+	local function drag(at)
+		if not start or self.dead then return end
+		local delta=at-start
+		if not self.dragging and delta.Magnitude<6 then return end
+		self.dragging=true
+		self.locations[orientation(self.window.safe.AbsoluteSize)]=px(origin.X.Offset+delta.X,origin.Y.Offset+delta.Y)
+		self:_place()
+	end
+	detector.DragStart:Connect(function(at)
+		start,origin,self.dragging=at,self.Frame.Position,false
+	end)
+	detector.DragContinue:Connect(drag)
+	detector.DragEnd:Connect(function(at)
+		if self.dead or not start then return end
+		drag(at)
+		local moved=self.dragging
+		start,self.dragging,lastEnd=nil,false,os.clock()
+		if moved then
+			-- Preserve the nearest edge on rotation and resolution changes.
+			local p,space=self.Frame.Position,self.window.safe.AbsoluteSize
+			local x,y=p.X.Offset,p.Y.Offset
+			local dx=x+self.Frame.Size.X.Offset/2>space.X/2 and 1 or 0
+			local dy=y+self.Frame.Size.Y.Offset/2>space.Y/2 and 1 or 0
+			if self.keepRight and dx==1 then x+=self.Frame.Size.X.Offset end
+			self.locations[orientation(space)]=u(dx,x-space.X*dx,dy,y-space.Y*dy)
+			self:_place()
+			if self==self.window.watermark then self.window:_placeNotices() end
+		elseif clicked and self.Frame.Visible then clicked() end
+	end)
+	if clicked then
+		handle.Activated:Connect(function()
+			if not self.dead and not start and (not lastEnd or os.clock()-lastEnd>.25) and self.Frame.Visible then clicked() end
+		end)
+	end
+	return detector
+end
+
+function Window:_attachLauncher(position,layoutFlag)
+	checkLayoutFlag(self,layoutFlag)
+	local f=floatAt(self,self.launcher,{Position=position},function(_,space,size)
+		if self.watermark and self.watermark.visible then
+			if space.X<460 then return u(0,12,1,-size.Y-148) end
+			return px(12,12)
+		end
+		return u(.5,-size.X/2,0,12)
+	end)
+	self.launcherWidget=f
+	bindLayout(f,layoutFlag,"浮标位置")
+	f:_drag(self.launcher,function() self:SetVisible(true) end)
+	local function avoidWindow()
+		if self.dead then return end
+		for _,widget in ipairs(self.floats) do widget:_place() end
+	end
+	self.frame:GetPropertyChangedSignal("Position"):Connect(avoidWindow)
+	self.frame:GetPropertyChangedSignal("AbsoluteSize"):Connect(avoidWindow)
+end
+
+function Window:SetLauncherPosition(p) self.launcherWidget:SetPosition(p) return self end
+function Window:GetLauncherPosition() return self.launcherWidget:GetPosition() end
+function Window:ResetHUD()
+	for _,widget in ipairs(self.floats) do
+		widget.position=nil
+		table.clear(widget.locations)
+	end
+	self:_refreshHUD()
+end
+
+function Window:_refreshHUD()
+	if self.dead then return end
+	for _,widget in ipairs(self.floats) do
+		if widget.draw then widget.draw() end
+		widget:_place()
+	end
+	if self.tray then self:_placeNotices() end
+end
+
+function Window:_queueHUD()
+	if self.dead or self.hudQueued or #self.floats<=1 then return end
+	self.hudQueued=true
+	task.defer(function()
+		self.hudQueued=false
+		self:_refreshHUD()
+	end)
+end
+
+local function hudCard(win,name,opts,position,isButton)
+	local dark=opts.Theme=="Dark"
+	local bg=dark and hex("0F1013") or hex("F6F8FF")
+	local node=box(win.safe,name,px(0,0),px(100,40),bg,13,isButton and "TextButton" or "Frame")
+	if isButton then node.Text="" node.AutoButtonColor=false end
+	node.BackgroundTransparency=dark and .055 or .035
+	node.ZIndex=4
+	stroke(node,dark and hex("617581") or white,.29,1.2)
+	new("UIGradient",node,{Color=ColorSequence.new(white,hex("1E1F25")),Rotation=72})
+	local surface=floatAt(win,node,opts,position)
+	surface.ink=dark and hex("EFE3C8") or ink
+	surface.muted=dark and hex("B9CDD2") or muted
+	surface.base=dark and hex("2A2B31") or hex("2A2B31")
+	surface.dark=dark
+	return surface
+end
+
+function Float:_color()
+	local c=self.window.accent
+	if self.dark then return c:Lerp(hex("A1F3EE"),.55) end
+	return c:Lerp(ink,.18)
+end
+
+function Window:QuickButton(opts)
+	opts=opts or {}
+	checkLayoutFlag(self,opts.LayoutFlag)
+	local target=opts.Target
+	if target then
+		assert(target.group.window==self and type(target:Get())=="boolean","Expected a toggle from this window")
+		target.hasShortcut=true
+	end
+	local widget=hudCard(self,opts.Id or "QuickButton",opts,function(button,space,size)
+		local i=0
+		for _,other in ipairs(self.floats) do
+			if other==button then break end
+			if other.quick and other.visible then i+=1 end
+		end
+		-- Leave space for the mobile thumbstick and jump button.
+		local touch=UserInputService.TouchEnabled or space.X<460
+		local bottom=touch and 148 or 12
+		local rows=math.max(1,math.floor((space.Y-bottom-56)/(size.Y+8)))
+		local col=math.floor(i/rows)
+		return u(1,-size.X-12-col*(size.X+8),1,-size.Y-bottom-(i%rows)*(size.Y+8))
+	end,true)
+	widget.quick=true
+	bindLayout(widget,opts.LayoutFlag,opts.Label and (opts.Label.."位置") or "快捷按钮位置")
+	local b=widget.Frame
+	local _,tint=icon(b,opts.Icon or "controls",px(23,22),20,ink)
+	local label=text(b,"Caption",opts.Label or "",px(41,0),u(1,-54,1,0),16,widget.ink,bold)
+	widget.caption=label
+	local dot=box(b,"Status",u(1,-14,.5,0),px(7,7),line,8)
+	dot.AnchorPoint=center
+	dot.Visible=target~=nil
+	widget.draw=function()
+		local on=target and target:Get()
+		local color=widget:_color()
+		local width=math.clamp(opts.Width or (label.Text=="" and 46 or 136),46,math.max(46,self.safe.AbsoluteSize.X-12))
+		b.Size=px(width,44)
+		label.Size=u(1,target and -65 or -54,1,0)
+		dot.Position=width==46 and px(37,8) or u(1,-14,.5,0)
+		dot.BackgroundColor3=on and color or line
+		tint(on and color or widget.muted)
+		label.TextColor3=on and color or widget.ink
+		b.Interactable=not target or target.enabled
+	end
+	widget:_drag(b,function()
+		if not b.Interactable or self.listening or self.popup or #self.layers>0 then return end
+		if target then target:Set(not target:Get()) end
+		if opts.Activated then opts.Activated(widget) end
+	end)
+	self:_refreshHUD()
+	return widget
+end
+
+-- @studio Watermark Window,checkLayoutFlag,floatAt,bindLayout,finite,captionWidth,rich,readable,move,box,px,u,pct,full,text,icon,mark,new,stroke,ink,muted,white,hex,bold,Players
+-- A field's display order and its narrow-screen priority are independent.
+local presets={
+	User={Icon="person",Priority=60},
+	FPS={Icon="pulse",Priority=100,Suffix=" FPS",Chip=true},
+	Ping={Icon="ping",Priority=80,Suffix=" ms",Chip=true},
+	Time={Icon="clock",Priority=40},
+}
+local defaults={"User","FPS","Ping","Time"}
+local clocks={Short="%H:%M",Seconds="%H:%M:%S",Twelve="%I:%M %p"}
+local corners={TopLeft={0,0},TopRight={1,0},BottomLeft={0,1},BottomRight={1,1}}
+local bounds={
+	MaxWidth={80,4096},Height={30,72},Radius={0,36},Gap={0,20},Opacity={0,1},
+	TitleSize={12,28},TextSize={11,22},IconSize={10,26},TitleWidth={32,420},
+	Duration={0,1},Interval={.25,15},Margin={4,80},
+}
+local function checkColor(c,name)
+	assert(c==nil or c==false or typeof(c)=="Color3",name.." must be a Color3 or false")
+end
+local function checkIcon(v)
+	return v==false or type(v)=="string" or (finite(v) and v>0)
+end
+local function cloneOptions(options)
+	local t=table.clone(options)
+	t.Order=options.Order and table.clone(options.Order)
+	t.Fields={}
+	for id,field in pairs(options.Fields or {}) do t.Fields[id]=table.clone(field) end
+	return t
+end
+local function merged(options,patch)
+	local nextOpts=cloneOptions(options)
+	for k,v in pairs(patch) do
+		if k=="Fields" then
+			assert(type(v)=="table","Fields must be a table")
+			for id,field in pairs(v) do
+				assert(type(id)=="string" and #id>0 and not table.find({"Brand","Emblem","Plate","Divider","Shadow"},id),"Invalid watermark field name")
+				local spec=nextOpts.Fields[id] or {}
+				if type(field)=="table" then
+					for key,value in pairs(field) do spec[key]=value end
+				elseif type(field)=="boolean" then
+					spec.Visible=field
+				else
+					spec.Text=field
+				end
+				if spec.Text==false then spec.Text=nil end
+				if spec.Text~=nil then assert(type(spec.Text)=="string" or finite(spec.Text),"Expected watermark field text") end
+				if spec.Visible~=nil then assert(type(spec.Visible)=="boolean","Expected boolean Visible") end
+				if spec.Icon~=nil then assert(checkIcon(spec.Icon),"Invalid field icon") end
+				if spec.Width~=nil then assert(finite(spec.Width) and spec.Width>=32 and spec.Width<=640,"Field Width must be 32..640") end
+				if spec.Priority~=nil then assert(finite(spec.Priority),"Expected numeric Priority") end
+				if spec.Suffix~=nil then assert(type(spec.Suffix)=="string","Expected string Suffix") end
+				if spec.Prefix~=nil then assert(type(spec.Prefix)=="string","Expected string Prefix") end
+				for _,key in {"Color","Background","IconColor"} do checkColor(spec[key],key) end
+				nextOpts.Fields[id]=spec
+			end
+		elseif k=="Order" then
+			assert(type(v)=="table","Order must be an array")
+			for i in pairs(v) do
+				assert(type(i)=="number" and i%1==0 and i>=1 and i<=#v,"Order must be an array")
+			end
+			nextOpts.Order=table.clone(v)
+		elseif k=="MaxWidth" and v==false then
+			nextOpts.MaxWidth=nil
+		else
+			nextOpts[k]=v
+		end
+	end
+	local seen={}
+	-- Top-level toggles and field-only patches address the same visibility state.
+	for id in pairs(presets) do
+		local spec=nextOpts.Fields[id]
+		local field=patch.Fields and patch.Fields[id]
+		if patch[id]~=nil then
+			if spec then spec.Visible=nil end
+		elseif spec and (type(field)=="boolean" or (type(field)=="table" and field.Visible~=nil)) then
+			if spec.Visible and nextOpts[id]==false then nextOpts[id]=true end
+		end
+	end
+	for i=1,#(nextOpts.Order or {}) do
+		local id=nextOpts.Order[i]
+		assert((presets[id] or nextOpts.Fields[id]) and not seen[id],"Unknown or duplicate watermark field at "..i)
+		seen[id]=true
+	end
+	for k,r in pairs(bounds) do
+		local v=nextOpts[k]
+		if v~=nil then assert(finite(v) and v>=r[1] and v<=r[2],k.." must be "..r[1]..".."..r[2]) end
+	end
+	for _,k in {"Accent","TextColor","MutedColor","Background","ChipColor","BorderColor"} do checkColor(nextOpts[k],k) end
+	assert(nextOpts.Title==nil or type(nextOpts.Title)=="string","Title must be a string")
+	assert(nextOpts.Logo==nil or nextOpts.Logo==true or checkIcon(nextOpts.Logo),"Invalid Logo")
+	assert(nextOpts.Position==nil or typeof(nextOpts.Position)=="UDim2","Expected a UDim2")
+	assert(nextOpts.Theme==nil or nextOpts.Theme=="Light" or nextOpts.Theme=="Dark","Theme must be Light or Dark")
+	assert(nextOpts.Style==nil or table.find({"Glass","Solid","Minimal"},nextOpts.Style),"Unknown watermark Style")
+	assert(corners[nextOpts.Anchor or "TopRight"],"Unknown watermark Anchor")
+	assert(clocks[nextOpts.TimeFormat or "Short"],"Unknown TimeFormat")
+	return nextOpts
+end
+
+function Window:Watermark(opts)
+	local config=merged({Title=self.brand.Text},opts or {})
+	checkLayoutFlag(self,config.LayoutFlag,self.watermark)
+	if self.watermark then self.watermark:Destroy() end
+	local bar=box(self.safe,"Watermark",px(0,0),px(1,1),nil,nil,"CanvasGroup")
+	bar.ZIndex=4
+	bar.Visible=false
+	local widget=floatAt(self,bar,config,function(_,_,size)
+		local at=corners[config.Anchor or "TopRight"]
+		local m=config.Margin or 12
+		return u(at[1],at[1]==1 and -size.X-m or m,at[2],at[2]==1 and -size.Y-m or m)
+	end)
+	self.watermark=widget
+	widget.keepRight=true
+	bindLayout(widget,config.LayoutFlag,"水印位置")
+	local plate=box(bar,"Plate",px(1,1),u(1,-2,1,-2),white,13)
+	local edge=stroke(plate,white,.28,1)
+	local shade=new("UIGradient",plate,{Color=ColorSequence.new(white,hex("1E1F25")),Rotation=70})
+	local tile=box(bar,"Emblem",px(0,0),px(32,32),self.accent,9)
+	new("UIGradient",tile,{Color=ColorSequence.new(white,hex("1E1F25")),Rotation=65})
+	local title=text(bar,"Brand",config.Title,px(0,0),px(74,44),18,ink,bold)
+	widget.caption=title
+	local divider=box(bar,"Divider",px(0,0),px(1,18),muted)
+	divider.BackgroundTransparency=.72
+
+	local player=Players.LocalPlayer
+	local slots={}
+	local metrics={FPS="–",Ping="–"}
+	local shown,dirty=false,true
+	local lastSize,lastAccent,lastMotion
+	local logo,paint,logoKey,logoSize
+	local function duration()
+		if self.speed<=0 or config.Motion==false then return 0 end
+		return config.Duration or .26
+	end
+	local function fieldValue(s)
+		local spec=s.spec
+		local val=spec.Text
+		if val==nil then
+			if s.id=="User" then
+				val=type(config.User)=="string" and config.User or (player and player.DisplayName or "Player")
+			elseif s.id=="Time" then
+				val=os.date(clocks[config.TimeFormat or "Short"])
+			else
+				val=metrics[s.id] or s.id
+			end
+		end
+		return (spec.Prefix or "")..tostring(val)..(spec.Suffix or "")
+	end
+	local function updateText(s,value,seconds)
+		local label=s.label
+		value=rich(value)
+		if label.Text==value and seconds>0 then return end
+		local roll=seconds>0 and config.AnimateValues~=false and s.visible and label.Text~=""
+		local ghost=s.ghost
+		if roll then
+			ghost.Text,ghost.TextSize,ghost.TextColor3=label.Text,label.TextSize,label.TextColor3
+			ghost.Position,ghost.TextTransparency=label.Position,label.TextTransparency
+			move(ghost,seconds,{Position=u(0,0,-.42,0),TextTransparency=1})
+			label.Position,label.TextTransparency=u(0,0,.4,0),.8
+		else
+			move(ghost,0,{Position=px(0,0),TextTransparency=1})
+		end
+		label.Text=value
+		move(label,roll and seconds or 0,{Position=px(0,0),TextTransparency=0})
+	end
+	local function makeCell(id)
+		local node=box(bar,id,px(0,0),px(1,1),nil,nil,"CanvasGroup")
+		local bg=box(node,"Chip",px(0,0),full,white,9)
+		local clip=box(node,"Text",px(0,0),full)
+		clip.ClipsDescendants=true
+		local label=text(clip,"Value","",px(0,0),full,15,ink,bold)
+		local ghost=label:Clone()
+		ghost.Name,ghost.TextTransparency,ghost.Parent="Previous",1,clip
+		local slot={id=id,node=node,chip=bg,clip=clip,label=label,ghost=ghost}
+		slots[id]=slot
+		return slot
+	end
+	local function styleGlyph(s,glyph,size,tint)
+		if glyph~=s.symbol or size~=s.size then
+			if s.image then s.image:Destroy() end
+			s.image,s.tint=nil,nil
+			s.symbol,s.size=glyph,size
+			if glyph then s.image,s.tint=icon(s.node,glyph,u(0,8+size/2,.5,0),size,tint) end
+		end
+		if s.tint then s.tint(tint) end
+	end
+	local function collect()
+		local order=table.clone(config.Order or {})
+		if #order==0 then
+			order=table.clone(defaults)
+			local custom={}
+			for key in pairs(config.Fields) do if not presets[key] then table.insert(custom,key) end end
+			table.sort(custom)
+			for _,id in ipairs(custom) do table.insert(order,id) end
+		end
+		local list={}
+		for _,id in ipairs(order) do
+			local spec=table.clone(presets[id] or {})
+			for k,v in pairs(config.Fields[id] or {}) do spec[k]=v end
+			if spec.Visible~=false and (not presets[id] or config[id]~=false) then
+				local slot=slots[id] or makeCell(id)
+				slot.spec,slot.order=spec,#list+1
+				table.insert(list,slot)
+			end
+		end
+		return list
+	end
+	local function draw()
+		local space=self.safe.AbsoluteSize
+		local speed=duration()
+		if not dirty and lastSize==space and lastAccent==self.accent and lastMotion==speed then return end
+		local t=shown and lastSize==space and speed or 0
+		dirty,lastSize,lastAccent,lastMotion=false,space,self.accent,speed
+		local small=config.Compact or space.X<460
+		local dark=config.Theme=="Dark"
+		local minimal=config.Style=="Minimal"
+		local accent=config.Accent or self.accent
+		local fg=config.TextColor or (dark and hex("EFE3C8") or ink)
+		local dim=config.MutedColor or (dark and hex("B89B6B") or muted)
+		local base=config.Background or (dark and hex("0F1013") or hex("0F1013"))
+		local chip=config.ChipColor or base:Lerp(accent,dark and .24 or .11)
+		local color=dark and accent:Lerp(white,.48) or accent:Lerp(ink,.15)
+		local h=math.round(config.Height or (small and 36 or 44))
+		local pad=small and 4 or 6
+		local cellH=h-2*pad
+		local radius=math.min(config.Radius or 13,h/2)
+		local gap=config.Gap or pad
+		local fs=math.min(config.TextSize or 15,cellH-3)
+		local is=math.min(config.IconSize or 16,cellH-2)
+		local max=math.max(1,math.floor(math.min(config.MaxWidth or math.huge,space.X-2*(config.Margin or 12))))
+		local opacity=config.Opacity or (config.Style=="Solid" and 1 or .96)
+		shade.Enabled=config.Style==nil or config.Style=="Glass"
+		move(plate,t,{BackgroundTransparency=1-opacity,BackgroundColor3=base})
+		move(plate.UICorner,t,{CornerRadius=UDim.new(0,math.max(0,radius-1))})
+		edge.Enabled=config.Border~=false
+		move(edge,t,{Color=config.BorderColor or (dark and hex("667895") or white)})
+		local x=pad
+		tile.Visible=config.Logo~=false and max>=cellH+pad*2
+		if tile.Visible then
+			local n=math.round(cellH*.66)
+			if logoKey~=config.Logo or logoSize~=n then
+				if logo then logo:Destroy() end
+				logoKey,logoSize=config.Logo,n
+				if logoKey==nil or logoKey==true then
+					logo,paint=mark(tile,pct(.5,.5),n)
+				else
+					logo,paint=icon(tile,logoKey,pct(.5,.5),n,white)
+				end
+			end
+			paint(readable(accent))
+			move(tile,t,{BackgroundColor3=accent,Size=px(cellH,cellH),Position=px(pad,pad)})
+			move(tile.UICorner,t,{CornerRadius=UDim.new(0,math.min(radius,cellH*.32))})
+			x+=cellH
+		end
+		title.Text=rich(config.Title)
+		title.Visible=config.ShowTitle~=false and title.Text~=""
+		if title.Visible then
+			x+=tile.Visible and 8 or 6
+			title.TextSize=math.min(config.TitleSize or 18,h-6)
+			local tw=math.max(0,math.min(config.TitleWidth or 162,captionWidth(title.Text,title.TextSize)+3,max-x-pad))
+			move(title,t,{Position=px(x,0),Size=px(tw,h),TextColor3=fg})
+			x+=tw+4
+		end
+		local brand=x>pad
+		x=math.min(max-pad,x)
+		local list=collect()
+		local ranked=table.clone(list)
+		table.sort(ranked,function(a,b)
+			local av,bv=a.spec.Priority or 70,b.spec.Priority or 70
+			if av==bv then return a.order<b.order end
+			return av>bv
+		end)
+		local used=x+pad
+		local active={}
+		local count=0
+		for _,s in ipairs(ranked) do
+			local spec=s.spec
+			local symbol=config.Icons~=false and spec.Icon
+			local value=fieldValue(s)
+			local sample=value
+			if (s.id=="FPS" or s.id=="Ping") and spec.Text==nil then
+				sample=(spec.Prefix or "")..(s.id=="FPS" and "888" or "8888")..(spec.Suffix or "")
+			elseif s.id=="Time" and spec.Text==nil then
+				sample=({Short="88:88",Seconds="88:88:88",Twelve="88:88 PM"})[config.TimeFormat or "Short"]
+			end
+			local lead=symbol and 12+is or 8
+			local span=spec.Width or math.min(208,captionWidth(sample,fs)+lead+10-(small and 2 or 0))
+			span=math.max(span,lead+8)
+			local inset=(brand or count>0) and gap or 0
+			if used+inset+span<=max then
+				used+=inset+span
+				active[s]=true
+				s.width,s.lead,s.value,s.glyph=span,lead,value,symbol
+				count+=1
+			end
+		end
+		divider.Visible=brand and count>0 and config.Divider~=false and gap>=3
+		move(divider,t,{Position=px(x+gap/2,(h-cellH*.58)/2),Size=px(1,cellH*.58),BackgroundColor3=dim})
+		local first=true
+		for _,s in ipairs(list) do
+			if not active[s] then continue end
+			local spec=s.spec
+			if brand or not first then x+=gap end
+			first=false
+			local useChip=spec.Chip
+			if useChip==nil then useChip=not minimal and not presets[s.id] end
+			if minimal and (not config.Fields[s.id] or config.Fields[s.id].Chip==nil) then useChip=false end
+			styleGlyph(s,s.glyph,is,spec.IconColor or (useChip and color or dim))
+			move(s.chip,t,{BackgroundColor3=spec.Background or chip,BackgroundTransparency=useChip and 0 or 1})
+			move(s.chip.UICorner,t,{CornerRadius=UDim.new(0,math.min(radius,cellH*.31))})
+			s.label.TextSize=fs
+			s.label.TextColor3=spec.Color or fg
+			s.clip.Position=px(s.lead,0)
+			s.clip.Size=u(1,-s.lead-4,1,0)
+			updateText(s,s.value,math.min(.18,t))
+			if not s.visible then
+				s.node.Position=px(x,pad+6)
+				s.node.Size=px(s.width,cellH)
+				s.node.GroupTransparency=1
+			end
+			s.node.Visible,s.visible=true,true
+			move(s.node,t,{Position=px(x,pad),Size=px(s.width,cellH),GroupTransparency=0})
+			x+=s.width
+		end
+		for _,s in pairs(slots) do
+			if not active[s] and s.node.Visible then
+				s.visible=false
+				local fade=move(s.node,t*.5,{GroupTransparency=1,Position=px(s.node.Position.X.Offset,pad-5)})
+				local function finish()
+					if not widget.dead and not s.visible then s.node.Visible=false end
+				end
+				if fade then fade.Completed:Once(finish) else finish() end
+			end
+		end
+		widget.empty=not brand and count==0
+		move(bar,t,{Size=px(math.min(used,max),h)})
+	end
+
+	local function live(id)
+		local slot=slots[id]
+		return slot and slot.visible and slot.spec.Text==nil
+	end
+	local elapsed,frames=0,0
+	local function sample()
+		if live("Ping") and player then
+			local ok,seconds=pcall(player.GetNetworkPing,player)
+			metrics.Ping=ok and seconds>=0 and tostring(math.round(seconds*1000)) or "–"
+		end
+		for _,id in ipairs({"FPS","Ping","Time"}) do
+			if live(id) then
+				local slot=slots[id]
+				updateText(slot,fieldValue(slot),math.min(.16,duration()))
+			end
+		end
+	end
+	local function sync(visible)
+		if visible and (live("FPS") or live("Ping") or live("Time")) then
+			if widget.tick then return end
+			elapsed,frames=0,0
+			sample()
+			widget.tick=game:GetService("RunService").PreRender:Connect(function(dt)
+				elapsed+=dt
+				frames+=1
+				if elapsed<(config.Interval or .75) then return end
+				metrics.FPS=tostring(math.round(frames/elapsed))
+				elapsed,frames=0,0
+				sample()
+			end)
+		elseif widget.tick then
+			widget.tick:Disconnect()
+			widget.tick=nil
+		end
+	end
+	widget.draw=draw
+	local visibilityTween
+	widget.renderVisibility=function(visible)
+		sync(visible)
+		local t=duration()
+		if shown==visible and (t>0 or not visibilityTween) then return end
+		shown=visible
+		if visible and not bar.Visible then
+			bar.AnchorPoint=Vector2.new(0,.23)
+			bar.GroupTransparency=1
+		end
+		if visible then bar.Visible=true end
+		bar.Interactable=visible
+		local target=visible and 0 or 1
+		local tween=move(bar,visible and t or t*.7,{GroupTransparency=target,AnchorPoint=Vector2.new(0,.23*target)})
+		visibilityTween=tween
+		if not visible then
+			local function finish()
+				if widget.dead or shown or visibilityTween~=tween then return end
+				bar.Visible=false
+				self:_placeNotices()
+			end
+			if tween then tween.Completed:Once(finish) else finish() end
+		end
+	end
+	bar:GetPropertyChangedSignal("Size"):Connect(function()
+		if widget.dead or self.dead then return end
+		widget:_place()
+	end)
+	local detector=widget:_drag(bar)
+	local function apply(options)
+		config=options
+		widget.opts=config
+		widget.auto=config.AutoHide~=false
+		detector.Enabled=config.Draggable~=false
+		dirty=true
+		self:_refreshHUD()
+		return widget
+	end
+	function widget:Configure(patch)
+		assert(not self.dead,"Watermark was destroyed")
+		assert(patch.LayoutFlag==nil,"LayoutFlag is fixed at creation")
+		local nextOpts=merged(config,patch)
+		if patch.Position~=nil then
+			self.position=patch.Position
+			table.clear(self.locations)
+		end
+		if patch.Visible~=nil then self.visible=patch.Visible==true end
+		return apply(nextOpts)
+	end
+	function widget:SetFields(changes)
+		local patch={Fields={}}
+		for id,v in pairs(changes) do
+			if presets[id] and (type(v)=="boolean" or (id=="User" and type(v)=="string")) then
+				patch[id]=v
+			else
+				patch.Fields[id]=v
+			end
+		end
+		return self:Configure(patch)
+	end
+	function widget:SetField(id,value)
+		return self:Configure({Fields={[id]={Text=value,Visible=true}}})
+	end
+	function widget:SetOrder(order) return self:Configure({Order=order}) end
+	function widget:SetTitle(value) return self:Configure({Title=value}) end
+	function widget:SetCompact(v) return self:Configure({Compact=v==true}) end
+	function widget:SetMaxWidth(v) return self:Configure({MaxWidth=v or false}) end
+	function widget:SetTheme(v) return self:Configure({Theme=v}) end
+	function widget:SetMotion(v) return self:Configure({Motion=v==true}) end
+	function widget:GetOptions()
+		local copy=cloneOptions(config)
+		copy.Visible,copy.Position=self.visible,self.position
+		return copy
+	end
+	return apply(config)
+end
+Window.Watermarker=Window.Watermark
+-- @endstudio
+
+-- Bind identity stays stable across sorting, re-entry and delayed removal.
+local function hotkeyState(win,bind,opts,activeOnly)
+	local key=bind:Get()
+	if not bind.visible or not bind.Frame.Parent or (key=="None" and not opts.ShowUnbound) then return end
+	local enabled=bind.enabled and (not bind.target or bind.target.enabled)
+	local on=(bind.target and bind.target:Get()) or (bind.windowToggle and win.frame.Visible and not win.mini) or bind.flash~=nil
+	local active=enabled and on and key~="None"
+	if activeOnly and not active then return end
+	return key,enabled,active
+end
+
+local function hotkeyHome(_,space,size)
+	return px(12,math.max(12,math.min(72,space.Y-size.Y-12)))
+end
+
+-- Draw the two silhouettes without requiring an uploaded icon sheet.
+local function sunset(parent,offset,color,alpha)
+	local sun=box(parent,offset==0 and "Sunset" or "SunShadow",px(0,0),px(36,36))
+	sun.AnchorPoint=center
+	local function part(root,name,x,y,w,h,r)
+		local node=box(root,name,px(x+offset,y+offset),px(w,h),color,r)
+		node.BackgroundTransparency=alpha
+		return node
+	end
+	local horizon=box(sun,"Horizon",px(8+offset,14+offset),px(20,10))
+	horizon.ClipsDescendants=true
+	part(horizon,"Sun",-offset,-offset,20,20,10)
+	part(sun,"Base",3,27,30,3)
+	for i=-1,1 do
+		local ray=part(sun,"Ray",18+i*11,8+math.abs(i)*4,3,5)
+		ray.AnchorPoint,ray.Rotation=center,i*45
+	end
+	return sun
+end
+
+local function switchGlyph(parent)
+	local pill=box(parent,"Switch",px(0,0),full)
+	for _,offset in ipairs({2,0}) do
+		local color=offset==0 and white or black
+		local alpha=offset==0 and 0 or .35
+		local rim=box(pill,"Rim",px(15+offset,18+offset),px(26,12),nil,6)
+		stroke(rim,color,alpha,3)
+		box(pill,"Thumb",px(31+offset,20+offset),px(9,9),color,5).BackgroundTransparency=alpha
+	end
+	return pill
+end
+
+-- A CanvasGroup rasterizes text before desktop DPI scaling. Fade the original
+-- primitives instead, preserving native Poppins glyphs and soft text shadows.
+local function fadeParts(root)
+	local parts={}
+	local function add(node)
+		local field
+		if node:IsA("TextLabel") then field="TextTransparency"
+		elseif node:IsA("UIStroke") then field="Transparency"
+		elseif node:IsA("Frame") then field="BackgroundTransparency" end
+		if field and node[field]~=1 then
+			table.insert(parts,{node=node,field=field,opacity=1-node[field]})
+		end
+	end
+	add(root)
+	for _,node in ipairs(root:GetDescendants()) do add(node) end
+	local previous
+	return function(alpha)
+		if alpha==previous then return end
+		previous=alpha
+		for _,part in ipairs(parts) do part.node[part.field]=1-part.opacity*alpha end
+	end
+end
+
+local keyNames={
+	LeftControl="LCtrl",RightControl="RCtrl",LeftShift="LShift",RightShift="RShift",
+	LeftAlt="LAlt",RightAlt="RAlt",CapsLock="Caps",PageDown="PgDn",PageUp="PgUp",
+	Return="Enter",Insert="Ins",Space="Space",Backquote="`",Semicolon=";",Quote="'",
+	Comma=",",Period=".",Slash="/",BackSlash="\\",Minus="-",Equals="=",LeftBracket="[",RightBracket="]",
+	Zero="0",One="1",Two="2",Three="3",Four="4",Five="5",Six="6",Seven="7",Eight="8",Nine="9",
+	KeypadPeriod="Num.",KeypadDivide="Num/",KeypadMultiply="Num*",KeypadMinus="Num-",
+	KeypadPlus="Num+",KeypadEnter="NumEnt",KeypadEquals="Num=",Print="PrtSc",
+	ScrollLock="ScrLk",NumLock="Num",LeftMeta="LMeta",RightMeta="RMeta",
+}
+local function keyName(key)
+	local num=key:match("^Keypad(%a+)$")
+	if num and keyNames[num] then return "Num"..keyNames[num] end
+	return keyNames[key] or key
+end
+
+local function zenBinds(win,opts)
+	local panel=box(win.safe,"Hotkeys",px(0,0),px(100,56))
+	panel.ZIndex=4
+	local widget=floatAt(win,panel,opts,hotkeyHome)
+	widget.keepRight=true
+	-- Work in reference pixels to keep spacing and corner radii independent
+	-- of Roblox's text line height. Only the inner content is scaled.
+	local surface=box(panel,"Surface",px(0,0),px(1,1))
+	local zoom=new("UIScale",surface,{Scale=1})
+	local h,gap,radius,pad=56,12,18,20
+	local iconWidth,textSize,indent=36,45,48
+	local scale=1
+	local face=Font.fromId(11702779409,Enum.FontWeight.Regular)
+	local titleFace=Font.fromId(11702779409,Enum.FontWeight.Medium)
+	local function lettering(parent,name,font,align)
+		local shade=text(parent,"Shadow","",px(2,2),full,textSize,black,regular,align)
+		shade.TextTransparency=.35
+		local label=text(parent,name,"",px(0,0),full,textSize,white,regular,align)
+		shade.FontFace,label.FontFace=font,font
+		return label,shade
+	end
+	-- Measure outside UIScale. TextBounds changes again when a streamed font
+	-- replaces its fallback, even when the name itself has stayed the same.
+	local function measureLabel(font)
+		local probe=text(panel,"Measure","",px(0,0),px(1,h),textSize,white)
+		-- Invisible instances can retain fallback metrics on a cold start.
+		probe.TextTransparency=1
+		probe.MaxVisibleGraphemes=0
+		probe.TextTruncate=Enum.TextTruncate.None
+		probe.FontFace=font
+		probe:GetPropertyChangedSignal("TextBounds"):Connect(function()
+			if not widget.dead then win:_queueHUD() end
+		end)
+		return probe
+	end
+	local function widthOf(probe,value)
+		if probe.Text~=value then probe.Text=value end
+		-- Small tracking correction for the Roblox Poppins face.
+		return math.ceil(probe.TextBounds.X*.9927)
+	end
+	local handle=button(surface,"Handle",px(0,0),u(1,0,0,h))
+	local head=box(handle,"Header",px(0,0),full,black,radius)
+	head.BackgroundTransparency=1-190/255
+	local sunShadow=sunset(head,2,black,.35)
+	local sun=sunset(head,0,white,0)
+	local caption=box(head,"Caption",px(0,0),u(1,-2*pad-indent,1,0))
+	local title,shadow=lettering(caption,"Title",titleFace)
+	title.Text=opts.Title or "Hotkeys"
+	widget.caption=title
+	local titleMeasure=measureLabel(titleFace)
+	local fadeHead=fadeParts(head)
+	local list=scroll(surface,"Bindings")
+	list.ScrollBarThickness=2
+	list.ScrollBarImageColor3=white
+	local function rowLimit(value)
+		if value==nil then return math.huge end
+		assert(type(value)=="number" and value>=1,"Expected a positive row count")
+		return math.floor(value)
+	end
+	local maxRows=rowLimit(opts.MaxRows)
+	local activeOnly=opts.OnlyActive
+	if activeOnly==nil then activeOnly=not opts.ShowUnbound end
+	local requestedScale,showKeys=opts.Scale or 1,opts.ShowKeys==true
+	local rows,ordered={},{}
+	local right
+	local function makeRow(bind,index)
+		local b=button(list,"Key"..index,px(0,0),px(1,h))
+		local group=box(b,"Content",px(0,0),full)
+		local tile=box(group,"Keycap",px(0,0),px(h,h),black,radius)
+		local pill=switchGlyph(tile)
+		local slot=box(tile,"Key",px(9,0),u(1,-20,1,0))
+		local key,shade=lettering(slot,"Value",face,Enum.TextXAlignment.Center)
+		for _,v in ipairs({key,shade}) do
+			v.TextScaled=true
+			new("UITextSizeConstraint",v,{MinTextSize=3,MaxTextSize=textSize})
+		end
+		local name=box(group,"NameBox",px(0,0),full,black,radius)
+		tile.BackgroundTransparency,name.BackgroundTransparency=1-90/255,1-90/255
+		local inset=box(name,"Inset",px(pad,-3),u(1,-pad-gap,1,0))
+		local label,labelShadow=lettering(inset,"Title",face)
+		local row={index=index,node=b,measure=measureLabel(face),fade=fadeParts(group),name=name,tile=tile,pill=pill,slot=slot,
+			label=label,labelShadow=labelShadow,key=key,shade=shade,alpha=0,dx=80}
+		b.Activated:Connect(function()
+			if b.Interactable and bind:Get()~="None" then bind:Trigger() end
+		end)
+		rows[bind]=row
+		return row
+	end
+	-- Keep short values square. Long key names get a single line and only
+	-- expand their own tile, leaving space for the action name.
+	local function fitKey(row,value,cap)
+		if row.value~=value then
+			row.value=value
+			row.key.Text,row.shade.Text=value,UI.Escape(plain(value))
+		end
+		local width=h
+		local readable=plain(value)
+		local compact=(utf8.len(readable) or #readable)<=1 or readable:match("^%d%d?%d?$")~=nil
+		local size=textSize
+		if not compact then
+			if not row.keyMeasure then row.keyMeasure=measureLabel(face) end
+			local natural=math.max(1,widthOf(row.keyMeasure,value))
+			width=math.clamp(math.ceil(natural*.72)+24,h,math.max(h,math.min(152,cap-108)))
+			size=math.clamp(math.floor((width-22)*textSize/natural),18,32)
+		end
+		row.short,row.fontSize=compact,size
+		return width
+	end
+	local function alignKey(row)
+		if not row.slot.Visible or not row.tile.Visible then return end
+		local compact=row.short and row.tileWidth==h
+		local size=compact and textSize or math.min(row.fontSize,32)
+		if row.compact==compact and row.keySize==size then return end
+		row.compact,row.keySize=compact,size
+		for _,v in ipairs({row.key,row.shade}) do
+			v.TextScaled=compact
+			v.TextWrapped=compact
+			v.TextSize=size
+		end
+	end
+	local function align(row)
+		local tile=row.tile
+		local offset=tile.Visible and row.tileWidth+gap or 0
+		local edge=right and 1 or 0
+		tile.Size=px(row.tileWidth,h)
+		tile.Position=u(edge,-edge*row.tileWidth,0,0)
+		row.name.Position=u(edge,right and (-row.width) or offset,0,0)
+		row.name.Size=px(row.width-offset,h)
+		row.node.AnchorPoint=Vector2.new(edge,0)
+		row.node.Position=u(edge,right and row.dx or -row.dx,0,row.y)
+	end
+	widget.onDisplay=function()
+		local space=win.safe.AbsoluteSize
+		local drag=widget.locations[orientation(space)]
+		local side=panel.Position.X.Offset+panel.Size.X.Offset/2>space.X/2
+		if drag and not widget.dragging then side=drag.X.Scale==1 end
+		if right==side then return end
+		right=side
+		list.VerticalScrollBarPosition=right and Enum.VerticalScrollBarPosition.Left or Enum.VerticalScrollBarPosition.Right
+		local centerX=pad+iconWidth/2
+		sun.Position=u(right and 1 or 0,right and -centerX or centerX,.5,-4)
+		sunShadow.Position=sun.Position
+		caption.Position=px(right and pad+1 or pad+indent-1,0)
+		local a=right and Enum.TextXAlignment.Right or Enum.TextXAlignment.Left
+		title.TextXAlignment,shadow.TextXAlignment=a,a
+		for _,row in pairs(rows) do align(row) end
+	end
+	-- Animate only while the set of bindings or their measured sizes are changing.
+	local width,targetWidth,startWidth,startTime=0,0,0,0
+	local opacity,fadeFrom,fadeAt,fadeTo=0,0,0,0
+	local body,scrollable=0,false
+	local expanded=opts.Collapsed and 0 or 1
+	local foldFrom,foldTo,foldAt=expanded,expanded,0
+	local function progress(now,start,duration)
+		return win.speed==0 and 1 or math.clamp((now-start)/duration,0,1)
+	end
+	local function step()
+		local now=os.clock()
+		local w=progress(now,startTime,.2)
+		width=startWidth+(targetWidth-startWidth)*math.sin(w*math.pi/2)
+		local moving=w<1
+		for bind,row in pairs(rows) do
+			local t=progress(now,row.start,.2)
+			local y=progress(now,row.shift,.15)
+			local ease=1-(1-t)^3
+			row.y=row.fromY+(row.toY-row.fromY)*math.sin(y*math.pi/2)
+			if row.removing then
+				row.alpha=row.fromAlpha*(1-ease)
+				row.dx=row.fromX+(160-row.fromX)*t^3
+			else
+				row.alpha=row.fromAlpha+(1-row.fromAlpha)*ease
+				row.dx=row.fromX*(1-ease)
+			end
+			if row.removing and t==1 then
+				rows[bind]=nil
+				row.measure:Destroy()
+				if row.keyMeasure then row.keyMeasure:Destroy() end
+				row.node:Destroy()
+			else
+				row.node.Position=u(right and 1 or 0,right and row.dx or -row.dx,0,row.y)
+				row.fade(row.alpha)
+				moving=moving or t<1 or y<1
+			end
+		end
+		local visible=next(rows) and 1 or 0
+		if fadeTo~=visible then fadeFrom,fadeAt,fadeTo=opacity,now,visible end
+		local f=progress(now,fadeAt,.2)
+		opacity=fadeFrom+(visible-fadeFrom)*(visible==1 and 1-(1-f)^3 or f^3)
+		fadeHead(opacity)
+		widget.empty=visible==0 and f==1
+		local slide=progress(now,foldAt,.18)
+		expanded=foldFrom+(foldTo-foldFrom)*(1-(1-slide)^3)
+		moving=moving or slide<1
+		local shown=math.round(body*expanded)
+		list.Visible=expanded>0 and visible==1
+		list.ClipsDescendants=scrollable or slide<1
+		list.Size=u(1,0,0,math.max(0,shown-gap))
+		local height=h+shown
+		surface.Size=px(math.round(width),height)
+		panel.Size=px(math.round(width*scale),math.round(height*scale))
+		widget:_place()
+		if not moving and f==1 then
+			if widget.tick then widget.tick:Disconnect() widget.tick=nil end
+		elseif not widget.tick then
+			widget.tick=game:GetService("RunService").PreRender:Connect(step)
+		end
+	end
+	local function transition(row,now,removing)
+		row.removing,row.start=removing,now
+		row.fromAlpha,row.fromX=row.alpha,row.dx
+	end
+	widget.draw=function()
+		local now=os.clock()
+		local space=win.safe.AbsoluteSize
+		-- CanvasPosition is in screen pixels. Keep the first visible binding
+		-- at its existing offset when a row above it enters or leaves.
+		local pitch=h+gap
+		local top=list.CanvasPosition.Y/scale
+		local anchor=top>0 and ordered[math.floor(top/pitch)+1] or nil
+		local available=math.max(1,math.min(space.X-16,opts.Width or math.huge))
+		-- Fit a title, one full row and enough space for a readable label.
+		scale=math.min(math.clamp(requestedScale,.3,3),math.max(.3,(space.X-16)/384),
+			math.max(.3,(space.Y-8)/(2*h+gap)),math.max(.3,available/200))
+		zoom.Scale=scale
+		local cap=math.max(120,math.floor(available/scale))
+		if titleMeasure.Text~=title.Text then shadow.Text=UI.Escape(plain(title.Text)) end
+		local widest=math.min(cap,2*pad+indent+widthOf(titleMeasure,title.Text))
+		local keyColumn=h
+		table.clear(ordered)
+		for index,bind in ipairs(win.bindings) do
+			local key,enabled,active=hotkeyState(win,bind,opts,activeOnly)
+			local row=rows[bind]
+			if not key or (activeOnly and bind.windowToggle and not bind.showInHotkeys) then
+				if row and not row.removing then
+					row.node.Interactable=false
+					transition(row,now,true)
+				end
+				continue
+			end
+			row=row or makeRow(bind,index)
+			if row.removing or not row.start then transition(row,now,false) end
+			local name=bind.hotkeyLabel or bind.Frame.Label.Text
+			if row.text~=name then
+				row.text=name
+				row.label.Text,row.labelShadow.Text=name,UI.Escape(plain(name))
+			end
+			row.nameWidth=widthOf(row.measure,name)
+			local toggle=bind.target~=nil or bind.windowToggle
+			local showKey=bind.hotkeyValue~=nil or showKeys or not toggle
+			row.node.Interactable=enabled and key~="None"
+			row.tile.Visible=row.node.Interactable and (active or showKey)
+			row.pill.Visible,row.slot.Visible=not showKey,showKey
+			row.tileWidth=h
+			row.keyName=showKey and bind.hotkeyValue==nil
+			if showKey and row.tile.Visible then
+				local value=bind.hotkeyValue
+				if type(value)=="table" then value=value:Get() end
+				value=value~=nil and tostring(value):gsub("[\r\n]+"," ") or keyName(key)
+				row.tileWidth=fitKey(row,value,cap)
+				if row.keyName then keyColumn=math.max(keyColumn,row.tileWidth) end
+			end
+			table.insert(ordered,row)
+		end
+		table.sort(ordered,function(a,b)
+			if a.nameWidth==b.nameWidth then return a.index<b.index end
+			return a.nameWidth>b.nameWidth
+		end)
+		local reserve=UserInputService.TouchEnabled and 148 or 8
+		local limit=math.min(maxRows,math.max(1,math.floor(((space.Y-reserve)/scale-h)/(h+gap))))
+		local count=#ordered
+		local index=anchor and table.find(ordered,anchor)
+		local delta=index and (index-1)*pitch-anchor.toY or 0
+		local nextTop=math.clamp(top+delta,0,math.max(0,count-limit)*pitch)
+		local gutter=count>limit and 8 or 0
+		for i,row in ipairs(ordered) do
+			-- Align key names without stretching numeric badges or switches.
+			if row.keyName then row.tileWidth=keyColumn end
+			alignKey(row)
+			local extra=row.tile.Visible and row.tileWidth+gap or 0
+			row.width=math.min(cap-gutter,row.nameWidth+2*pad+extra)
+			row.node.Size=px(row.width,h)
+			widest=math.max(widest,row.width+gutter)
+			local y=(i-1)*pitch
+			if row.y and nextTop~=top then
+				row.y+=nextTop-top
+				row.fromY,row.shift=row.y,now
+			end
+			if row.toY~=y then
+				row.y=row.y or y
+				row.fromY,row.toY,row.shift=row.y,y,now
+			end
+			align(row)
+		end
+		list.Position=px(0,h+gap)
+		scrollable=count>limit
+		list.ScrollingEnabled=scrollable
+		list.Interactable=not widget.collapsed
+		body=math.min(count,limit)*(h+gap)
+		list.CanvasSize=px(0,math.max(0,count*(h+gap)-gap))
+		if widest~=targetWidth then
+			startWidth,targetWidth,startTime=width==0 and widest or width,widest,now
+		end
+		step()
+		local offset=math.round(nextTop*scale)
+		if list.CanvasPosition.Y~=offset then list.CanvasPosition=Vector2.new(0,offset) end
+	end
+	function widget:SetMaxRows(value)
+		maxRows=rowLimit(value)
+		win:_refreshHUD()
+		return self
+	end
+	function widget:SetScale(value)
+		requestedScale=math.clamp(value,.3,3)
+		win:_refreshHUD()
+		return self
+	end
+	function widget:SetOnlyActive(value)
+		activeOnly=value==true
+		win:_refreshHUD()
+		return self
+	end
+	function widget:SetShowKeys(value)
+		showKeys=value==true
+		win:_refreshHUD()
+		return self
+	end
+	function widget:SetCollapsed(value)
+		self.collapsed=value==true
+		local target=self.collapsed and 0 or 1
+		if target~=foldTo then foldFrom,foldTo,foldAt=expanded,target,os.clock() end
+		win:_refreshHUD()
+		return self
+	end
+	widget.collapsed=opts.Collapsed==true
+	widget:_drag(handle,function() widget:SetCollapsed(not widget.collapsed) end)
+	return widget
+end
+
+local function glassBinds(self,opts)
+	local widget=hudCard(self,"Hotkeys",opts,hotkeyHome)
+	local panel=widget.Frame
+	local handle=box(panel,"Handle",px(0,0),u(1,-39,0,42))
+	local _,tint=icon(handle,"key",px(22,21),18,widget.muted)
+	widget.caption=text(handle,"Title",opts.Title or "快捷键",px(41,0),u(1,-81,1,0),16,widget.ink,bold)
+	local count=text(handle,"Count","",u(1,-34,.5,-11),px(30,22),14,widget.ink,bold,Enum.TextXAlignment.Center)
+	count.BackgroundTransparency=0
+	corner(count,8)
+	local fold=button(panel,"Fold",u(1,-39,0,0),px(39,42))
+	local arrow=icon(fold,"down",pct(.5,.5),15,widget.muted)
+	local list=scroll(panel,"Bindings")
+	list.Position=px(7,42)
+	list.ScrollBarThickness=2
+	local empty=text(list,"Empty","暂未绑定快捷键",px(7,0),u(1,-14,0,35),14,widget.muted)
+	local rows={}
+	local maxRows=math.clamp(math.floor(opts.MaxRows or 6),1,20)
+	local pitch=36
+	local function makeRow(index)
+		local b=button(list,"Key"..index,px(0,(index-1)*pitch),u(1,-4,0,pitch-2),widget.base,9)
+		local dot=box(b,"Status",px(13,17),px(7,7),line,7)
+		dot.AnchorPoint=center
+		local label=text(b,"Title","",px(25,0),u(1,-96,1,0),15,widget.ink,medium)
+		local cap=text(b,"Keycap","",u(1,-7,.5,0),px(42,23),13,widget.ink,bold,Enum.TextXAlignment.Center)
+		cap.AnchorPoint=Vector2.new(1,.5)
+		cap.BackgroundTransparency=0
+		corner(cap,7)
+		local item={node=b,dot=dot,cap=cap,label=label}
+		local function paint()
+			local alpha=item.active and .43 or 1
+			if item.hover and b.Interactable then alpha=.14 end
+			move(b,self.speed,{BackgroundTransparency=alpha})
+		end
+		item.paint=paint
+		b.MouseEnter:Connect(function() item.hover=true paint() end)
+		b.MouseLeave:Connect(function() item.hover=false paint() end)
+		b.Activated:Connect(function()
+			if b.Interactable and item.bind and item.bind:Get()~="None" then item.bind:Trigger() end
+		end)
+		return item
+	end
+	widget.collapsed=opts.Collapsed==true
+	widget.draw=function()
+		local color=widget:_color()
+		tint(color)
+		count.BackgroundColor3=widget.base
+		local n=0
+		for _,bind in ipairs(self.bindings) do
+			local key,enabled,active=hotkeyState(self,bind,opts,opts.OnlyActive)
+			if not key then continue end
+			n+=1
+			local item=rows[n] or makeRow(n)
+			rows[n]=item
+			item.bind,item.active=bind,active
+			local b=item.node
+			b.Visible,b.Interactable=true,enabled and key~="None"
+			local width=math.clamp(16+#key*7,30,112)
+			item.cap.Size=px(width,23)
+			item.cap.Text=key
+			item.label.Size=u(1,-width-40,1,0)
+			item.label.Text=bind.hotkeyLabel or bind.Frame.Label.Text
+			item.label.TextTransparency=b.Interactable and 0 or .38
+			item.cap.TextColor3=widget.ink
+			item.cap.BackgroundColor3=widget.base
+			if item.active then
+				item.cap.TextColor3=readable(color)
+				item.cap.BackgroundColor3=color
+			end
+			item.dot.BackgroundColor3=item.active and color or widget.muted
+			item.dot.BackgroundTransparency=item.active and 0 or .64
+			item.paint()
+		end
+		for i=n+1,#rows do rows[i].node.Visible=false rows[i].bind=nil end
+		empty.Visible=n==0
+		count.Text=tostring(n)
+		local space=self.safe.AbsoluteSize
+		local reserve=UserInputService.TouchEnabled and 216 or 70
+		local h=math.min(math.max(1,n),maxRows,math.max(1,math.floor((space.Y-reserve)/pitch)))*pitch
+		local width=math.clamp(opts.Width or 224,174,math.max(174,space.X-16))
+		list.Visible=not widget.collapsed
+		list.Size=u(1,-14,0,h)
+		list.CanvasSize=px(0,math.max(1,n)*pitch)
+		panel.Size=px(math.min(width,math.max(80,space.X-16)),widget.collapsed and 42 or h+49)
+		move(arrow,self.speed,{Rotation=widget.collapsed and -90 or 0})
+	end
+	function widget:SetCollapsed(value)
+		self.collapsed=value==true
+		self.window:_refreshHUD()
+		return self
+	end
+	fold.Activated:Connect(function() widget:SetCollapsed(not widget.collapsed) end)
+	widget:_drag(handle)
+	return widget
+end
+
+function Window:Hotkeys(opts)
+	opts=opts or {}
+	checkLayoutFlag(self,opts.LayoutFlag,self.hotkeys)
+	if self.hotkeys then self.hotkeys:Destroy() end
+	local glassStyle=opts.Style=="Glass" or (opts.Style==nil and opts.Theme=="Light")
+	local widget=glassStyle and glassBinds(self,opts) or zenBinds(self,opts)
+	self.hotkeys=widget
+	bindLayout(widget,opts.LayoutFlag,"快捷键布局")
+	self:_refreshHUD()
+	return widget
+end
+Window.HotKeys=Window.Hotkeys
+
+UI.Version="1.12.1"
+UI.Icon=icon
+return UI
+]========]
+local function loadAsterUI()
+    local chunk, err = loadstring(asterUISource, "AsterUI")
+    if not chunk then return nil, err end
+    local ok, result = pcall(chunk)
+    if not ok then return nil, result end
+    return result
+end
+
+local runtimeSource = [========[-- Warfare Tycoon / Aster profile. Shared Aster UI and optional Real reload state are arguments.
+local sharedUI, reloadState, asterUILoader = ...
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local Input = game:GetService("UserInputService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local localPlayer = Players.LocalPlayer
+assert(game.GameId == 21449357, "This profile is for Warfare Tycoon")
+local playerGui = localPlayer:FindFirstChildOfClass("PlayerGui")
+assert(playerGui, "Wait for PlayerGui to load")
+local previous: any = localPlayer:FindFirstChild("AsterWarfareControl") or playerGui:FindFirstChild("AsterWarfareControl")
+if previous then
+    local callback = getcallbackvalue(previous, "OnInvoke")
+    if callback then pcall(callback, "Unload") else previous:Destroy() end
+end
+
+local defaults = {
+    ESP = true, Players = true, NPCs = true, Boxes = true, Chams = true,
+    Names = true, Health = true, Distance = true, Skeleton = false, Arrows = true,
+    Tracers = false, TracerHz = 15, TracerOrigin = "底部", TracerX = 50, TracerY = 100, TracerThickness = 1.2,
+    -- 掩体判断：露在掩体外的部位单独标绿；锁定与原有描边颜色完全不受影响。
+    -- 掩体色：纯正红色，在沙色/灰色背景上对比度最高。
+    CoverCheck = true, CoverColor = Color3.fromRGB(255, 50, 50),
+    Silent = true, VisibleOnly = true, TeamCheck = false, FOV = 190, ShowFOV = true,
+    MaxDistance = 5000, AimPart = "头部", AimChance = 100, Prediction = true, HoldAim = false, InstantBullets = true,
+    PlayerColor = Color3.fromRGB(83, 210, 255), NPCColor = Color3.fromRGB(191, 146, 255),
+    TargetColor = Color3.fromRGB(255, 207, 103), ChamsOpacity = 0.90,
+    HideOnMenu = true,
+    UseAsterUI = false,
+    RocketSilent = true, RocketPlayers = true, RocketNPCs = true, RocketVehicles = true,
+    RocketFOV = 300, RocketMaxDistance = 5000, RocketVisibleOnly = true,
+    RocketPrediction = true, RocketTeamCheck = false, AutoFlares = true, FlaresOnLock = false,
+    HeliSilent = true, HeliPlayers = true, HeliNPCs = true, HeliVehicles = true,
+    HeliFOV = 300, HeliMaxDistance = 5000, HeliVisibleOnly = true, HeliPrediction = true,
+    LandSilent = true, LandPlayers = true, LandNPCs = true, LandVehicles = true,
+    -- 地面交火时目标常在画面下方和边缘，250px 在 1536x864 下只覆盖中心一小块。
+    LandFOV = 400, LandMaxDistance = 3000, LandVisibleOnly = true, LandPrediction = true,
+    HeliMobilityBoost = true, HeliMobilityMultiplier = 2,
+    LandMobilityBoost = true, LandMobilityMultiplier = 1.6,
+    FlightSpeedBoost = true, FlightSpeedMultiplier = 1.5,
+    FlightTurnBoost = true, FlightTurnMultiplier = 1.5,
+    FlightRadiusBoost = true, FlightRadiusMultiplier = 2,
+    VehicleESPInMig = true, VehicleBoxes = true, VehicleNames = true, VehicleHealth = true,
+    VehicleDistance = true, VehicleArrows = true, VehicleChams = false, VehicleMaxDistance = 7000,
+    VehicleColor = Color3.fromRGB(255, 171, 91),
+    -- 威胁告警与可开火提示
+    ThreatAlert = true, LockNotice = true,
+    ThreatConeDot = 0.86, ThreatMaxDistance = 8000, ThreatScanInterval = 0.25,
+    RPGAim = true, RPGFOV = 300, RPGMaxDistance = 5000, RPGPrediction = true, RPGInstant = true,
+    RPGVisibleOnly = true, RPGTeamCheck = false,
+    ExtendedSilent = false, ExtendedMelee = true, ExtendedThroughWalls = true,
+    Extended360 = true, ExtendedPlayers = true, ExtendedNPCs = true,
+    ExtendedTeamCheck = false, ExtendedDistance = 5000,
+    InstantInteract = false,
+    AutoCash = false,
+    AutoCollect = false,
+    NoPlaneCrash = true,
+    VehicleFovDisplay = 1.0,
+    FovTransparency = 0.15,
+    NoEmptyVehicles = true,
+    LockEmptyVehicles = false,
+}
+-- 设置持久化：参数写入 Real 工作区，下次注入自动恢复，不再每次手调。
+local settingsHttp = game:GetService("HttpService")
+local settingsFile = "aster-warfare-settings.json"
+-- 这两项永不落盘，每次启动都强制关闭。
+local settingsTransient = {ExtendedSilent = true}
+
+local function settingFromDisk(raw, template)
+    if raw == nil then return nil end
+    local kind = typeof(template)
+    if kind == "Color3" then
+        if type(raw) == "table" then
+            local r, g, b = tonumber(raw.r), tonumber(raw.g), tonumber(raw.b)
+            if r and g and b then return Color3.fromRGB(r, g, b) end
+        end
+        return nil
+    elseif kind == "number" then
+        if type(raw) == "number" then return raw end
+        return nil
+    elseif kind == "string" then
+        if type(raw) == "string" then return raw end
+        return nil
+    elseif kind == "boolean" then
+        if type(raw) == "boolean" then return raw end
+        return nil
+    end
+    return nil
+end
+
+local function settingForDisk(value)
+    if typeof(value) == "Color3" then
+        return {r = math.floor(value.R * 255 + 0.5), g = math.floor(value.G * 255 + 0.5), b = math.floor(value.B * 255 + 0.5)}
+    end
+    local kind = type(value)
+    if kind == "number" or kind == "string" or kind == "boolean" then return value end
+    return nil
+end
+
+local function readSavedSettings()
+    if type(readfile) ~= "function" or type(isfile) ~= "function" then return nil end
+    local existsOk, exists = pcall(isfile, settingsFile)
+    if not existsOk or not exists then return nil end
+    local readOk, text = pcall(readfile, settingsFile)
+    if not readOk or type(text) ~= "string" or text == "" then return nil end
+    local decodeOk, data = pcall(function() return settingsHttp:JSONDecode(text) end)
+    if not decodeOk or type(data) ~= "table" then return nil end
+    return data
+end
+
+local savedSettings = readSavedSettings()
+local settings = reloadState and reloadState.Settings or {}
+for key, value in defaults do
+    if settings[key] == nil then
+        local restored = nil
+        if savedSettings and not settingsTransient[key] then
+            restored = settingFromDisk(savedSettings[key], value)
+        end
+        if restored ~= nil then settings[key] = restored else settings[key] = value end
+    end
+end
+-- This opt-in mode always starts disarmed, including after a live reload.
+settings.ExtendedSilent = false
+-- 掩体判断同理：每次加载强制开启。
+-- 原因：settings 来自 reloadState.Settings，上一份实例留下的 CoverCheck=false 会一直粘住，
+-- 磁盘存档也读不回来（settings[key] 非 nil 就跳过磁盘），菜单里就会永远是关的。
+settings.CoverCheck = true
+-- 掩体色同步强制：磁盘存档里存着上一次的颜色，不覆盖就会一直用旧色。
+settings.CoverColor = Color3.fromRGB(255, 50, 50)
+-- 部位名兼容：旧配置存的是英文键，统一映射为中文选项。
+local aimPartAliases = {
+    Head = "头部", Torso = "胸口", UpperTorso = "胸口", LowerTorso = "腹部",
+    ["Left Arm"] = "左臂", ["Right Arm"] = "右臂", ["Left Leg"] = "左腿", ["Right Leg"] = "右腿",
+}
+local aimPartValid = {
+    ["头部"] = true, ["胸口"] = true, ["腹部"] = true, ["左臂"] = true, ["右臂"] = true,
+    ["左腿"] = true, ["右腿"] = true, ["最近部位"] = true, ["随机部位"] = true,
+}
+if aimPartAliases[settings.AimPart] then settings.AimPart = aimPartAliases[settings.AimPart] end
+if not aimPartValid[settings.AimPart] then settings.AimPart = "头部" end
+if reloadState then reloadState.Settings = settings end
+
+local lastSettingsPayload = nil
+local function saveSettings()
+    if type(writefile) ~= "function" then return end
+    local body = {}
+    for key, value in defaults do
+        if not settingsTransient[key] then
+            local encoded = settingForDisk(settings[key])
+            if encoded ~= nil then body[key] = encoded end
+        end
+    end
+    local encodeOk, payload = pcall(function() return settingsHttp:JSONEncode(body) end)
+    if not encodeOk or type(payload) ~= "string" or payload == lastSettingsPayload then return end
+    lastSettingsPayload = payload
+    pcall(writefile, settingsFile, payload)
+end
+saveSettings()
+
+local running = true
+local drawings, connections, disposers, hooked = {}, {}, {}, {}
+local drawingCount = 0
+local records, plans = {}, {}
+local stats = {seen = 0, assisted = 0, synced = 0, errors = 0, targets = 0, hookCalls = 0, instantRays = 0, instantContacts = 0}
+local aviation: any = {connections = {}, seen = 0, assisted = 0, errors = 0,
+    warnings = 0, incoming = 0, locking = 0, flares = 0, confirmed = 0, threatUntil = 0}
+local heliAim: any = {seen = 0, assisted = 0, rewritten = 0, errors = 0, hooked = false, target = nil, reason = "disabled"}
+local vehicles = {}
+local rpg: any = {seen=0,assisted=0,reason="Equip RPG-7"}
+local planRPGShot
+local extension: any = {requests=0,meleeRequests=0,bulletRequests=0,healthDrops=0,errors=0,
+    generation=0,tasks={},reason="Disabled",nextAttack=0}
+local window, nativeDestroy, selected, shootOriginal, fireFunction, teleportTo
+local hookCharacter, installShotHook
+local control = Instance.new("BindableFunction")
+control.Name = "AsterWarfareControl"
+control:SetAttribute("ProfileRevision", "2.5.0")
+-- PlayerGui is cleared on respawn; the Player survives it and keeps cleanup reachable.
+control.Parent = localPlayer
+local function connect(signal, callback)
+    local connection = signal:Connect(callback)
+    table.insert(connections, connection)
+    return connection
+end
+-- 修正高 DPI 缩放：Drawing 用物理像素，Viewport 坐标用逻辑像素。
+-- 通过隐藏属性 ScreenContextRawScreenScale 取得两者比例（本机 1.25），所有绘制坐标同步放大。
+local drawingScale = (function()
+    local rawByProxy = setmetatable({}, { __mode = "k" })
+    local scale = 1
+    local orderReversed = false
+    local nextRefresh = 0
+    local guiService = game:GetService("GuiService")
+    local vectorKeys = { Position = true, From = true, To = true, PointA = true, PointB = true, PointC = true, Size = true }
+    local numberKeys = { Radius = true, Thickness = true, Size = true }
+    local function refresh()
+        if type(gethiddenproperty) == "function" then
+            local ok, value = pcall(gethiddenproperty, guiService, "ScreenContextRawScreenScale")
+            if ok and type(value) == "number" and value > 0 and value < 10 then
+                local executor = ""
+                if type(getexecutorname) == "function" then
+                    local eok, ev = pcall(getexecutorname)
+                    if eok and type(ev) == "string" then executor = ev end
+                end
+                if executor == "" and type(identifyexecutor) == "function" then
+                    local iok, iv = pcall(identifyexecutor)
+                    if iok and type(iv) == "string" then executor = iv end
+                end
+                -- Potassium、Real 和 Zenthra 的 Drawing 已按屏幕原生像素绘制，实测 1:1，不能再乘隐藏缩放。
+                -- 其他执行器仍沿用隐藏属性缩放；重复缩放会让透视整体偏右下。
+                local executorName = string.lower(executor)
+                -- Zenthra 的 Drawing 按「先创建先绘制」叠放。记录下它的反向图层顺序，
+                -- 黑色描边与血条底必须后创建，彩色线/血条填充才能露在上面。
+                orderReversed = string.find(executorName, "zenthra", 1, true) ~= nil
+                if string.find(executorName, "potassium", 1, true) or executorName == "real" or orderReversed then
+                    scale = 1
+                else
+                    scale = value
+                end
+            end
+        end
+    end
+    refresh()
+    local function scaled(key, value)
+        if typeof(value) == "Vector2" and vectorKeys[key] then return value * scale end
+        if type(value) == "number" and numberKeys[key] then return value * scale end
+        return value
+    end
+    local metatable = {
+        __index = function(self, key)
+            local raw = rawByProxy[self]
+            local value = raw[key]
+            if type(value) == "function" then
+                return function(_, ...) return value(raw, ...) end
+            end
+            return value
+        end,
+        __newindex = function(self, key, value)
+            rawByProxy[self][key] = scaled(key, value)
+        end,
+        __tostring = function(self) return tostring(rawByProxy[self]) end,
+    }
+    local function wrap(raw)
+        local proxy = setmetatable({}, metatable)
+        rawByProxy[proxy] = raw
+        return proxy
+    end
+    return {
+        wrap = wrap,
+        orderReversed = function() return orderReversed end,
+        refresh = function()
+            local now = os.clock()
+            if now >= nextRefresh then nextRefresh = now + 1; refresh() end
+        end,
+    }
+end)()
+local function draw(kind, props)
+    local object: any = drawingScale.wrap(Drawing.new(kind))
+    drawings[object] = true
+    drawingCount += 1
+    object.Visible = false
+    for k, v in props do object[k] = v end
+    return object
+end
+local function tracerStart(view, center)
+    local mode = settings.TracerOrigin
+    if mode == "中心" then return center end
+    -- 曳光由 Drawing 绘制，图层在所有 ScreenGui 之上，压不到胶囊下面；
+    -- 所以起点必须避开胶囊区域（y 10~46），统一抬到 TRACER_SAFE_TOP 之下。
+    local safeTop = 56
+    if mode == "顶部" then return Vector2.new(view.X / 2, safeTop) end
+    if mode == "自定义" then
+        return Vector2.new(
+            view.X * math.clamp(tonumber(settings.TracerX) or 50, 0, 100) / 100,
+            math.clamp(view.Y * math.clamp(tonumber(settings.TracerY) or 100, 0, 100) / 100, safeTop, view.Y - 24)
+        )
+    end
+    return Vector2.new(view.X / 2, view.Y - 24)
+end
+local function removeRecord(model)
+    local record = records[model]
+    if not record then return end
+    records[model] = nil
+    for _, object in record.objects do
+        pcall(function() object:Remove() end)
+        if drawings[object] then drawings[object] = nil; drawingCount -= 1 end
+    end
+    if record.highlight then record.highlight:Destroy() end
+    if record.coverPartHL then
+        for _, h in pairs(record.coverPartHL) do pcall(function() h:Destroy() end) end
+        record.coverPartHL = nil
+    end
+    if selected == record then selected = nil end
+end
+local promptOriginal = {}
+local function restoreProximityPrompts()
+    for prompt, original in pairs(promptOriginal) do
+        pcall(function()
+            prompt.HoldDuration = original.hold
+            prompt.MaxActivationDistance = original.distance
+            prompt.RequiresLineOfSight = original.los
+        end)
+    end
+    table.clear(promptOriginal)
+end
+local function makePromptInstant(prompt)
+    if not prompt:IsA("ProximityPrompt") then return false end
+    local original = promptOriginal[prompt]
+    if not original then
+        original = {hold = prompt.HoldDuration, distance = prompt.MaxActivationDistance, los = prompt.RequiresLineOfSight}
+        promptOriginal[prompt] = original
+    end
+    prompt.HoldDuration = 0
+    prompt.MaxActivationDistance = math.max(original.distance, 18)
+    prompt.RequiresLineOfSight = false
+    return true
+end
+local function applyInstantInteract(enabled)
+    if not enabled then
+        local count = 0
+        for _ in pairs(promptOriginal) do count += 1 end
+        restoreProximityPrompts()
+        return count
+    end
+    local count = 0
+    for _, object in ipairs(workspace:GetDescendants()) do
+        if object:IsA("ProximityPrompt") and makePromptInstant(object) then count += 1 end
+    end
+    return count
+end
+local flightTuneRateKeys = {"PitchRate", "RollRate", "YawRate", "RollAccel", "TaxiYawRate"}
+local flightTuneState: any = {}
+local function applyFlightTuning(forceRestore)
+    local character = localPlayer.Character
+    local planeControl = character and character:FindFirstChild("PlaneControl")
+    local movementScript = planeControl and planeControl:FindFirstChild("MovementModule")
+    local flightSettingsScript = planeControl and planeControl:FindFirstChild("FlightSettings")
+    if not movementScript or not flightSettingsScript then return nil end
+    local movementOK, movement = pcall(require, movementScript)
+    local settingsOK, flightSettings = pcall(require, flightSettingsScript)
+    if not movementOK or type(movement) ~= "table" or not settingsOK or type(flightSettings) ~= "table" then return nil end
+    local plane = movement._plane
+    if not plane or type(movement._flight) ~= "table" then
+        if flightTuneState.module == movement and flightTuneState.baseMaxSpeed then
+            movement._maxSpeed = flightTuneState.baseMaxSpeed
+            movement._liftSpeed = flightTuneState.baseMaxSpeed * 0.4
+        end
+        return nil
+    end
+    local original = flightSettings.ForPlane(plane)
+    local speedMultiplier = (not forceRestore and settings.FlightSpeedBoost)
+        and math.clamp(tonumber(settings.FlightSpeedMultiplier) or 1, 1, 4) or 1
+    local turnMultiplier = (not forceRestore and settings.FlightTurnBoost)
+        and math.clamp(tonumber(settings.FlightTurnMultiplier) or 1, 1, 4) or 1
+    local radiusMultiplier = (not forceRestore and settings.FlightRadiusBoost)
+        and math.clamp(tonumber(settings.FlightRadiusMultiplier) or 1, 1, 3) or 1
+    local baseMaxSpeed = tonumber(plane:GetAttribute("MaxSpeed")) or 190
+    movement._maxSpeed = baseMaxSpeed * speedMultiplier
+    movement._liftSpeed = movement._maxSpeed * 0.4
+    for _, key in ipairs(flightTuneRateKeys) do
+        local base = tonumber(original[key])
+        if base then movement._flight[key] = base * turnMultiplier end
+    end
+    -- Tighten the turn. In the V2 energy model the lift acceleration is
+    --   a = Gravity / (stallSpeed^2 * rad(AoALimit)) * rad(alpha) * v^2
+    -- capped by alpha <= AoALimit and by the load-factor limit GLimit * Gravity.
+    -- At alpha = AoALimit the turn radius is stallSpeed^2 / Gravity; at high speed
+    -- the G limit dominates (radius = v^2 / (GLimit * Gravity)). So raising GLimit
+    -- by k and lowering stallSpeed by sqrt(k) shrinks the achievable radius by k
+    -- in both regimes, without touching AoALimit or the stall AoA check.
+    local baseGLimit = tonumber(original.GLimit) or 9
+    local baseNegativeGLimit = tonumber(original.NegativeGLimit) or 3
+    local baseGForceDanger = tonumber(original.GForceDanger) or 8
+    local baseNegativeGForceDanger = tonumber(original.NegativeGForceDanger) or -2
+    local stallAttr = tonumber(plane:GetAttribute("StallSpeed"))
+    -- SetPlane derives the stall speed as StallSpeed * 2.4, or _maxSpeed * 0.2 when
+    -- the attribute is absent (with _maxSpeed already multiplied by the speed tune).
+    local baseStallSpeed = stallAttr and (stallAttr * 2.4) or (movement._maxSpeed * 0.2)
+    movement._flight.GLimit = baseGLimit * radiusMultiplier
+    movement._flight.NegativeGLimit = baseNegativeGLimit * radiusMultiplier
+    movement._flight.GForceDanger = baseGForceDanger * radiusMultiplier
+    movement._flight.NegativeGForceDanger = baseNegativeGForceDanger * radiusMultiplier
+    movement._stallSpeed = baseStallSpeed / math.sqrt(radiusMultiplier)
+    flightTuneState.module, flightTuneState.plane, flightTuneState.baseMaxSpeed = movement, plane, baseMaxSpeed
+    flightTuneState.speedMultiplier, flightTuneState.turnMultiplier = speedMultiplier, turnMultiplier
+    flightTuneState.radiusMultiplier = radiusMultiplier
+    flightTuneState.baseGLimit, flightTuneState.baseNegativeGLimit = baseGLimit, baseNegativeGLimit
+    flightTuneState.baseStallSpeed = baseStallSpeed
+    flightTuneState.baseGForceDanger, flightTuneState.baseNegativeGForceDanger = baseGForceDanger, baseNegativeGForceDanger
+    return {active = true, v2 = movement._v2 == true, energy = movement._energy == true,
+        baseMaxSpeed = baseMaxSpeed, maxSpeed = movement._maxSpeed, speedMultiplier = speedMultiplier,
+        turnMultiplier = turnMultiplier, pitchRate = movement._flight.PitchRate, rollRate = movement._flight.RollRate,
+        yawRate = movement._flight.YawRate, rollAccel = movement._flight.RollAccel, taxiYawRate = movement._flight.TaxiYawRate,
+        radiusMultiplier = radiusMultiplier, gLimit = movement._flight.GLimit, negativeGLimit = movement._flight.NegativeGLimit,
+        stallSpeed = movement._stallSpeed, baseStallSpeed = baseStallSpeed,
+        gForceDanger = movement._flight.GForceDanger, aoaLimit = movement._flight.AoALimit,
+        criticalAoA = movement._flight.CriticalAoA, inducedDrag = movement._flight.InducedDrag}
+end
+local function flightTuneStatus()
+    local character = localPlayer.Character
+    local planeControl = character and character:FindFirstChild("PlaneControl")
+    local movementScript = planeControl and planeControl:FindFirstChild("MovementModule")
+    if not movementScript then return {active = false} end
+    local ok, movement = pcall(require, movementScript)
+    if not ok or type(movement) ~= "table" then return {active = false} end
+    local flight = movement._flight
+    local active = type(flight) == "table" and movement._plane ~= nil
+    local radiusMultiplier = (settings.FlightRadiusBoost and math.clamp(tonumber(settings.FlightRadiusMultiplier) or 1, 1, 3)) or 1
+    return {active = active, v2 = movement._v2 == true, energy = movement._energy == true,
+        baseMaxSpeed = movement._plane and tonumber(movement._plane:GetAttribute("MaxSpeed")) or 0,
+        maxSpeed = tonumber(movement._maxSpeed) or 0,
+        speedBoost = settings.FlightSpeedBoost == true, turnBoost = settings.FlightTurnBoost == true,
+        radiusBoost = settings.FlightRadiusBoost == true, radiusMultiplier = radiusMultiplier,
+        speedMultiplier = tonumber(settings.FlightSpeedMultiplier) or 1, turnMultiplier = tonumber(settings.FlightTurnMultiplier) or 1,
+        pitchRate = active and tonumber(flight.PitchRate) or 0, rollRate = active and tonumber(flight.RollRate) or 0,
+        yawRate = active and tonumber(flight.YawRate) or 0, rollAccel = active and tonumber(flight.RollAccel) or 0,
+        taxiYawRate = active and tonumber(flight.TaxiYawRate) or 0,
+        gLimit = active and tonumber(flight.GLimit) or 0, negativeGLimit = active and tonumber(flight.NegativeGLimit) or 0,
+        gForceDanger = active and tonumber(flight.GForceDanger) or 0,
+        stallSpeed = active and tonumber(movement._stallSpeed) or 0,
+        aoaLimit = active and tonumber(flight.AoALimit) or 0, criticalAoA = active and tonumber(flight.CriticalAoA) or 0,
+        inducedDrag = active and tonumber(flight.InducedDrag) or 0,
+        baseGLimit = flightTuneState.baseGLimit or 9, baseNegativeGLimit = flightTuneState.baseNegativeGLimit or 3,
+        baseStallSpeed = flightTuneState.baseStallSpeed or 0,
+        baseGForceDanger = flightTuneState.baseGForceDanger or 8}
+end
+local function shutdown()
+    if not running then return end
+    running = false
+    saveSettings()
+    restoreProximityPrompts()
+    pcall(applyFlightTuning, true)
+    for _, dispose in disposers do pcall(dispose) end
+    for _, fn in hooked do pcall(restorefunction, fn) end
+    for _, connection in connections do connection:Disconnect() end
+    for model in records do removeRecord(model) end
+    for object in drawings do pcall(function() object:Remove() end) end
+    table.clear(drawings)
+    drawingCount = 0
+    table.clear(plans)
+    control.OnInvoke = nil
+    control:Destroy()
+    if window and nativeDestroy then pcall(nativeDestroy, window) end
+end
+if reloadState then reloadState.onCleanup(shutdown) end
+
+-- 变更写盘：任何一项被调整后 1 秒内落盘（内容未变则跳过）。
+local settingsSaveClock = 0
+connections[#connections + 1] = RunService.Heartbeat:Connect(function(delta)
+    if not running then return end
+    settingsSaveClock = settingsSaveClock + delta
+    if settingsSaveClock >= 1 then
+        settingsSaveClock = 0
+        saveSettings()
+    end
+end)
+
+local function body(model)
+    local humanoid = model:FindFirstChildOfClass("Humanoid")
+    local root = model:FindFirstChild("HumanoidRootPart")
+    local head = model:FindFirstChild("Head")
+    if humanoid and root and root:IsA("BasePart") and head and head:IsA("BasePart") then
+        return humanoid, root, head
+    end
+    return nil, nil, nil
+end
+local function addHumanoid(humanoid)
+    if not running or not humanoid:IsA("Humanoid") then return end
+    local model = humanoid.Parent
+    if not model or not model:IsA("Model") or records[model] or model == localPlayer.Character then return end
+    local person = Players:GetPlayerFromCharacter(model)
+    local h, root, head = body(model)
+    if not h or h.Health <= 0 then return end
+    -- Decorative uniforms/statues have Humanoids too; moving humanoid NPCs are the targets.
+    if not person and (root.Anchored or (root.AssemblyRootPart and root.AssemblyRootPart.Anchored)
+        or model:FindFirstChildWhichIsA("VehicleSeat", true)) then return end
+    local record = {model = model, humanoid = h, root = root, head = head, player = person, objects = {}, lines = {}, bones = {}, visible = false}
+    local function item(kind, props)
+        local obj = draw(kind, props)
+        table.insert(record.objects, obj)
+        return obj
+    end
+    -- 精确切片用 13 段（上边1 + 左右竖各4 + 胸腹横线2 + 下边2）。
+    -- Zenthra 的 Drawing 先创建的对象画在上面；黑色描边/血条底要后创建，
+    -- 否则会盖住彩色线和绿色血条（实测会变成黑框黑条）。
+    local reversedOrder = drawingScale.orderReversed()
+    for i = 1, 13 do
+        local outline, colored
+        if reversedOrder then
+            colored = item("Line", {Thickness = 1.5, Transparency = 1})
+            outline = item("Line", {Thickness = 3.5, Color = Color3.new(0, 0, 0), Transparency = 0.8})
+        else
+            outline = item("Line", {Thickness = 3.5, Color = Color3.new(0, 0, 0), Transparency = 0.8})
+            colored = item("Line", {Thickness = 1.5, Transparency = 1})
+        end
+        record.lines[i] = {outline, colored}
+    end
+    record.name = item("Text", {Size = 14, Font = 2, Center = true, Outline = true, OutlineColor = Color3.new(0, 0, 0)})
+    record.info = item("Text", {Size = 12, Font = 2, Center = true, Outline = true, OutlineColor = Color3.new(0, 0, 0)})
+    if reversedOrder then
+        record.healthFill = item("Square", {Filled = true, Transparency = 1})
+        record.healthBack = item("Square", {Filled = true, Color = Color3.fromRGB(10, 14, 19), Transparency = 0.9})
+    else
+        record.healthBack = item("Square", {Filled = true, Color = Color3.fromRGB(10, 14, 19), Transparency = 0.9})
+        record.healthFill = item("Square", {Filled = true, Transparency = 1})
+    end
+    -- Zenthra 的 Triangle 会渲染成方块；用三条 Line 拼成箭头轮廓，任何执行器都稳定。
+    record.arrow = {
+        item("Line", {Thickness = 2.5, Transparency = 1}),
+        item("Line", {Thickness = 2.5, Transparency = 1}),
+        item("Line", {Thickness = 2.5, Transparency = 1}),
+    }
+    record.tracer = item("Line", {Thickness = 1.2, Transparency = 0.7})
+    local skeletonPairs = {
+        {"Head", "UpperTorso"}, {"UpperTorso", "LowerTorso"},
+        {"UpperTorso", "LeftUpperArm"}, {"LeftUpperArm", "LeftLowerArm"}, {"LeftLowerArm", "LeftHand"},
+        {"UpperTorso", "RightUpperArm"}, {"RightUpperArm", "RightLowerArm"}, {"RightLowerArm", "RightHand"},
+        {"LowerTorso", "LeftUpperLeg"}, {"LeftUpperLeg", "LeftLowerLeg"}, {"LeftLowerLeg", "LeftFoot"},
+        {"LowerTorso", "RightUpperLeg"}, {"RightUpperLeg", "RightLowerLeg"}, {"RightLowerLeg", "RightFoot"},
+        {"Head", "Torso"}, {"Torso", "Left Arm"}, {"Torso", "Right Arm"}, {"Torso", "Left Leg"}, {"Torso", "Right Leg"},
+    }
+    for _, pair in skeletonPairs do
+        table.insert(record.bones, {
+            a = pair[1], b = pair[2],
+            line = item("Line", {Thickness = 1.2, Transparency = 0.75}),
+        })
+    end
+    local highlight = Instance.new("Highlight")
+    highlight.Name = "AsterWarfareHighlight"
+    highlight.Adornee = model
+    highlight.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+    highlight.FillTransparency = settings.ChamsOpacity
+    highlight.OutlineTransparency = 0.15
+    highlight.Enabled = false
+    highlight.Parent = model
+    record.highlight = highlight
+    records[model] = record
+end
+local function allowed(record)
+    if not record.model.Parent or record.humanoid.Health <= 0 or not record.root.Parent then return false end
+    if record.player then
+        if not settings.Players or record.player == localPlayer then return false end
+        if settings.TeamCheck then
+            local a, b = localPlayer:GetAttribute("SquadIndex"), record.player:GetAttribute("SquadIndex")
+            if a ~= nil and b ~= nil and a == b then return false end
+            local ta, tb = localPlayer:GetAttribute("MG_Team"), record.player:GetAttribute("MG_Team")
+            if ta ~= nil and tb ~= nil and ta == tb then return false end
+        end
+    elseif not settings.NPCs then return false end
+    return true
+end
+-- 部位表同时兼容 R15 与 R6 的命名，找不到就退回头部。
+local aimPartGroups = {
+    ["头部"] = {"Head"},
+    ["胸口"] = {"UpperTorso", "Torso"},
+    ["腹部"] = {"LowerTorso", "Torso"},
+    ["左臂"] = {"LeftUpperArm", "LeftLowerArm", "LeftHand", "Left Arm"},
+    ["右臂"] = {"RightUpperArm", "RightLowerArm", "RightHand", "Right Arm"},
+    ["左腿"] = {"LeftUpperLeg", "LeftLowerLeg", "LeftFoot", "Left Leg"},
+    ["右腿"] = {"RightUpperLeg", "RightLowerLeg", "RightFoot", "Right Leg"},
+}
+local aimPartOrder = {"头部", "胸口", "腹部", "左臂", "右臂", "左腿", "右腿"}
+local function findAimPart(record, name)
+    local group = aimPartGroups[name]
+    if not group then return nil end
+    for _, candidate in group do
+        local part = record.model:FindFirstChild(candidate)
+        if part and part:IsA("BasePart") then return part end
+    end
+    return nil
+end
+local function bodyParts(record)
+    local list = {}
+    for _, name in aimPartOrder do
+        local part = findAimPart(record, name)
+        if part then table.insert(list, part) end
+    end
+    return list
+end
+local function aimPart(record)
+    local mode = settings.AimPart
+    if mode == "随机部位" then
+        -- 随机结果按目标缓存，换枪/下一枪前清空，避免渲染循环里瞄点乱跳。
+        if not record.aimRandom or record.aimRandomModel ~= record.model then
+            local list = bodyParts(record)
+            record.aimRandom = #list > 0 and list[math.random(1, #list)] or record.head
+            record.aimRandomModel = record.model
+        end
+        return record.aimRandom
+    elseif mode == "最近部位" then
+        local camera = workspace.CurrentCamera
+        local list = bodyParts(record)
+        if not camera or #list == 0 then return record.head end
+        local center = camera.ViewportSize / 2
+        local best, bestScore = record.head, math.huge
+        for _, part in list do
+            local point = camera:WorldToViewportPoint(part.Position)
+            local score = (Vector2.new(point.X, point.Y) - center).Magnitude
+            if score < bestScore then best, bestScore = part, score end
+        end
+        return best
+    end
+    return findAimPart(record, mode) or record.head
+end
+local function clearPath(origin, target, record, ignoredModel)
+    local camera = workspace.CurrentCamera
+    local excluded = {localPlayer.Character, camera}
+    if ignoredModel then table.insert(excluded, ignoredModel) end
+    local shells = workspace:FindFirstChild("CosmeticShellsFolder")
+    if shells then table.insert(excluded, shells) end
+    local params = RaycastParams.new()
+    params.FilterType = Enum.RaycastFilterType.Exclude
+    params.IgnoreWater = true
+    for _ = 1, 10 do
+        params.FilterDescendantsInstances = excluded
+        local hit = workspace:Raycast(origin, target - origin, params)
+        if not hit or hit.Instance:IsDescendantOf(record.model) then return true end
+        local part = hit.Instance
+        local parent = part.Parent
+        if parent and parent:FindFirstChildOfClass("Humanoid") then
+            -- 玩家驾驶的载具：驾驶员角色是 workspace 下的独立模型，不是载具后代，
+            -- 射线穿过车体缝隙打到驾驶员时会被这里误判成遮挡，整辆载具被拒。
+            -- 若该角色正坐在被瞄准的载具里，视为命中载具而非遮挡。
+            local driverHum = parent:FindFirstChildOfClass("Humanoid")
+            local driverSeat = driverHum and driverHum.SeatPart
+            if driverSeat and driverSeat:IsDescendantOf(record.model) then return true end
+            return false
+        end
+        if part:GetAttribute("BulletPassthrough") or not part.CanCollide or (parent and (parent:IsA("Accessory") or parent:IsA("Tool"))) then
+            table.insert(excluded, parent and (parent:IsA("Accessory") or parent:IsA("Tool")) and parent or part)
+        else return false end
+    end
+    return false
+end
+-- ── 掩体判断：逐部位可见性，用来给射线/方框这些 2D 绘制上色 ──
+-- 需求：敌人在掩体外时绘制变红；锁定时保持原色不变。
+-- 精细判定：逐个部位投射线，露出哪一段就把方框哪一段算作「掩体外」。
+local coverInterval = 0.2
+-- 复用同一份 RaycastParams 与排除表。原来每个采样点都 new 一个参数对象加两张表，
+-- 7 部位 × 3 点 × 每目标 = 21 组分配，实测把客户端压到 15 fps。
+local coverParams = RaycastParams.new()
+coverParams.FilterType = Enum.RaycastFilterType.Exclude
+coverParams.IgnoreWater = true
+local coverEx = {}
+-- 采样环挂在这里（必须在 coverSeen 定义前声明）；近距 9 点，远距只测中心 + 四向。
+coverEx.ringFull = {
+    {0, 0.43}, {0, -0.43}, {-0.43, 0}, {0.43, 0},
+    {-0.43, 0.43}, {0.43, 0.43}, {-0.43, -0.43}, {0.43, -0.43},
+}
+coverEx.ringFar = {
+    {0, 0.43}, {0, -0.43}, {-0.43, 0}, {0.43, 0},
+}
+local coverShellsCached, coverShellsChecked = nil, false
+-- 遮挡测试：打到一块「看得见的实体」就算挡住。
+-- 不能复用 clearPath —— 那里把 BulletPassthrough / 非碰撞件当成子弹可穿，
+-- 用于锁定是对的，但用于「看不看得见」会把墙后的身体判成露出。
+local function coverBlocked(origin, point, model, part)
+    if not coverShellsChecked then
+        coverShellsChecked = true
+        pcall(function() coverShellsCached = workspace:FindFirstChild("CosmeticShellsFolder") end)
+    end
+    local n = 0
+    n += 1; coverEx[n] = localPlayer.Character
+    n += 1; coverEx[n] = workspace.CurrentCamera
+    if coverShellsCached then n += 1; coverEx[n] = coverShellsCached end
+    local base = n
+    for _ = 1, 4 do
+        for i = #coverEx, base + 1, -1 do coverEx[i] = nil end
+        coverParams.FilterDescendantsInstances = coverEx
+        local hit = workspace:Raycast(origin, point - origin, coverParams)
+        if not hit then return false end
+        local inst = hit.Instance
+        if inst == part then return false end
+        if inst.Transparency >= 0.9 then
+            -- 完全透明的碰撞代理不挡视线，跳过继续往深处找
+            n += 1; coverEx[n] = inst
+        elseif inst:IsDescendantOf(model) then
+            -- 同一目标的另一块身体挡住射线时，这个采样点并没有露出来。
+            -- 旧逻辑把 model 的所有子件当透明，左臂缩在胸后也会被判成露出。
+            return true
+        else
+            return true
+        end
+    end
+    return true
+end
+-- 9 点采样：中心 + 上下左右 + 四角，全部位于部件本地坐标内。
+-- 只要任意一点能连到相机就算该部位露出，所以只露一条边/一个角也能识别。
+-- 先测中心，中心可见就提前结束；全露目标只花 1 条射线，完全被挡才测满 9 点。
+-- 旧版“上下两点都通才算”要求整个部位全露出，露头/露手会被漏判。
+local function coverSeen(origin, part, model, far)
+    if not coverBlocked(origin, part.Position, model, part) then return true end
+    local cf, size = part.CFrame, part.Size
+    local rx = cf.RightVector * (size.X * 0.43)
+    local uy = cf.UpVector * (size.Y * 0.43)
+    local base = part.Position
+    for _, sample in ipairs(far and coverEx.ringFar or coverEx.ringFull) do
+        if not coverBlocked(origin, base + rx * sample[1] + uy * sample[2], model, part) then return true end
+    end
+    return false
+end
+-- 骨骼与描边需要比 7 组更细的粒度：逐个具体部件判定。
+-- 这一层同时作为 7 组的唯一来源，保证两套粒度结论不会打架。
+local coverAllParts = {
+    "Head", "UpperTorso", "LowerTorso", "Torso",
+    "LeftUpperArm", "LeftLowerArm", "LeftHand",
+    "RightUpperArm", "RightLowerArm", "RightHand",
+    "LeftUpperLeg", "LeftLowerLeg", "LeftFoot",
+    "RightUpperLeg", "RightLowerLeg", "RightFoot",
+    "Left Arm", "Right Arm", "Left Leg", "Right Leg",
+}
+local coverGroupMap = {
+    head  = {"Head"},
+    chest = {"UpperTorso", "Torso"},
+    belly = {"LowerTorso"},
+    armL  = {"LeftUpperArm", "LeftLowerArm", "LeftHand", "Left Arm"},
+    armR  = {"RightUpperArm", "RightLowerArm", "RightHand", "Right Arm"},
+    legL  = {"LeftUpperLeg", "LeftLowerLeg", "LeftFoot", "Left Leg"},
+    legR  = {"RightUpperLeg", "RightLowerLeg", "RightFoot", "Right Leg"},
+}
+-- 每帧最多刷新 2 个目标的射线采样；其它目标顺延到下一帧，避免所有目标同帧到期造成卡顿。
+coverGroupMap.probeBudget = 2
+coverGroupMap.probes = 0
+local function coverAnyOf(seen, list)
+    for _, nm in ipairs(list) do
+        if seen[nm] then return true end
+    end
+    return false
+end
+local function coverProbe(record, origin, distance)
+    local now = os.clock()
+    local interval = coverInterval
+    if distance and distance > 600 then interval = coverInterval * 1.5 end
+    if distance and distance > 1500 then interval = coverInterval * 2.5 end
+    if record.coverStamp and record.coverVisible and now - record.coverStamp < interval then
+        return record.coverVisible
+    end
+    if coverGroupMap.probes >= coverGroupMap.probeBudget then
+        return record.coverVisible or {}
+    end
+    coverGroupMap.probes += 1
+    record.coverStamp = now
+    local farCover = distance ~= nil and distance > 600
+    -- 逐部件判定：骨骼线按两端部件各自取色、描边按部位上色都依赖这一层。
+    local seen = {}
+    local anySeen, allSeen = false, true
+    for _, nm in ipairs(coverAllParts) do
+        local p = record.model:FindFirstChild(nm)
+        if p and p:IsA("BasePart") then
+            local visiblePart = coverSeen(origin, p, record.model, farCover)
+            seen[nm] = visiblePart
+            if visiblePart then anySeen = true else allSeen = false end
+        end
+    end
+    record.coverPartSeen = seen
+    -- 7 组由逐部件结果推导，左右与上下都不再合并。
+    local visible = {}
+    local g = coverGroupMap
+    record.coverHead  = coverAnyOf(seen, g.head);  if record.coverHead then visible["头部"] = true end
+    record.coverChest = coverAnyOf(seen, g.chest); if record.coverChest then visible["胸口"] = true end
+    record.coverBelly = coverAnyOf(seen, g.belly); if record.coverBelly then visible["腹部"] = true end
+    record.coverArmL  = coverAnyOf(seen, g.armL);  if record.coverArmL then visible["左臂"] = true end
+    record.coverArmR  = coverAnyOf(seen, g.armR);  if record.coverArmR then visible["右臂"] = true end
+    record.coverLegL  = coverAnyOf(seen, g.legL);  if record.coverLegL then visible["左腿"] = true end
+    record.coverLegR  = coverAnyOf(seen, g.legR);  if record.coverLegR then visible["右腿"] = true end
+    record.coverArms = record.coverArmL or record.coverArmR
+    record.coverLegs = record.coverLegL or record.coverLegR
+    record.coverAny = anySeen
+    -- 全露 = 模型实际存在的每一个部位都露出，不是“7 组各有一点露出”。
+    -- 否则一只手 + 一只脚 + 一点头就会把整具身体判成全露，被挡住的部位也会被整模型描边染红。
+    record.coverAll = anySeen and allSeen
+    record.coverVisible = visible
+    return visible
+end
+-- Roblox 同时最多渲染 31 个 Highlight。部位描边按全局配额分配，
+-- 配额耗尽的目标退回整模型描边（1 个），不会静默丢色。
+local coverHLBudget = 28
+local coverHLUsed = 0
+local function resetCoverHLBudget() coverHLUsed = 0 end
+local function ensureCoverPartHighlights(record)
+    if record.coverPartHL then return record.coverPartHL end
+    local map = {}
+    pcall(function()
+        for _, nm in ipairs(coverAllParts) do
+            local p = record.model:FindFirstChild(nm)
+            if p and p:IsA("BasePart") then
+                local h = Instance.new("Highlight")
+                h.Name = "AsterCoverPart"
+                h.Adornee = p
+                h.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+                h.FillColor = settings.CoverColor
+                h.OutlineColor = settings.CoverColor
+                h.FillTransparency = settings.ChamsOpacity
+                h.OutlineTransparency = 0.15
+                h.Enabled = false
+                h.Parent = record.model
+                map[nm] = h
+            end
+        end
+    end)
+    record.coverPartHL = map
+    return map
+end
+local function hideCoverPartHighlights(record)
+    if not record.coverPartHL then return end
+    for _, h in pairs(record.coverPartHL) do h.Enabled = false end
+end
+local function chooseTarget(origin, maxDistance)
+    local camera = workspace.CurrentCamera
+    if not camera then return nil end
+    local center = camera.ViewportSize / 2
+    local candidates = {}
+    for _, record in records do
+        if allowed(record) and not record.model:FindFirstChildOfClass("ForceField") then
+            local part = aimPart(record)
+            local distance = (part.Position - origin).Magnitude
+            if distance <= math.min(settings.MaxDistance, maxDistance or settings.MaxDistance) then
+                local point, onScreen = camera:WorldToViewportPoint(part.Position)
+                local pixels = (Vector2.new(point.X, point.Y) - center).Magnitude
+                if onScreen and point.Z > 0 and pixels <= settings.FOV then table.insert(candidates, {record = record, pixels = pixels, part = part}) end
+            end
+        end
+    end
+    table.sort(candidates, function(a, b) return a.pixels < b.pixels end)
+    for _, candidate in candidates do
+        if not settings.VisibleOnly or clearPath(origin, candidate.part.Position, candidate.record) then return candidate.record end
+    end
+    return nil
+end
+-- Solve |relative + velocity*t - acceleration*t²/2| = speed*t.
+local function intercept(origin, position, velocity, speed, acceleration, maxTime)
+    if speed <= 0 then return nil end
+    local relative = position - origin
+    local t = math.max(0.001, relative.Magnitude / speed)
+    for _ = 1, 12 do
+        local q = relative + velocity * t - acceleration * (0.5 * t * t)
+        local length = q.Magnitude
+        if length < 0.001 then return nil end
+        local errorDistance = length - speed * t
+        if math.abs(errorDistance) < 0.05 then return q.Unit, t end
+        local derivative = q:Dot(velocity - acceleration * t) / length - speed
+        if math.abs(derivative) < 0.001 then return nil end
+        local nextTime = t - errorDistance / derivative
+        if nextTime <= 0 or nextTime > maxTime then return nil end
+        t = nextTime
+    end
+    local q = relative + velocity * t - acceleration * (0.5 * t * t)
+    if math.abs(q.Magnitude - speed * t) <= 0.25 then return q.Unit, t end
+    return nil
+end
+local function aimActive()
+    return running and settings.Silent and (not settings.HoldAim or Input:IsMouseButtonPressed(Enum.UserInputType.MouseButton2))
+end
+local function activeCreateBullet()
+    local character = localPlayer.Character
+    local client = character and character:FindFirstChild("ACS_Client")
+    local framework = client and client:FindFirstChild("ACS_Framework")
+    if not framework then return nil end
+    local environment: any = getsenv(framework)
+    if type(environment.Shoot) ~= "function" then return nil end
+    local up: any = debug.getupvalues(environment.Shoot)
+    return up[14]
+end
+local baseAcceleration = Vector3.new(0, -workspace.Gravity / 2, 0)
+local instantDetector: any
+local instantExplosiveDetector: any
+-- Reuse the game's hit callbacks and metadata; only projectile travel is removed.
+local instantProxy = Instance.new("Part")
+instantProxy.Name = "AsterInstantImpact"
+table.insert(disposers, function() instantProxy:Destroy() end)
+local function traceInstant(shot, detector, proxy, query)
+    local data = shot.data
+    local excluded = table.clone(data.filterDescendants or {})
+    local camera = workspace.CurrentCamera
+    if camera then table.insert(excluded,camera) end
+    local cosmetics = workspace:FindFirstChild("CosmeticShellsFolder")
+    if cosmetics then table.insert(excluded,cosmetics) end
+    local ray = shot.direction.Unit * (data.shellMaxDist or 7000)
+    local contacts = 0
+    for step = 1, 64 do
+        local hit = query(shot.origin,ray,excluded)
+        if not hit then return {contacts=contacts,steps=step,reason="range clear"} end
+        local part = hit.Instance
+        if not part then return {contacts=contacts,steps=step,reason="invalid contact"} end
+        local before = data.currentPenetrationCount or 0
+        local pierces = detector.canRayPierce(localPlayer,part,data)
+        local after = data.currentPenetrationCount or 0
+        -- This game's canRayPierce already dispatches body damage when it
+        -- increments penetration. Calling onHit again would duplicate that hit.
+        if after > before then contacts += 1 end
+        if not pierces then
+            if after == before then
+                if shot.explosive and proxy then proxy.Position=hit.Position end
+                detector.onHit(localPlayer,part,hit.Position,proxy,data,hit)
+                contacts += 1
+            end
+            return {contacts=contacts,steps=step,reason="blocked",part=part.Name}
+        end
+        if table.find(excluded,part) then return {contacts=contacts,steps=step,reason="repeated contact"} end
+        table.insert(excluded,part)
+    end
+    return {contacts=contacts,steps=64,reason="contact limit"}
+end
+local function resolveInstant(shot)
+    local detector = shot.explosive and instantExplosiveDetector or instantDetector
+    assert(type(detector)=="table" and type(detector.canRayPierce)=="function" and type(detector.onHit)=="function", "Bullet hit callbacks changed")
+    local params = RaycastParams.new()
+    params.FilterType = Enum.RaycastFilterType.Exclude
+    params.IgnoreWater = true
+    stats.instantRays += 1
+    -- Explosive onHit yields for damage before reading the cosmetic's Position;
+    -- use one private proxy so another shot cannot move its impact effect.
+    local proxy = shot.explosive and instantProxy:Clone() or instantProxy
+    local ok,result = pcall(traceInstant,shot,detector,proxy,function(origin,ray,excluded)
+        params.FilterDescendantsInstances = excluded
+        return workspace:Raycast(origin,ray,params)
+    end)
+    if shot.explosive then proxy:Destroy() end
+    if not ok then error(result,0) end
+    stats.instantContacts += result.contacts
+    stats.lastInstant = result
+end
+local function extensionActive()
+    return running and settings.ExtendedSilent == true
+end
+local function extendedAllowed(record)
+    if not record.model.Parent or record.model==localPlayer.Character or record.humanoid.Health<=0
+        or not record.root.Parent or record.model:FindFirstChildOfClass("ForceField") then return false end
+    if record.player then
+        if not settings.ExtendedPlayers or record.player==localPlayer then return false end
+        if settings.ExtendedTeamCheck then
+            for _,key in {"SquadIndex","MG_Team"} do
+                local mine,theirs=localPlayer:GetAttribute(key),record.player:GetAttribute(key)
+                if mine~=nil and theirs~=nil and mine==theirs then return false end
+            end
+        end
+    elseif not settings.ExtendedNPCs then return false end
+    return true
+end
+local function chooseExtendedTarget(origin, maxDistance)
+    -- The disabled path never enumerates targets, raycasts or looks up ACS closures.
+    if not extensionActive() then return nil end
+    local camera=workspace.CurrentCamera
+    if not camera then return nil end
+    extension.selections=(extension.selections or 0)+1
+    local candidates={}
+    for _,record in records do
+        if extendedAllowed(record) then
+            local part=aimPart(record)
+            if part and part.Parent then
+                local distance=(part.Position-origin).Magnitude
+                if distance>0.01 and distance<=math.min(settings.ExtendedDistance,maxDistance or settings.ExtendedDistance) then
+                    local point,onScreen=camera:WorldToViewportPoint(part.Position)
+                    local pixels=(Vector2.new(point.X,point.Y)-camera.ViewportSize/2).Magnitude
+                    if settings.Extended360 or (onScreen and point.Z>0 and pixels<=settings.FOV) then
+                        table.insert(candidates,{record=record,part=part,score=settings.Extended360 and distance or pixels})
+                    end
+                end
+            end
+        end
+    end
+    table.sort(candidates,function(a,b) return a.score<b.score end)
+    for _,candidate in candidates do
+        if settings.ExtendedThroughWalls or clearPath(origin,candidate.part.Position,candidate.record) then
+            return candidate.record
+        end
+    end
+    return nil
+end
+local function extendedValid(shot)
+    if not extensionActive() or shot.generation~=extension.generation then return false end
+    local character=localPlayer.Character
+    local humanoid=character and character:FindFirstChildOfClass("Humanoid")
+    return humanoid~=nil and humanoid.Health>0 and shot.tool.Parent==character
+        and shot.part.Parent==shot.record.model and extendedAllowed(shot.record)
+end
+local function resolveExtended(shot)
+    if not extendedValid(shot) then return false end
+    local before=shot.record.humanoid.Health
+    -- One direct stock hit callback, without a second projectile or penetration dispatch.
+    instantDetector.onHit(localPlayer,shot.part,shot.part.Position,instantProxy,shot.data)
+    extension.requests+=1
+    if shot.melee then extension.meleeRequests+=1 else extension.bulletRequests+=1 end
+    extension.lastRequest={weapon=shot.tool.Name,target=shot.record.model.Name,
+        distance=shot.distance,kind=shot.melee and "Melee" or "Bullet",time=os.clock()}
+    -- A health decrease is an observation, not proof that our request caused it.
+    if extendedValid(shot) and shot.record.humanoid.Health<before then extension.healthDrops+=1 end
+    return true
+end
+local function queueExtendedBullet(shot)
+    if not extendedValid(shot) then return end
+    local thread
+    thread=task.defer(function()
+        local ok,problem=pcall(resolveExtended,shot)
+        if not ok then extension.errors+=1; extension.lastError=tostring(problem) end
+        extension.tasks[thread]=nil
+    end)
+    extension.tasks[thread]=true
+end
+local function activeMelee()
+    local character=localPlayer.Character
+    local client=character and character:FindFirstChild("ACS_Client")
+    local framework=client and client:FindFirstChild("ACS_Framework")
+    if not framework then return nil end
+    local environment: any=getsenv(framework)
+    return type(environment.meleeCast)=="function" and environment.meleeCast or nil
+end
+local function planExtendedMelee(original)
+    if not extensionActive() or os.clock()<extension.nextAttack or extension.busy then return nil end
+    local up: any=debug.getupvalues(original)
+    local tool,character=up[1],up[2]
+    if typeof(tool)~="Instance" or not tool:IsA("Tool") or tool.Parent~=localPlayer.Character
+        or character~=localPlayer.Character or up[5]~=localPlayer then
+        extension.reason="Equip a melee weapon"; return nil
+    end
+    local configModule: any=tool:FindFirstChild("ACS_Settings")
+    local config: any=configModule and require(configModule)
+    if type(config)~="table" or config.Type~="Melee" then extension.reason="Equip a melee weapon"; return nil end
+    local humanoid=character:FindFirstChildOfClass("Humanoid")
+    local camera=workspace.CurrentCamera
+    if not humanoid or humanoid.Health<=0 or not camera then extension.reason="Waiting for a living character"; return nil end
+    local actualOrigin=camera.CFrame.Position
+    local record=chooseExtendedTarget(actualOrigin)
+    extension.target=record
+    if not record then extension.reason="No eligible character in range"; return nil end
+    local part=aimPart(record)
+    local offset=part.Position-actualOrigin
+    if offset.Magnitude<0.01 then return nil end
+    local direction=offset.Unit
+    -- Keep the stock four-stud melee packet. Only its contact origin is moved;
+    -- the real player and character remain in place. Server acceptance is separate.
+    local origin=part.Position-direction*2
+    return {origin=origin,direction=direction,part=part,record=record,tool=tool,melee=true,
+        generation=extension.generation,distance=offset.Magnitude,
+        interval=math.max(0.1,60/math.max(tonumber(config.ShootRate) or 60,1)),
+        serializer=up[6],events=up[7],data={shellType="Melee",shellName="DefaultMelee",
+            shellSpeed=100,shellMaxDist=4,weaponName=tool.Name,filterDescendants={character,up[3]},origin=origin}}
+end
+local function dispatchExtendedMelee(original)
+    local shot=planExtendedMelee(original)
+    if not shot or not extendedValid(shot) then return false end
+    extension.nextAttack=os.clock()+shot.interval
+    extension.busy=true
+    extension.reason="Melee contact requests active"
+    local thread
+    -- Defer lets us register the coroutine before it can complete or yield in InvokeServer.
+    thread=task.defer(function()
+        local ok,problem=pcall(function()
+            if not extendedValid(shot) then return end
+            shot.events:FindFirstChild("ServerBullet"):FireServer(shot.origin,shot.direction,shot.serializer.ToArray(shot.data))
+            if extendedValid(shot) then resolveExtended(shot) end
+        end)
+        if not ok then extension.errors+=1; extension.lastError=tostring(problem) end
+        extension.tasks[thread]=nil
+        if shot.generation==extension.generation then extension.busy=false end
+    end)
+    extension.tasks[thread]=true
+    return true
+end
+local function restoreMeleeHook()
+    if extension.hook then pcall(restorefunction,extension.hook) end
+    extension.hook,extension.original=nil,nil
+end
+local function installMeleeHook()
+    if not extensionActive() then return end
+    local candidate: any=activeMelee()
+    if not candidate or candidate==extension.hook then return end
+    local up: any=debug.getupvalues(candidate)
+    if up[2]~=localPlayer.Character or up[5]~=localPlayer or type(up[6])~="table" then return end
+    restoreMeleeHook()
+    local original
+    original=hookfunction(candidate,function(...)
+        if not extensionActive() then return original(...) end
+        local ok,handled=pcall(dispatchExtendedMelee,original)
+        if not ok then extension.errors+=1; extension.lastError=tostring(handled); return original(...) end
+        if not handled and not extension.busy and os.clock()>=extension.nextAttack then return original(...) end
+        return nil
+    end)
+    extension.hook,extension.original=candidate,original
+end
+local function stopExtension()
+    settings.ExtendedSilent=false
+    extension.generation+=1
+    if extension.worker then pcall(task.cancel,extension.worker); extension.worker=nil end
+    for thread in extension.tasks do pcall(task.cancel,thread) end
+    table.clear(extension.tasks)
+    restoreMeleeHook()
+    extension.busy=false
+    extension.target=nil
+    extension.reason="Disabled"
+end
+local function setExtension(enabled)
+    stopExtension()
+    if not enabled or not running then return end
+    settings.ExtendedSilent=true
+    extension.reason="Equip a melee weapon, or fire an ordinary gun"
+    extension.worker=task.defer(function()
+        while extensionActive() do
+            local ok,problem=pcall(function()
+                installMeleeHook()
+                if settings.ExtendedMelee and extension.original then dispatchExtendedMelee(extension.original) end
+            end)
+            if not ok then extension.errors+=1; extension.lastError=tostring(problem) end
+            task.wait(0.1)
+        end
+    end)
+end
+table.insert(disposers,stopExtension)
+local function extensionStatus()
+    local pending=0
+    for _ in extension.tasks do pending+=1 end
+    return {enabled=extensionActive(),hooked=extension.hook~=nil,worker=extension.worker~=nil,
+        pending=pending,busy=extension.busy==true,requests=extension.requests,meleeRequests=extension.meleeRequests,
+        bulletRequests=extension.bulletRequests,selections=extension.selections or 0,healthDrops=extension.healthDrops,
+        target=extension.target and extension.target.model.Name,reason=extension.reason,errors=extension.errors,
+        lastError=extension.lastError,lastRequest=extension.lastRequest,serverAcceptance="Requires gameplay confirmation"}
+end
+local function planShot(originalCreate, ads)
+    local up: any = debug.getupvalues(originalCreate)
+    local config, tool, character = up[3], up[4], up[6]
+    if type(config)=="table" and tool and tool.Name=="RPG-7" then return planRPGShot(up,ads) end
+    if type(config) ~= "table" or not tool or config.Type ~= "Gun"
+        or (config.CustomShellType and config.CustomShellType ~= "Bullet") then return nil end
+    stats.seen += 1
+    if (not settings.InstantBullets and not aimActive() and not extensionActive()) or character ~= localPlayer.Character
+        or character:GetAttribute("Powerup_RocketBullets") then return nil end
+    local viewmodel, camera = up[2], workspace.CurrentCamera
+    if not camera then return nil end
+    local muzzle = viewmodel and viewmodel:FindFirstChild("Handle")
+    muzzle = muzzle and muzzle:FindFirstChild("Muzzle")
+    if not ads and not muzzle then return nil end
+    local origin = ads and camera.CFrame.Position or muzzle.WorldCFrame.Position
+    local extended=chooseExtendedTarget(origin,tonumber(config.ShellMaxDist) or 7000)
+    local record = extended
+    if not record and aimActive() then
+        record = chooseTarget(origin, tonumber(config.ShellMaxDist))
+        -- 命中概率：每发独立判定，未命中则退回准心直射。
+        local chance = math.clamp(tonumber(settings.AimChance) or 100, 0, 100)
+        if record and chance < 100 and math.random(1, 100) > chance then
+            record = nil
+            stats.aimSkipped = (stats.aimSkipped or 0) + 1
+        end
+    end
+    -- 随机部位每发重新摇一次，避免整局固定同一处。
+    if record then record.aimRandom = nil end
+    local instant=settings.InstantBullets or extended~=nil
+    if extended then extension.target=extended end
+    selected = record
+    if not record and not instant then return nil end
+    local part = record and aimPart(record)
+    local speed = tonumber(config.MuzzleVelocity) or 300
+    local velocity = not instant and settings.Prediction and record and record.root.AssemblyLinearVelocity or Vector3.zero
+    local direction, flight
+    if instant then
+        if part then
+            local relative = part.Position-origin
+            if relative.Magnitude < 0.001 then return nil end
+            direction = relative.Unit
+        else
+            -- No Silent Aim target: preserve the game's manual aim/spread and
+            -- still remove projectile travel for this ordinary bullet.
+            local frame = ads and camera.CFrame or muzzle.WorldCFrame
+            local reference = up[14] and up[14].CFrame or frame
+            local alignment = (frame.LookVector-reference.LookVector).Magnitude < 0.2 and reference or frame
+            local spread = (up[11] or 0)/10
+            if up[12] and not up[12].SpreadModsAreOnlyVisual then spread += (up[13] or 0)*(config.WalkMult or 0)/10 end
+            local reduction = math.min(1,1-(up[10] and up[10].Progress or 0)+(config.AimSpreadMod or 0))
+            direction = CFrame.Angles(math.rad(math.random(-spread,spread)*reduction),
+                math.rad(math.random(-spread,spread)*reduction),math.rad(math.random(-spread,spread)*reduction))*alignment.LookVector
+            if tool.Name == ".44 Magnum" and up[15].isInProgress("ADS") then direction = camera.CFrame.LookVector end
+        end
+        flight = 0
+    else
+        direction, flight = intercept(origin, part.Position, velocity, speed, baseAcceleration, math.min(15, (config.ShellMaxDist or 7000) / speed))
+    end
+    if not direction then return nil end
+    local position = part and part.Position or origin+direction*(config.ShellMaxDist or 7000)
+    stats.lastShot = {weapon = tool.Name, target = record and record.model.Name or "Manual aim", speed = speed, flight = flight,
+        distance = (position-origin).Magnitude, velocity = velocity, leadStuds = velocity.Magnitude*flight,
+        aimPart = part and part.Name or "Crosshair", ads = ads, origin = origin, targetPosition = position, direction = direction,
+        instant = instant,extended = extended~=nil}
+    -- Exact metadata schema from this game's ACS CreateBullet and BulletSerializer.
+    local shellType = config.CustomShellType or "Bullet"
+    local localShell = ads and "Invisible" or config.CustomShellName
+    local data = {
+        weaponName = tool.Name,
+        bulletID = localPlayer.Name .. localPlayer.UserId .. tick() .. math.random(111,999) .. math.random(111,999),
+        maxPenetrationCount = config.maxPenetrationCount or 3,
+        currentPenetrationCount = 0, penetrationMultiplier = config.penetrationMultiplier or 0.8,
+        shellType = shellType, shellName = config.CustomShellName, localShellName = localShell,
+        shellSpeed = speed, shellMaxDist = config.ShellMaxDist or 7000,
+        filterDescendants = {character, up[7]}, origin = origin,
+    }
+    if up[8] and type(up[8].stat) == "function" and math.random() < up[8].stat("CritChance", 0) then data.crit = true end
+    return {origin = origin, direction = direction, data = data, shoot = up[16], serializer = up[18], events = up[19], instant = instant,
+        extended=extended~=nil,part=part,record=record,tool=tool,generation=extension.generation,distance=(position-origin).Magnitude}
+end
+
+-- The plane's GetAimPoint feeds the SAME vector to local ShootModule.fire and
+-- ServerBullet. Detouring this one closure preserves ammo, timing and networking.
+local function sameSquad(person)
+    for _, key in {"SquadIndex", "MG_Team"} do
+        local mine, theirs = localPlayer:GetAttribute(key), person:GetAttribute(key)
+        if mine ~= nil and theirs ~= nil and mine == theirs then return true end
+    end
+    return false
+end
+local function localVehicle()
+    local character = localPlayer.Character
+    local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+    local seat = humanoid and humanoid.SeatPart
+    return seat and seat:FindFirstAncestorOfClass("Model")
+end
+-- 不再按机型名判断：任何带 PlaneSeat 的固定翼、带 HeliSeat 的直升机都接管。
+-- migSeated 保留为别名，避免改动全部调用点。
+local function planeSeated()
+    local model = localVehicle()
+    local required = model and model:FindFirstChild("Required")
+    return model ~= nil and required ~= nil and required:FindFirstChild("PlaneSeat") ~= nil
+end
+local function heliSeated()
+    local model = localVehicle()
+    local required = model and model:FindFirstChild("Required")
+    return model ~= nil and required ~= nil and required:FindFirstChild("HeliSeat") ~= nil
+end
+-- 陆地载具：Required 下是 TankSeat / ApcSeat / GunnerSeat / DriveSeat / CarSeat 之一，
+-- 且不是飞机或直升机座位。实测 T-72 与 M4 Sherman 用 TankSeat，BTR-80 用 ApcSeat。
+local LAND_SEAT_KEYS = { "TankSeat", "ApcSeat", "GunnerSeat", "DriveSeat", "CarSeat" }
+local function groundSeated()
+    local model = localVehicle()
+    local required = model and model:FindFirstChild("Required")
+    if not required then return false end
+    if required:FindFirstChild("PlaneSeat") or required:FindFirstChild("HeliSeat") then return false end
+    for _, key in ipairs(LAND_SEAT_KEYS) do
+        if required:FindFirstChild(key) then return true end
+    end
+    return false
+end
+local migSeated = planeSeated
+
+-- 载具准星：机体正前方固定距离的投影点。
+-- 原先在这里打了 1000 格射线，命中点落在地形/建筑上会随飞行滑动，
+-- 圈跟着上下跳；改成纯几何点后只有机体姿态本身的变化，再叠一层低通平滑消除残余抖动。
+local AIM_POINT_DISTANCE = 1000
+local aimSmooth = {value = nil, at = 0, model = nil}
+-- 地面载具的准星以炮塔朝向为准（Required.Dome.FollowPart），飞机与直升机用 PrimaryPart。
+local function vehicleAimReference(model)
+    if not model then return nil end
+    if groundSeated() then
+        local required = model:FindFirstChild("Required")
+        for _, name in ipairs({ "Dome", "CoaxDome", "Turret" }) do
+            local dome = required and required:FindFirstChild(name)
+            local follow = dome and dome:FindFirstChild("FollowPart")
+            if follow and follow:IsA("BasePart") then return follow end
+        end
+    end
+    return model.PrimaryPart
+end
+local function aircraftAimScreen(camera)
+    local model = localVehicle()
+    local primary = vehicleAimReference(model)
+    if not camera or not primary then
+        aimSmooth.value, aimSmooth.model = nil, nil
+        return nil
+    end
+    -- 换机、重生、重新登机时清掉旧平滑值，避免从上一架机的位置拖过来。
+    if aimSmooth.model ~= model then
+        aimSmooth.value, aimSmooth.at, aimSmooth.model = nil, 0, model
+    end
+    local look = primary.CFrame.LookVector
+    if look.Magnitude < 0.001 then return nil end
+    look = look.Unit
+    local point, onScreen = camera:WorldToViewportPoint(primary.Position + look * AIM_POINT_DISTANCE)
+    if not onScreen or point.Z <= 0 then return nil end
+    local target = Vector2.new(point.X, point.Y)
+    local now = os.clock()
+    local previous = aimSmooth.value
+    if previous then
+        -- 指数平滑：收敛速度与帧率无关，低帧率下不会退化成硬跟随。
+        local alpha = 1 - math.exp(-(now - aimSmooth.at) * 12)
+        target = previous:Lerp(target, math.clamp(alpha, 0, 1))
+    end
+    aimSmooth.value, aimSmooth.at = target, now
+    return target
+end
+local aimCenterLast = nil
+local function silentAimCenter(camera)
+    -- 载具静默自瞄以机体准星为圆心；步行时仍用屏幕中心。
+    if migSeated() or heliSeated() or groundSeated() then
+        local nose = aircraftAimScreen(camera)
+        if nose then aimCenterLast = nose; return nose end
+        -- 准星转出屏幕时沿用上一帧位置，避免圈突然闪回屏幕中心。
+        if aimCenterLast then return aimCenterLast end
+    end
+    aimCenterLast = nil
+    return camera.ViewportSize / 2
+end
+
+-- 飞机防坠毁：这游戏的坠毁判定全在客户端跑完，然后自己调用
+--   ReliableHeliEvent:FireServer(plane, "crashExplode", 目标)
+-- 服务端只执行、不复核。这里架空 CrashModule 的注册入口，
+-- 命中框与 PostSimulation 检测根本不会建立，也就没有上报。
+-- 固定翼与直升机各有一套独立控制模块：
+--   PlaneControl.CrashModule        固定翼
+--   HelicopterControl.CrashModule   直升机
+-- 原来只写死补 PlaneControl，直升机从未被接管。这里改成扫描角色下全部 CrashModule。
+local noCrashState: any = {active = false, errors = 0, reason = "disabled", originals = {}}
+
+local function collectCrashModules()
+    local character = localPlayer.Character
+    local out = {}
+    if not character then return out end
+    for _, node in character:GetDescendants() do
+        if node:IsA("ModuleScript") and node.Name == "CrashModule" then
+            table.insert(out, node)
+        end
+    end
+    return out
+end
+
+-- 两个模块的入口名不同，必须按真实存在的那个来接管：
+--   固定翼 PlaneControl.CrashModule       SetPlane / UnsetPlane，判定在 checkContact
+--   直升机 HelicopterControl.CrashModule  SetHeli / UnsetHeli，判定在 HitboxTouched
+-- 之前统一按 SetPlane 处理，直升机那份表里没有该字段，赋值只是新增了一个
+-- 永远不会被调用的字段，所以「已打补丁」却照炸。
+local crashEntryTable = {
+    {set = "SetPlane", unset = "UnsetPlane", judges = {}},
+    {set = "SetHeli", unset = "UnsetHeli", judges = {"HitboxTouched"}},
+}
+
+-- 按「模块结构」而不是「字段是不是函数」来判定类型。
+-- 游戏 ModuleScript 的返回表跨重载缓存，旧补丁可能往里塞过 SetPlane = function() end，
+-- 只判断 type 会让直升机误选固定翼分支（实测 entry 全变成 SetPlane，SetHeli 从没被碰）。
+-- 结构特征不会说谎：
+--   直升机独有 HitboxTouched / SetHeli / hitboxConns / helicopterModel
+--   固定翼独有 SetPlane / UnsetPlane / hitboxes / conns
+local function pickCrashEntry(crash)
+    if crash.HitboxTouched ~= nil or crash.SetHeli ~= nil or crash.hitboxConns ~= nil
+        or crash.helicopterModel ~= nil then
+        return crashEntryTable[2]
+    end
+    if crash.SetPlane ~= nil or crash.UnsetPlane ~= nil or crash.hitboxes ~= nil then
+        return crashEntryTable[1]
+    end
+    return nil
+end
+
+-- 共享哨兵：用函数身份判断是否已接管。
+-- 不能用 __asterNoCrash / __asterEntry 这类字符串标记——游戏 ModuleScript 的返回表跨重载
+-- 缓存，旧版写下的 __asterEntry = "SetPlane" 会让新逻辑误判「已接管」并直接短路返回，
+-- pickCrashEntry 根本执行不到（实测重载后直升机 entry 仍是 SetPlane，SetHeli 原封不动）。
+-- 旧版写入的是每次新建的匿名空函数，永远不等于这个常量，所以不会被误判。
+local crashNoop = function() end
+local CRASH_SHIM_VERSION = 2
+
+-- 影子入口：必须保留游戏下机流程依赖的字段初始化，只是不建立任何检测连接。
+-- 教训：入口换成纯空函数会让 SetHeli 里的 u0.hitboxConns = {} 永不执行，
+-- 下机时 UnsetHeli 第一句 for i, j in u0.hitboxConns do 遍历 nil 抛错，
+-- 调用它的整个下机流程随之中断，「恢复角色移动状态」的代码全部跳过。
+-- 表现为：WalkSpeed 正常、能跳、Humanoid 状态是 Running，但水平推不动，
+-- 同时 JumpPower 停在载具时的修正值（实测 19.017，默认 50）。
+local function buildCrashShim(crash, entry)
+    if entry.set == "SetHeli" then
+        return function(model)
+            crash.helicopterModel = model
+            crash.hitboxConns = {}       -- UnsetHeli 依赖它，必须初始化
+            crash.lastSmallCrash = os.time()
+            -- 不建立 Touched 连接：判定函数已被架空，不会发出 crashExplode / crashDamage
+        end
+    end
+    return function(model)
+        -- 固定翼：先走游戏自己的清理，保证 conns / hitboxes / touches / history 全部复位
+        if type(crash.UnsetPlane) == "function" then pcall(crash.UnsetPlane) end
+        -- 不登记 plane、不建立 Touched 与 PostSimulation 连接
+    end
+end
+
+local function patchOneCrashModule(module)
+    local ok, crash = pcall(require, module)
+    if not ok or type(crash) ~= "table" then
+        noCrashState.errors += 1
+        return false, "require failed"
+    end
+    local entry = pickCrashEntry(crash)
+    if not entry then
+        noCrashState.errors += 1
+        return false, "unknown entry"
+    end
+    -- 版本号判断：旧版只写过 __asterNoCrash / __asterEntry，没有版本号，
+    -- 所以旧补丁不会被误判成「已接管」。
+    if crash.__asterShimVersion == CRASH_SHIM_VERSION and type(crash[entry.set]) == "function" then
+        return true, entry.set
+    end
+    local saved = {}
+    -- 关键：UnsetHeli / UnsetPlane 会遍历这些表，先把缺失的补上，否则清理阶段就抛错。
+    if entry.set == "SetHeli" and crash.hitboxConns == nil then crash.hitboxConns = {} end
+    if entry.set == "SetPlane" then
+        crash.hitboxes = crash.hitboxes or {}
+        crash.conns = crash.conns or {}
+        crash.touches = crash.touches or {}
+        crash.history = crash.history or {}
+    end
+    -- 补好字段后再调清理，这次不会中断。
+    if type(crash[entry.unset]) == "function" then pcall(crash[entry.unset]) end
+    if type(crash[entry.set]) == "function" and crash[entry.set] ~= crashNoop then
+        saved[entry.set] = crash[entry.set]
+    end
+    crash[entry.set] = buildCrashShim(crash, entry)
+    -- 判定函数架空：即使某处绕过入口直接调用，也不会发出 crashExplode。
+    for _, judge in ipairs(entry.judges) do
+        if type(crash[judge]) == "function" and crash[judge] ~= crashNoop then
+            saved[judge] = crash[judge]
+            crash[judge] = crashNoop
+        end
+    end
+    noCrashState.originals[crash] = saved
+    crash.__asterNoCrash = true
+    crash.__asterEntry = entry.set
+    crash.__asterShimVersion = CRASH_SHIM_VERSION
+    return true, entry.set
+end
+
+local function restoreCrashModules()
+    for crash, saved in noCrashState.originals do
+        if type(saved) == "table" then
+            for key, original in saved do
+                pcall(function() crash[key] = original end)
+            end
+        elseif saved then
+            -- 兼容旧格式：单个函数。注意这里可能还原成旧版遗留的匿名空函数，
+            -- 原始实现已随那版覆盖丢失，彻底恢复需要重进服务器重建模块。
+            pcall(function() crash.SetPlane = saved end)
+        end
+        crash.__asterNoCrash = nil
+        crash.__asterEntry = nil
+    end
+    table.clear(noCrashState.originals)
+end
+
+-- 全局 __namecall 钩子在这里被彻底移除。
+-- 实测两次：任何形式的全局 namecall 钩子（即使白名单化、钩子体内只做一次表查找）
+-- 都会把 Luau VM 拖死（responsive=false，远程不可恢复），因为客户端每秒几万次
+-- 方法调用每一次都要进一次 Lua 闭包并转发可变参数，成本与白名单无关。
+-- 防坠毁改为只依赖 CrashModule.SetPlane 补丁 + 精确函数钩（见 applyNoCrash）。
+local crashGuard = {installed = false, blocked = 0, seen = 0, lastRemote = nil}
+
+local function installCrashGuard()
+    -- 保留函数以便状态查询，不再安装任何全局钩子。
+end
+
+local function applyNoCrash()
+    if not settings.NoPlaneCrash then
+        restoreCrashModules()
+        noCrashState.active = false
+        noCrashState.reason = "disabled"
+        return
+    end
+    local modules = collectCrashModules()
+    if #modules == 0 then
+        noCrashState.active = false
+        noCrashState.reason = "no CrashModule in character"
+        return
+    end
+    local patched, detail = 0, {}
+    for _, module in modules do
+        local okPatch, entryName = patchOneCrashModule(module)
+        if okPatch then patched += 1 end
+        table.insert(detail, tostring(entryName))
+    end
+    noCrashState.active = patched > 0
+    noCrashState.reason = string.format("patched %d/%d (%s)", patched, #modules, table.concat(detail, ", "))
+    installCrashGuard()
+end
+local function noCrashStatus()
+    return {enabled = settings.NoPlaneCrash == true, active = noCrashState.active == true,
+        errors = noCrashState.errors, reason = noCrashState.reason,
+        blocked = crashGuard.blocked, seen = crashGuard.seen, hooked = crashGuard.installed,
+        lastRemote = crashGuard.lastRemote}
+end
+
+local heliMobilityBase: any = setmetatable({}, {__mode = "k"})
+local heliMobilityState: any = {tuned = 0, errors = 0}
+local heliMobilityLimitKeys = {"HorizontalSpeedLimit", "VerticalSpeedLimit", "UpForceLimit"}
+local heliMobilityAttrKeys = {"MaxSpeed", "AccelerationDivisor", "RotateDivisor", "RollDivisor"}
+local function isTunableHeli(model)
+    if typeof(model) ~= "Instance" or not model:IsA("Model") or not model.Parent then return false end
+    local required = model:FindFirstChild("Required")
+    local params = model:FindFirstChild("Params")
+    if not required or not required:FindFirstChild("HeliSeat") or not params then return false end
+    for _, key in ipairs(heliMobilityLimitKeys) do if not params:FindFirstChild(key) then return false end end
+    for _, key in ipairs(heliMobilityAttrKeys) do if type(model:GetAttribute(key)) ~= "number" then return false end end
+    return true
+end
+local function captureHeliMobility(model)
+    local base = heliMobilityBase[model]
+    if base then return base end
+    base = {}
+    for _, key in ipairs(heliMobilityAttrKeys) do base[key] = model:GetAttribute(key) end
+    local params = model:FindFirstChild("Params")
+    for _, key in ipairs(heliMobilityLimitKeys) do base[key] = params:FindFirstChild(key).Value end
+    heliMobilityBase[model] = base
+    return base
+end
+local function setHeliMobility(model, base, multiplier)
+    local function setAttr(key, value)
+        if model:GetAttribute(key) ~= value then model:SetAttribute(key, value) end
+    end
+    setAttr("MaxSpeed", base.MaxSpeed * multiplier)
+    setAttr("AccelerationDivisor", base.AccelerationDivisor / multiplier)
+    setAttr("RotateDivisor", base.RotateDivisor / multiplier)
+    setAttr("RollDivisor", base.RollDivisor / multiplier)
+    local params = model:FindFirstChild("Params")
+    if params then
+        for _, key in ipairs(heliMobilityLimitKeys) do
+            local value = params:FindFirstChild(key)
+            if value then
+                local target = math.floor(base[key] * multiplier + 0.5)
+                if value.Value ~= target then value.Value = target end
+            end
+        end
+    end
+end
+local function restoreHeliMobilityModel(model)
+    local base = heliMobilityBase[model]
+    if not base or typeof(model) ~= "Instance" then return end
+    for _, key in ipairs(heliMobilityAttrKeys) do model:SetAttribute(key, base[key]) end
+    local params = model:FindFirstChild("Params")
+    if params then
+        for _, key in ipairs(heliMobilityLimitKeys) do
+            local value = params:FindFirstChild(key)
+            if value then value.Value = base[key] end
+        end
+    end
+end
+local function applyHeliMobility(forceRestore)
+    if forceRestore or not settings.HeliMobilityBoost then
+        for model in pairs(heliMobilityBase) do
+            pcall(restoreHeliMobilityModel, model)
+        end
+        heliMobilityState.tuned = 0
+        return
+    end
+    local multiplier = math.clamp(tonumber(settings.HeliMobilityMultiplier) or 1, 1, 3)
+    local candidates = {}
+    local current = localVehicle()
+    if isTunableHeli(current) then candidates[current] = true end
+    for model in pairs(vehicles) do if isTunableHeli(model) then candidates[model] = true end end
+    local count = 0
+    for model in pairs(candidates) do
+        local ok, problem = pcall(function()
+            local base = captureHeliMobility(model)
+            setHeliMobility(model, base, multiplier)
+        end)
+        if ok then count += 1 else
+            heliMobilityState.errors += 1
+            heliMobilityState.lastError = tostring(problem)
+        end
+    end
+    heliMobilityState.tuned = count
+    heliMobilityState.multiplier = multiplier
+end
+local landMobilityKeys = {
+    "ForwardMaxSpeed", "ReverseMaxSpeed", "Acceleration", "LowSpeedTorque", "HighSpeedTorque",
+}
+local landMobilityBase = setmetatable({}, { __mode = "k" })
+local landMobilityState = { tuned = 0, multiplier = 1, errors = 0, lastError = nil }
+local LAND_SKIP_SEATS = { "PlaneSeat", "HeliSeat" }
+local function isTunableLand(model)
+    if typeof(model) ~= "Instance" or not model.Parent then return false end
+    local required = model:FindFirstChild("Required")
+    local params = model:FindFirstChild("Params")
+    if not required or not params then return false end
+    for _, key in ipairs(LAND_SKIP_SEATS) do
+        if required:FindFirstChild(key) then return false end
+    end
+    local hasSeat = false
+    for _, key in ipairs(LAND_SEAT_KEYS) do
+        if required:FindFirstChild(key) then hasSeat = true; break end
+    end
+    if not hasSeat then return false end
+    for _, key in ipairs(landMobilityKeys) do
+        if not params:FindFirstChild(key) then return false end
+    end
+    return true
+end
+local function captureLandMobility(model)
+    local base = landMobilityBase[model]
+    if base then return base end
+    base = {}
+    local params = model:FindFirstChild("Params")
+    for _, key in ipairs(landMobilityKeys) do
+        local value = params and params:FindFirstChild(key)
+        base[key] = value and tonumber(value.Value) or nil
+    end
+    landMobilityBase[model] = base
+    return base
+end
+local function setLandMobility(model, base, multiplier)
+    local params = model:FindFirstChild("Params")
+    if not params then return end
+    for _, key in ipairs(landMobilityKeys) do
+        local value = params:FindFirstChild(key)
+        local origin = base[key]
+        if value and origin then
+            local target = math.floor(origin * multiplier + 0.5)
+            if value.Value ~= target then value.Value = target end
+        end
+    end
+end
+local function restoreLandMobilityModel(model)
+    local base = landMobilityBase[model]
+    if not base or typeof(model) ~= "Instance" then return end
+    local params = model:FindFirstChild("Params")
+    if not params then return end
+    for _, key in ipairs(landMobilityKeys) do
+        local value = params:FindFirstChild(key)
+        if value and base[key] then value.Value = base[key] end
+    end
+end
+local function applyLandMobility(forceRestore)
+    if forceRestore or not settings.LandMobilityBoost then
+        for model in pairs(landMobilityBase) do
+            pcall(restoreLandMobilityModel, model)
+        end
+        landMobilityState.tuned = 0
+        return
+    end
+    local multiplier = math.clamp(tonumber(settings.LandMobilityMultiplier) or 1.6, 1, 3)
+    local candidates = {}
+    local current = localVehicle()
+    if isTunableLand(current) then candidates[current] = true end
+    for model in pairs(vehicles) do
+        if isTunableLand(model) then candidates[model] = true end
+    end
+    local count = 0
+    for model in pairs(candidates) do
+        local ok, problem = pcall(function()
+            local base = captureLandMobility(model)
+            setLandMobility(model, base, multiplier)
+        end)
+        if ok then count += 1 else
+            landMobilityState.errors += 1
+            landMobilityState.lastError = tostring(problem)
+        end
+    end
+    landMobilityState.tuned = count
+    landMobilityState.multiplier = multiplier
+end
+-- ────────────────────────────────────────────────
+-- 一键购买自己家全部载具 / 直升机 / 飞机（不含付费内容）
+-- 通道：RequestVehiclePurchaseEvent / RequestHeliPurchaseEvent / RequestPlanePurchaseEvent
+-- 参数：载具名字符串（游戏脚本原文即 FireServer(CurrentVehicle.Value)）
+-- ────────────────────────────────────────────────
+local MASS_BUY_GROUPS = {
+    { menu = "GroundVehiclesMenu", remote = "RequestVehiclePurchaseEvent", kind = "地面载具",
+      list = { "ATV", "Dune Buggy", "L-ATV", "Humvee", "BTR-80", "M142 HIMARS", "Leopard Evo", "Tank", "M4 Sherman", "T-72" } },
+    { menu = "HelicoptersMenu", remote = "RequestHeliPurchaseEvent", kind = "直升机",
+      list = { "MH-6 Little Bird", "UH-60 Black Hawk", "RAH-66 Comanche", "AH-1Z Viper", "Mil-24 Hind" } },
+    { menu = "PlanesMenu", remote = "RequestPlanePurchaseEvent", kind = "飞机",
+      list = { "F4 Phantom II", "A-10 Warthog", "MiG-29 Fulcrum", "F-22 Raptor", "A-6 Intruder", "Su-57 Felon", "F-35 Lightning II" } },
+}
+local massBuyState = { running = false, prices = {}, total = 0, items = 0, scannedAt = 0, lastError = nil, fired = 0, failed = 0, invalidCount = 0, missingMenus = {}, tycoonError = nil, baseline = 0,
+    maxUnitPrice = 0, maxBudget = 0, reserveRatio = 0, sortMode = "默认", previewOnly = false,
+    log = {}, activeCategory = nil, catTotals = {} }
+
+-- ── 分类：BuyButtons 会随游戏进度整批更换，写死名单必然失效，改成按名字规则归类 ──
+-- 武器名无规律（Uzi / 725 / L85 / Honey Badger），只能靠显式名单兜底
+local MASS_BUY_WEAPON_NAMES = {
+    ["Uzi"] = true, ["725"] = true, ["L85"] = true, ["AUG A2"] = true,
+    ["M110 SASS"] = true, ["Stinger"] = true, ["Frag Grenade"] = true,
+    ["Origin 12"] = true, ["Barrett 50C"] = true, ["Honey Badger"] = true,
+}
+-- 顺序即优先级：先判陈设再判围墙，否则 GFArmoryCrates 会被 Walls 规则抢走
+local MASS_BUY_CATEGORIES = {
+    { key = "wall",     name = "围墙围栏",     icon = "fence" },
+    { key = "tower",    name = "瞭望塔与防御", icon = "tower-control" },
+    { key = "building", name = "建筑与房间",   icon = "building-2" },
+    { key = "decor",    name = "陈设与箱子",   icon = "package" },
+    { key = "money",    name = "服务器与赚钱", icon = "coins" },
+    { key = "weapon",   name = "武器",         icon = "crosshair" },
+    { key = "nvg",      name = "夜视仪",       icon = "eye" },
+    { key = "vehicle",  name = "地面载具",     icon = "truck" },
+    { key = "heli",     name = "直升机",       icon = "plane" },
+    { key = "plane",    name = "固定翼飞机",   icon = "send" },
+}
+local massBuyCategory = function(name)
+    local n = tostring(name or "")
+    if MASS_BUY_WEAPON_NAMES[n] then return "weapon" end
+    if string.find(n, "NVG") then return "nvg" end
+    for _, k in ipairs({ "Crates", "Shelves", "VendingMachines", "Plants", "Beams", "Statue" }) do
+        if string.find(n, k) then return "decor" end
+    end
+    for _, k in ipairs({ "Fence", "Walls", "Barriers", "Windows" }) do
+        if string.find(n, k) then return "wall" end
+    end
+    for _, k in ipairs({ "Tower", "Armory" }) do
+        if string.find(n, k) then return "tower" end
+    end
+    for _, k in ipairs({ "Server", "Terminal" }) do
+        if string.find(n, k) then return "money" end
+    end
+    for _, k in ipairs({ "Garage", "Lobby", "GFOffice", "Briefing", "Foyer", "ShootingRange", "Pathwalk" }) do
+        if string.find(n, k) then return "building" end
+    end
+    return "other"
+end
+
+local function massBuyMoney()
+    local plr = game:GetService("Players").LocalPlayer
+    local ls = plr and plr:FindFirstChild("leaderstats")
+    local m = ls and ls:FindFirstChild("Money")
+    return m and tonumber(m.Value) or 0
+end
+
+-- 真实价格形如 $45,000；商店菜单不可见时读到的是 999 或 "Unlocked at Prestige 3"，必须判无效
+local function massBuyParseCost(text)
+    local s = tostring(text or "")
+    if not string.find(s, "%$") then return nil end
+    local digits = s:gsub("[^%d]", "")
+    local n = tonumber(digits)
+    if not n or n <= 0 then return nil end
+    return n
+end
+
+local function massBuyShop()
+    local plr = game:GetService("Players").LocalPlayer
+    local pg = plr and plr:FindFirstChild("PlayerGui")
+    return pg and pg:FindFirstChild("ShopGui")
+end
+-- 定位自己家 Tycoon：先用 AssociatedTycoon，再按 Params.OwnerId 回退（与游戏 isInOwnTycoon 同源）
+local function massBuyOwnTycoon()
+    local plr = game:GetService("Players").LocalPlayer
+    if not plr then return nil end
+    local at = plr:FindFirstChild("AssociatedTycoon")
+    local byName = at and workspace:FindFirstChild(tostring(at.Value))
+    if byName then return byName end
+    for i = 1, 20 do
+        local m = workspace:FindFirstChild("Tycoon" .. i)
+        if m then
+            local params = m:FindFirstChild("Params")
+            local owner = params and params:FindFirstChild("OwnerId")
+            if owner and tonumber(owner.Value) == plr.UserId then return m end
+        end
+    end
+    return nil
+end
+
+-- 扫描自己家全部 ButtonPart：价格在父级的 Cost 属性上；带 PassId（Robux）或 Stun 的跳过
+-- 参数是实例而非名字，所以 price 表里顺带存下这个 ButtonPart 供下单时直接用
+-- 不做全量 GetDescendants：Tycoon 后代上万，之前那个 6000 上限直接截断，导致一个都扫不到
+local function massBuyScanTycoon()
+    local out = {}
+    local model = massBuyOwnTycoon()
+    if not model then
+        massBuyState.tycoonError = "找不到自己家模型"
+        return out
+    end
+    massBuyState.tycoonError = nil
+    local folders = {}
+    for _, folderName in ipairs({ "BuyButtons", "PassButtons" }) do
+        local folder = model:FindFirstChild(folderName) or model:FindFirstChild(folderName, true)
+        if folder then folders[#folders + 1] = folder end
+    end
+    if #folders == 0 then
+        massBuyState.tycoonError = "找不到 BuyButtons / PassButtons"
+        return out
+    end
+    for _, folder in ipairs(folders) do
+        for _, entry in ipairs(folder:GetChildren()) do
+            local cost = entry:GetAttribute("Cost")
+            if cost ~= nil then
+                local passId = entry:GetAttribute("PassId")
+                -- Stun 属性实际值是 false 而不是 nil，用 == nil 会把全部条目挡掉
+                local stun = entry:GetAttribute("Stun")
+                if passId == nil and not stun then
+                    local buttonPart = entry:FindFirstChild("ButtonPart")
+                    if buttonPart and buttonPart:IsA("BasePart") then
+                        out["tycoon:" .. entry.Name] = {
+                            price = tonumber(cost) or 0,
+                            kind = "自己家",
+                            name = entry.Name,
+                            category = massBuyCategory(entry.Name),
+                            buttonPart = buttonPart,
+                        }
+                    end
+                end
+            end
+        end
+    end
+    return out
+end
+
+-- 逐项切 CurrentVehicle 读价格：一帧足够（实测 ATV→$45,000 / T-72→$850,000 / F4→$4,500,000 均正确）
+local function massBuyScanPrices()
+    local out = {}
+    massBuyState.invalidCount = 0
+    massBuyState.missingMenus = {}
+    local shop = massBuyShop()
+    if not shop then massBuyState.lastError = "找不到 ShopGui"; return out end
+    for _, group in ipairs(MASS_BUY_GROUPS) do
+        local menu = shop:FindFirstChild(group.menu)
+        if menu then
+            local cv = menu:FindFirstChild("CurrentVehicle")
+            local vi = menu:FindFirstChild("VehicleInfo")
+            local cost = vi and vi:FindFirstChild("Cost")
+            if cv and cost then
+                local saved = cv.Value
+                for _, name in ipairs(group.list) do
+                    cv.Value = name
+                    task.wait()
+                    local parsed = massBuyParseCost(cost.Text)
+                    if parsed then
+                        out[name] = { price = parsed, kind = group.kind }
+                    else
+                        -- 菜单未打开时读到占位符（999 / Unlocked at Prestige N），不参与总价
+                        massBuyState.invalidCount += 1
+                    end
+                end
+                cv.Value = saved
+            else
+                massBuyState.missingMenus[group.menu] = true
+            end
+        else
+            massBuyState.missingMenus[group.menu] = true
+        end
+    end
+    -- 合并自己家全部购买点（RequestPurchaseEvent 通道）
+    for key, item in pairs(massBuyScanTycoon()) do
+        out[key] = item
+    end
+    return out
+end
+
+local function massBuyRecount(prices)
+    local total, n = 0, 0
+    for _, item in pairs(prices or {}) do
+        total += item.price
+        n += 1
+    end
+    return total, n
+end
+
+local function massBuyStore(prices)
+    local total, n = massBuyRecount(prices)
+    massBuyState.prices = prices
+    massBuyState.total = total
+    massBuyState.items = n
+    massBuyState.scannedAt = os.clock()
+    -- 分类小计：每类还剩几项、合计多少
+    local totals = {}
+    for _, item in pairs(prices or {}) do
+        local key = item.category
+        if not key then
+            if item.kind == "地面载具" then key = "vehicle"
+            elseif item.kind == "直升机" then key = "heli"
+            elseif item.kind == "飞机" then key = "plane"
+            else key = "other" end
+        end
+        local entry = totals[key]
+        if not entry then entry = { count = 0, total = 0 }; totals[key] = entry end
+        entry.count += 1
+        entry.total += (tonumber(item.price) or 0)
+    end
+    massBuyState.catTotals = totals
+end
+
+local function massBuyRefresh()
+    if massBuyState.running then return end
+    massBuyState.running = true
+    task.spawn(function()
+        local ok, problem = pcall(function() massBuyStore(massBuyScanPrices()) end)
+        if not ok then massBuyState.lastError = tostring(problem) end
+        massBuyState.running = false
+    end)
+end
+
+local function massBuyStatus()
+    local money = massBuyMoney()
+    return {
+        money = money, total = massBuyState.total,
+        gap = math.max(0, massBuyState.total - money),
+        items = massBuyState.items, scanned = massBuyState.scannedAt > 0,
+        scanning = massBuyState.running, fired = massBuyState.fired,
+        failed = massBuyState.failed, lastError = massBuyState.lastError,
+        baseline = massBuyState.baseline,
+        invalidCount = massBuyState.invalidCount,
+        tycoonError = massBuyState.tycoonError,
+        missingMenus = massBuyState.missingMenus,
+        bought = massBuyState.bought or 0,
+        rounds = massBuyState.rounds or 0,
+        log = massBuyState.log or {},
+        previewOnly = massBuyState.previewOnly == true,
+        activeCategory = massBuyState.activeCategory,
+        catTotals = massBuyState.catTotals or {},
+    }
+end
+
+-- 下单：载具列表固定，一次性发完；自己家必须边扫边买
+-- 关键：游戏买掉一项会重建 BuyButtons 文件夹，先前缓存的 buttonPart 变成孤儿（.Parent == nil）
+-- 之前缓存整表再遍历，就是卡在「买一会就停」上
+local function massBuyRun()
+    if massBuyState.running then return end
+    massBuyState.running = true
+    massBuyState.lastError = nil
+    massBuyState.fired = 0
+    massBuyState.failed = 0
+    massBuyState.rounds = 0
+    task.spawn(function()
+        local ok, problem = pcall(function()
+            local rs = game:GetService("ReplicatedStorage")
+            -- 载具：名单固定，不受重建影响
+            for _, group in ipairs(MASS_BUY_GROUPS) do
+                local remote = rs:FindFirstChild(group.remote)
+                if remote and remote:IsA("RemoteEvent") then
+                    for _, name in ipairs(group.list) do
+                        local sent = pcall(function() remote:FireServer(name) end)
+                        if sent then massBuyState.fired += 1 else massBuyState.failed += 1 end
+                        task.wait(0.06)
+                    end
+                end
+            end
+            -- 自己家：每轮重新扫描，拿到最新的 buttonPart 再下单
+            -- 用资金是否减少判断这轮是否真的买到东西，买不到就收工
+            -- 先记下这轮开始时的可买项数，作为进度条基线；买光后剩余为 0，进度即 100%
+            local preScan = massBuyScanTycoon()
+            local preCount = 0
+            for _ in pairs(preScan) do preCount += 1 end
+            massBuyState.baseline = preCount
+            local purchaseRemote = rs:FindFirstChild("RequestPurchaseEvent")
+            if purchaseRemote and purchaseRemote:IsA("RemoteEvent") then
+                for round = 1, 10 do
+                    massBuyState.rounds = round
+                    local before = massBuyMoney()
+                    local items = massBuyScanTycoon()
+                    local sentCount = 0
+                    for _, item in pairs(items) do
+                        if item.buttonPart and item.buttonPart.Parent then
+                            pcall(function() purchaseRemote:FireServer(item.buttonPart) end)
+                            massBuyState.fired += 1
+                            sentCount += 1
+                            task.wait(0.12)
+                        end
+                    end
+                    task.wait(0.4)   -- 等服务端结算，再判断资金变化
+                    local after = massBuyMoney()
+                    if sentCount == 0 or after >= before then break end
+                end
+            end
+            -- 收尾刷新统计
+            massBuyStore(massBuyScanPrices())
+        end)
+        if not ok then massBuyState.lastError = tostring(problem) end
+        massBuyState.running = false
+    end)
+end
+
+-- 按分类下单：category 为 nil 表示全部；策略项全部在此生效
+local MASS_BUY_VEHICLE_CAT = { GroundVehiclesMenu = "vehicle", HelicoptersMenu = "heli", PlanesMenu = "plane" }
+local function massBuyRunCategory(category)
+    if massBuyState.running then return end
+    massBuyState.running = true
+    massBuyState.lastError = nil
+    massBuyState.fired = 0
+    massBuyState.failed = 0
+    massBuyState.rounds = 0
+    massBuyState.bought = 0
+    massBuyState.log = {}
+    massBuyState.activeCategory = category
+    task.spawn(function()
+        local ok, problem = pcall(function()
+            local rs = game:GetService("ReplicatedStorage")
+            local maxUnit = tonumber(massBuyState.maxUnitPrice) or 0
+            local maxBudget = tonumber(massBuyState.maxBudget) or 0
+            local reserveRatio = tonumber(massBuyState.reserveRatio) or 0
+            local sortMode = massBuyState.sortMode
+            local preview = massBuyState.previewOnly == true
+
+            -- 1) 载具三通道：名单固定，不受 BuyButtons 重建影响
+            local wantVehicle = category == nil or category == "vehicle" or category == "heli" or category == "plane"
+            if wantVehicle then
+                for _, group in ipairs(MASS_BUY_GROUPS) do
+                    local gcat = MASS_BUY_VEHICLE_CAT[group.menu]
+                    if category == nil or category == gcat then
+                        local remote = rs:FindFirstChild(group.remote)
+                        if remote and remote:IsA("RemoteEvent") then
+                            for _, name in ipairs(group.list) do
+                                if preview then
+                                    massBuyState.log[#massBuyState.log + 1] = "预览 " .. name
+                                else
+                                    local sent = pcall(function() remote:FireServer(name) end)
+                                    if sent then massBuyState.fired += 1 else massBuyState.failed += 1 end
+                                end
+                                task.wait(0.06)
+                            end
+                        end
+                    end
+                end
+            end
+
+            -- 2) 自己家购买点：每轮重新扫描，按分类 + 策略筛选后下单
+            local isVehicleCat = category == "vehicle" or category == "heli" or category == "plane"
+            local purchaseRemote = rs:FindFirstChild("RequestPurchaseEvent")
+            if not isVehicleCat and purchaseRemote and purchaseRemote:IsA("RemoteEvent") then
+                local function collect()
+                    local list = {}
+                    for _, item in pairs(massBuyScanTycoon()) do
+                        if (category == nil or item.category == category)
+                            and item.buttonPart and item.buttonPart.Parent then
+                            list[#list + 1] = item
+                        end
+                    end
+                    if maxUnit > 0 then
+                        local kept = {}
+                        for _, item in ipairs(list) do
+                            if (tonumber(item.price) or 0) <= maxUnit then kept[#kept + 1] = item end
+                        end
+                        list = kept
+                    end
+                    if sortMode == "便宜优先" then
+                        table.sort(list, function(a, b) return (tonumber(a.price) or 0) < (tonumber(b.price) or 0) end)
+                    elseif sortMode == "贵优先" then
+                        table.sort(list, function(a, b) return (tonumber(a.price) or 0) > (tonumber(b.price) or 0) end)
+                    end
+                    return list
+                end
+
+                local firstList = collect()
+                if category == nil then massBuyState.baseline = #firstList end
+                for round = 1, 10 do
+                    massBuyState.rounds = round
+                    local before = massBuyMoney()
+                    local list = (round == 1) and firstList or collect()
+                    local sentCount, spent = 0, 0
+                    for _, item in ipairs(list) do
+                        local price = tonumber(item.price) or 0
+                        local cash = massBuyMoney()
+                        if maxBudget > 0 and spent + price > maxBudget then break end
+                        if reserveRatio > 0 and cash - price < cash * reserveRatio then break end
+                        if preview then
+                            massBuyState.log[#massBuyState.log + 1] = "预览 " .. tostring(item.name) .. " $" .. tostring(price)
+                        else
+                            pcall(function() purchaseRemote:FireServer(item.buttonPart) end)
+                            massBuyState.fired += 1
+                            massBuyState.bought += 1
+                            massBuyState.log[#massBuyState.log + 1] = tostring(item.name) .. " $" .. tostring(price)
+                        end
+                        spent += price
+                        sentCount += 1
+                        while #massBuyState.log > 8 do table.remove(massBuyState.log, 1) end
+                        task.wait(0.12)
+                    end
+                    if preview then break end
+                    task.wait(0.4)
+                    local after = massBuyMoney()
+                    if sentCount == 0 or after >= before then break end
+                end
+            end
+
+            massBuyStore(massBuyScanPrices())
+        end)
+        if not ok then massBuyState.lastError = tostring(problem) end
+        massBuyState.running = false
+    end)
+end
+
+local function landMobilityStatus()
+    local model = localVehicle()
+    local tunable = isTunableLand(model)
+    local out = { enabled = settings.LandMobilityBoost == true,
+        multiplier = tonumber(settings.LandMobilityMultiplier) or 1.6,
+        tuned = landMobilityState.tuned, errors = landMobilityState.errors,
+        lastError = landMobilityState.lastError,
+        active = tunable and settings.LandMobilityBoost == true,
+        model = tunable and model.Name or nil }
+    if tunable then
+        out.values = {}
+        local params = model:FindFirstChild("Params")
+        for _, key in ipairs(landMobilityKeys) do
+            local value = params and params:FindFirstChild(key)
+            out.values[key] = value and value.Value or nil
+        end
+    end
+    return out
+end
+task.spawn(function()
+    while running ~= false do
+        task.wait(2)
+        pcall(applyLandMobility)
+    end
+end)
+
+table.insert(disposers, function() pcall(applyHeliMobility, true) end)
+table.insert(disposers, function() pcall(applyLandMobility, true) end)
+local function heliMobilityStatus()
+    local model = localVehicle()
+    local tunable = isTunableHeli(model)
+    local out: any = {enabled = settings.HeliMobilityBoost == true,
+        multiplier = tonumber(settings.HeliMobilityMultiplier) or 1,
+        tuned = heliMobilityState.tuned, errors = heliMobilityState.errors,
+        lastError = heliMobilityState.lastError, active = tunable and settings.HeliMobilityBoost == true,
+        model = tunable and model.Name or nil}
+    if tunable then
+        out.attrs = {}
+        for _, key in ipairs(heliMobilityAttrKeys) do out.attrs[key] = model:GetAttribute(key) end
+        out.limits = {}
+        local params = model:FindFirstChild("Params")
+        if params then for _, key in ipairs(heliMobilityLimitKeys) do
+            local value = params:FindFirstChild(key)
+            out.limits[key] = value and value.Value or nil
+        end end
+    end
+    return out
+end
+local function rpgEquipped()
+    local character = localPlayer.Character
+    local tool = character and character:FindFirstChild("RPG-7")
+    return tool ~= nil and tool:IsA("Tool")
+end
+local function vehicleInfo(seat)
+    if not (seat:IsA("VehicleSeat") or seat:IsA("Seat")) or not seat:IsDescendantOf(workspace) then return nil end
+    local model = seat:FindFirstAncestorOfClass("Model")
+    local params = model and model:FindFirstChild("Params")
+    local health: any = params and params:FindFirstChild("VehicleHealth")
+    if not model or not health or not (health:IsA("NumberValue") or health:IsA("IntValue")) or health.Value<=0 then return nil end
+    -- PrimaryPart 可能就是座位本身（实测 Tycoon1 的 Tank 就是这样），
+    -- 座位在车体内部，WorldToViewportPoint 算出的像素位置会偏，clearPath 的射线也穿进车体。
+    -- 这里退一步取体积最大的车身部件当投影基准。
+    -- PrimaryPart 可能就是座位本身（实测 Tycoon1 的 Tank 就是这样），
+    -- 座位在车体内部，WorldToViewportPoint 和 clearPath 都会偏。
+    -- 不能用「体积最大的部件」：坦克最大件常在车尾（发动机舱、车体后段），
+    -- 那样投影点和弹道解算都会落到载具后方。取最靠近包围盒中心的部件才对齐车身。
+    local root = model.PrimaryPart
+    if not root or root:IsA("Seat") or root:IsA("VehicleSeat") then
+        local okB, boundsCFrame = pcall(model.GetBoundingBox, model)
+        local center = okB and boundsCFrame and boundsCFrame.Position or nil
+        local best, bestDist = nil, math.huge
+        for _, part in model:GetDescendants() do
+            if part:IsA("BasePart") and not part:IsA("Seat") and not part:IsA("VehicleSeat") then
+                local d = center and (part.Position - center).Magnitude or 0
+                if d < bestDist then best, bestDist = part, d end
+            end
+        end
+        root = best or model.PrimaryPart or seat
+    end
+    return model,root,health
+end
+local function removeVehicle(model)
+    local record = vehicles[model]
+    if not record then return end
+    vehicles[model] = nil
+    for _, object in record.objects do
+        pcall(function() object:Remove() end)
+        if drawings[object] then drawings[object]=nil; drawingCount-=1 end
+    end
+    record.highlight:Destroy()
+    if rpg.target==record then rpg.target=nil end
+    if aviation.target==record then aviation.target=nil end
+end
+table.insert(disposers,function() for model in vehicles do removeVehicle(model) end end)
+local function refreshVehicles()
+    local seen = {}
+    for _, seat in game:GetService("CollectionService"):GetTagged("HeatseekSeat") do
+        local model,root,health = vehicleInfo(seat)
+        if not model or seen[model] then continue end
+        seen[model] = true
+        local record = vehicles[model]
+        if not record then
+            record = {model=model,root=root,vehicleHealth=health,objects={},boundsTime=0}
+            local function item(kind,properties)
+                local object = draw(kind,properties)
+                table.insert(record.objects,object)
+                return object
+            end
+            if drawingScale.orderReversed() then
+                record.box = item("Square",{Filled=false,Thickness=1.5,Transparency=1})
+                record.border = item("Square",{Filled=false,Thickness=3.5,Color=Color3.new(0,0,0),Transparency=0.85})
+            else
+                record.border = item("Square",{Filled=false,Thickness=3.5,Color=Color3.new(0,0,0),Transparency=0.85})
+                record.box = item("Square",{Filled=false,Thickness=1.5,Transparency=1})
+            end
+            record.name = item("Text",{Size=14,Font=2,Center=true,Outline=true,OutlineColor=Color3.new(0,0,0)})
+            record.info = item("Text",{Size=12,Font=2,Center=true,Outline=true,OutlineColor=Color3.new(0,0,0)})
+            record.arrow = {
+                item("Line",{Thickness=2.5,Transparency=1}),
+                item("Line",{Thickness=2.5,Transparency=1}),
+                item("Line",{Thickness=2.5,Transparency=1}),
+            }
+            local highlight = Instance.new("Highlight")
+            highlight.Name = "AsterWarfareVehicle"
+            highlight.Adornee = model
+            highlight.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+            highlight.FillTransparency,highlight.OutlineTransparency = 0.94,0.15
+            highlight.Enabled,highlight.Parent = false,model
+            record.highlight = highlight
+            vehicles[model] = record
+        end
+        if record.root ~= root then record.boundsTime=0 end
+        record.root,record.vehicleHealth,record.seat = root,health,seat
+        record.player = seat.Occupant and Players:GetPlayerFromCharacter(seat.Occupant.Parent) or nil
+    end
+    for model,record in vehicles do
+        if not seen[model] or not record.root.Parent or record.vehicleHealth.Value<=0 then removeVehicle(model) end
+    end
+end
+local function vehicleCandidates(origin,maxDistance,fov,teamCheck,center)
+    local camera = workspace.CurrentCamera
+    if not camera then return {} end
+    if not center then center = silentAimCenter(camera) end
+    -- 空载具过滤：没人坐的停在基地/停机坪上，血满且位置固定，会白占锁定名额。
+    -- 但 record.seat 可能引用失效（载具重生、座位改名），那样即使车里有人也会被误判为空，
+    -- 所以座位引用为空时再直接扫一遍 VehicleSeat，仍无人才算空。
+    -- LockEmptyVehicles 打开后完全不过滤，用于专门打停放载具。
+    local skipEmpty = settings.NoEmptyVehicles ~= false and settings.LockEmptyVehicles ~= true
+    local own,result = localVehicle(),{}
+    for model,record in vehicles do
+        if not model.Parent or not record.root.Parent or record.vehicleHealth.Value<=0 or model==own then continue end
+        if skipEmpty then
+            local occupied = record.player ~= nil or (record.seat ~= nil and record.seat.Occupant ~= nil)
+            if not occupied then
+                local required = model:FindFirstChild("Required")
+                if required then
+                    for _, child in required:GetChildren() do
+                        if child:IsA("VehicleSeat") and child.Occupant ~= nil then occupied = true; break end
+                    end
+                end
+            end
+            if not occupied then
+                for _, child in model:GetChildren() do
+                    if child:IsA("VehicleSeat") and child.Occupant ~= nil then occupied = true; break end
+                end
+            end
+            if not occupied then continue end
+        end
+        if record.player==localPlayer or (record.player and teamCheck and sameSquad(record.player)) then continue end
+        local point,onScreen = camera:WorldToViewportPoint(record.root.Position)
+        local pixels = (Vector2.new(point.X,point.Y)-center).Magnitude
+        if onScreen and point.Z>0 and pixels<=fov and (record.root.Position-origin).Magnitude<=maxDistance then
+            table.insert(result,{record=record,part=record.root,pixels=pixels})
+        end
+    end
+    return result
+end
+local function chooseRPGTarget(origin,maxDistance)
+    local camera = workspace.CurrentCamera
+    if not camera then return nil end
+    local center = silentAimCenter(camera)
+    local maxDistance = math.min(settings.RPGMaxDistance,maxDistance)
+    local candidates = vehicleCandidates(origin,maxDistance,settings.RPGFOV,settings.RPGTeamCheck,center)
+    -- RPG 也能锁人物：与载具进同一张候选表，优先准星最近的目标。
+    for _, record in records do
+        if allowed(record) and not record.model:FindFirstChildOfClass("ForceField") then
+            local eligible = true
+            if record.player then
+                eligible = record.player ~= localPlayer
+                    and (not settings.RPGTeamCheck or not sameSquad(record.player))
+            else
+                eligible = settings.NPCs == true
+            end
+            if eligible then
+                local part = aimPart(record)
+                if part and part.Parent then
+                    local distance = (part.Position - origin).Magnitude
+                    if distance <= maxDistance then
+                        local point,onScreen = camera:WorldToViewportPoint(part.Position)
+                        local pixels = (Vector2.new(point.X,point.Y)-center).Magnitude
+                        if onScreen and point.Z>0 and pixels<=settings.RPGFOV then
+                            table.insert(candidates,{record=record,part=part,pixels=pixels})
+                        end
+                    end
+                end
+            end
+        end
+    end
+    table.sort(candidates,function(a,b) return a.pixels<b.pixels end)
+    for _, candidate in candidates do
+        if not settings.RPGVisibleOnly or clearPath(origin,candidate.part.Position,candidate.record,localVehicle()) then
+            return candidate.record,candidate.part
+        end
+    end
+    return nil
+end
+planRPGShot = function(up,ads)
+    rpg.seen += 1
+    local config,tool,character = up[3],up[4],up[6]
+    if not running or not settings.RPGAim or character~=localPlayer.Character then rpg.reason="disabled"; return nil end
+    if config.Type~="Launcher" or config.CustomShellType~="Explosive" then rpg.reason="RPG configuration changed"; return nil end
+    local camera = workspace.CurrentCamera
+    local handle = up[2] and up[2]:FindFirstChild("Handle")
+    local muzzle = handle and handle:FindFirstChild("Muzzle")
+    if not camera or (not ads and not muzzle) then rpg.reason="waiting for weapon muzzle"; return nil end
+    local origin = ads and camera.CFrame.Position or muzzle.WorldCFrame.Position
+    local record,part = chooseRPGTarget(origin,config.ShellMaxDist or 7000)
+    rpg.target = record
+    if not record then rpg.reason="No target inside RPG FOV"; return nil end
+    local speed = config.MuzzleVelocity or 400
+    local velocity = not settings.RPGInstant and settings.RPGPrediction and record.root.AssemblyLinearVelocity or Vector3.zero
+    local direction,flight
+    if settings.RPGInstant then
+        local relative=part.Position-origin
+        if relative.Magnitude<0.001 then return nil end
+        direction,flight=relative.Unit,0
+    else
+        direction,flight=intercept(origin,part.Position,velocity,speed,baseAcceleration,math.min(15,(config.ShellMaxDist or 7000)/speed))
+    end
+    if not direction then rpg.reason="No ballistic solution"; return nil end
+    local data = {
+        weaponName=tool.Name,bulletID=localPlayer.Name..localPlayer.UserId..tick()..math.random(111,999)..math.random(111,999),
+        maxPenetrationCount=config.maxPenetrationCount or 3,currentPenetrationCount=0,
+        penetrationMultiplier=config.penetrationMultiplier or 0.8,shellType=config.CustomShellType,
+        shellName=config.CustomShellName,localShellName=config.CustomShellName,
+        shellSpeed=speed,shellMaxDist=config.ShellMaxDist or 7000,filterDescendants={character,up[7]},origin=origin,
+    }
+    rpg.reason = "RPG aim ready"
+    rpg.lastShot = {target=record.model.Name,kind=record.vehicleHealth and "Vehicle" or "Character",speed=speed,flight=flight,velocity=velocity,
+        origin=origin,position=part.Position,direction=direction,instant=settings.RPGInstant,shellType=data.shellType}
+    return {origin=origin,direction=direction,data=data,shoot=up[16],serializer=up[18],events=up[19],instant=settings.RPGInstant,explosive=true,rpg=true}
+end
+-- 威胁告警与可开火提示。
+-- 空中载具（固定翼/直升机）的 Networking 下有 RocketEvent，服务端会推 "Locking" / "IncomingProjectile"。
+-- 陆地载具的 Networking 是空的（实测 12 种里 11 种没有任何 Remote），只能靠扫描朝向自己的敌人。
+-- 两条来源汇到同一套绘制：屏幕文字 + 来源方框。
+local threatAlert: any = {kind = nil, expireAt = 0, source = nil, sourceRoot = nil,
+    sourceName = nil, hits = 0, lastScan = 0, viaEvent = 0, viaScan = 0}
+local threatWatch: any = {model = nil, conn = nil}
+
+local function alertSelfModel()
+    local model = localVehicle()
+    if model then return model end
+    return aviation.plane
+end
+
+-- 候选目标的朝向：坦克优先炮塔（Required.Dome.FollowPart），其余用 PrimaryPart。
+local function candidateAimDirection(model)
+    local required = model:FindFirstChild("Required")
+    if required then
+        for _, name in ipairs({ "Dome", "CoaxDome", "Turret" }) do
+            local dome = required:FindFirstChild(name)
+            local follow = dome and dome:FindFirstChild("FollowPart")
+            if follow and follow:IsA("BasePart") then return follow.CFrame.LookVector end
+        end
+    end
+    local primary = model.PrimaryPart
+    if primary then return primary.CFrame.LookVector end
+    return model:GetPivot().LookVector
+end
+
+local function scanThreatSource(selfModel)
+    local selfPart = selfModel.PrimaryPart
+    if not selfPart then return nil end
+    local origin = selfPart.Position
+    local limit = math.max(200, tonumber(settings.ThreatMaxDistance) or 8000)
+    local cone = math.clamp(tonumber(settings.ThreatConeDot) or 0.86, 0.3, 0.999)
+    local best, bestRoot, bestName, bestScore = nil, nil, nil, 0
+    local function consider(model, root)
+        if not model or model == selfModel or not model.Parent then return end
+        if not root or not root.Parent then return end
+        local delta = origin - root.Position
+        local distance = delta.Magnitude
+        if distance < 1 or distance > limit then return end
+        local look = candidateAimDirection(model)
+        if not look or look.Magnitude < 0.001 then return end
+        local dot = look.Unit:Dot(delta.Unit)
+        if dot < cone then return end
+        local score = dot * (1 - 0.5 * distance / limit)
+        if score > bestScore then
+            best, bestRoot, bestName, bestScore = model, root, model.Name, score
+        end
+    end
+    for model, record in vehicles do
+        if record.vehicleHealth and record.vehicleHealth.Value > 0 then consider(model, record.root) end
+    end
+    for model, record in records do
+        if record.humanoid and record.humanoid.Health > 0 and model ~= localPlayer.Character then
+            consider(model, record.root)
+        end
+    end
+    -- 导弹已经在飞时直接从弹体找：朝自己飞来、速度够大的投射物。
+    if not best and threatAlert.kind == "IncomingProjectile" then
+        local shells = workspace:FindFirstChild("CosmeticShellsFolder")
+        if shells then
+            local nearest, nearestDist = nil, math.huge
+            for _, part in shells:GetDescendants() do
+                if part:IsA("BasePart") then
+                    local velocity = part.AssemblyLinearVelocity
+                    if velocity.Magnitude > 30 then
+                        local toSelf = origin - part.Position
+                        local distance = toSelf.Magnitude
+                        if distance > 1 and distance < limit and velocity.Unit:Dot(toSelf.Unit) > 0.95
+                            and distance < nearestDist then
+                            nearest, nearestDist = part, distance
+                        end
+                    end
+                end
+            end
+            if nearest then return nearest, nearest, "来袭导弹" end
+        end
+    end
+    return best, bestRoot, bestName
+end
+
+-- 只认当前载具的 RocketEvent：上车、下车、换车都会重连一次。
+local function refreshThreatWatcher()
+    local model = localVehicle()
+    if threatWatch.model == model and threatWatch.conn then return end
+    if threatWatch.conn then pcall(function() threatWatch.conn:Disconnect() end) end
+    threatWatch.conn, threatWatch.remote, threatWatch.model = nil, nil, model
+    if not model then return end
+    local networking = model:FindFirstChild("Networking")
+    local remote = networking and networking:FindFirstChild("RocketEvent")
+    if not remote or not remote:IsA("RemoteEvent") then return end
+    threatWatch.remote = remote
+    threatWatch.conn = remote.OnClientEvent:Connect(function(kind, attacker, extra)
+        if kind ~= "IncomingProjectile" and kind ~= "Locking" then return end
+        threatAlert.kind = kind
+        threatAlert.expireAt = os.clock() + (kind == "IncomingProjectile" and 4 or 3)
+        threatAlert.hits += 1
+        threatAlert.viaEvent += 1
+        -- 事件若附带攻击者实例，直接拿来定位，比扫描准得多。
+        local candidate = nil
+        if typeof(attacker) == "Instance" then candidate = attacker
+        elseif typeof(extra) == "Instance" then candidate = extra end
+        if candidate then
+            local part = nil
+            if candidate:IsA("BasePart") then part = candidate
+            elseif candidate:IsA("Model") then part = candidate.PrimaryPart end
+            if not part then part = candidate:FindFirstChildWhichIsA("BasePart", true) end
+            local owner = candidate:IsA("Model") and candidate or candidate:FindFirstAncestorOfClass("Model")
+            if part and part.Parent then
+                threatAlert.source = owner or part
+                threatAlert.sourceRoot = part
+                threatAlert.sourceName = owner and owner.Name or part.Name
+            end
+        end
+    end)
+end
+
+local function renderVehicles(camera,overlays)
+    -- 原来只在固定翼与直升机的座位里生效，陆地载具（坦克/装甲车）坐进去看不到任何框。
+    local active = settings.ESP and ((settings.VehicleESPInMig and migSeated())
+        or (heliSeated() and settings.HeliSilent)
+        or (groundSeated() and settings.LandSilent)
+        or (rpgEquipped() and settings.RPGAim))
+    stats.vehicleESPActive,stats.vehicleVisible = active,0
+    if not active or not overlays then
+        if stats.vehicleOverlaysShown then
+            for _, record in vehicles do
+                for _, object in record.objects do object.Visible = false end
+                record.highlight.Enabled = false
+            end
+            stats.vehicleOverlaysShown = false
+        end
+        return
+    end
+    stats.vehicleOverlaysShown = true
+    local own = localVehicle()
+    local view,center = camera.ViewportSize,camera.ViewportSize/2
+    for model,record in vehicles do
+        for _, object in record.objects do object.Visible=false end
+        record.highlight.Enabled=false
+        if not active or not overlays or model==own or not model.Parent or not record.root.Parent or record.vehicleHealth.Value<=0 then continue end
+        local distance = (record.root.Position-camera.CFrame.Position).Magnitude
+        if distance>settings.VehicleMaxDistance then continue end
+        local color = (record==rpg.target or record==aviation.target or record==heliAim.target) and settings.TargetColor or settings.VehicleColor
+        local point,onScreen = camera:WorldToViewportPoint(record.root.Position)
+        if onScreen and point.Z>0 then
+            stats.vehicleVisible += 1
+            record.highlight.Enabled = settings.VehicleChams
+            record.highlight.FillColor,record.highlight.OutlineColor = color,color
+            if os.clock()-record.boundsTime>2 then
+                local ok,bounds,size = pcall(model.GetBoundingBox,model)
+                if ok then record.boundsOffset=record.root.CFrame:ToObjectSpace(bounds); record.boundsSize=size end
+                record.boundsTime=os.clock()
+            end
+            local x,y,width,height = point.X-20,point.Y-15,40,30
+            if record.boundsOffset and record.boundsSize then
+                local bounds = record.root.CFrame*record.boundsOffset
+                local half = record.boundsSize/2
+                local minX,minY,maxX,maxY = math.huge,math.huge,-math.huge,-math.huge
+                local valid=true
+                for _, sx in {-1,1} do for _, sy in {-1,1} do for _, sz in {-1,1} do
+                    local projected = camera:WorldToViewportPoint(bounds:PointToWorldSpace(Vector3.new(half.X*sx,half.Y*sy,half.Z*sz)))
+                    if projected.Z<=0 then valid=false end
+                    minX,minY,maxX,maxY = math.min(minX,projected.X),math.min(minY,projected.Y),math.max(maxX,projected.X),math.max(maxY,projected.Y)
+                end end end
+                if valid and maxX-minX<view.X*3 and maxY-minY<view.Y*3 then x,y,width,height=minX,minY,maxX-minX,maxY-minY end
+            end
+            if settings.VehicleBoxes then
+                record.border.Position,record.box.Position = Vector2.new(x,y),Vector2.new(x,y)
+                record.border.Size,record.box.Size = Vector2.new(width,height),Vector2.new(width,height)
+                record.box.Color = color
+                record.border.Visible,record.box.Visible=true,true
+            end
+            if settings.VehicleNames then
+                record.name.Text,record.name.Color=model.Name,color
+                record.name.Position,record.name.Visible=Vector2.new(x+width/2,math.max(2,y-18)),true
+            end
+            local details={}
+            if settings.VehicleHealth then table.insert(details,string.format("%d HP",math.floor(record.vehicleHealth.Value+0.5))) end
+            if settings.VehicleDistance then table.insert(details,string.format("%d studs",math.floor(distance))) end
+            if #details>0 then
+                record.info.Text,record.info.Color=table.concat(details,"  |  "),Color3.fromRGB(225,232,241)
+                record.info.Position,record.info.Visible=Vector2.new(x+width/2,y+height+3),true
+            end
+        elseif settings.VehicleArrows then
+            local relative = camera.CFrame:PointToObjectSpace(record.root.Position)
+            local direction = Vector2.new(relative.X,-relative.Y)
+            if direction.Magnitude<0.001 then direction=Vector2.new(0,1) end
+            direction=direction.Unit
+            local edge = center+direction*math.min((view.X/2-30)/math.max(math.abs(direction.X),0.001),(view.Y/2-40)/math.max(math.abs(direction.Y),0.001))
+            local side=Vector2.new(-direction.Y,direction.X)
+            local arrowA,arrowB,arrowC=edge+direction*10,edge-direction*7+side*6,edge-direction*7-side*6
+            local arrow=record.arrow
+            arrow[1].From,arrow[1].To,arrow[1].Color,arrow[1].Visible=arrowA,arrowB,color,true
+            arrow[2].From,arrow[2].To,arrow[2].Color,arrow[2].Visible=arrowB,arrowC,color,true
+            arrow[3].From,arrow[3].To,arrow[3].Color,arrow[3].Visible=arrowC,arrowA,color,true
+        end
+    end
+end
+local function vehicleStatus()
+    local count=0
+    for _ in vehicles do count+=1 end
+    return {tracked=count,migSeated=migSeated(),espActive=stats.vehicleESPActive==true,visible=stats.vehicleVisible or 0,
+        rpgEquipped=rpgEquipped(),rpgEnabled=settings.RPGAim,rpgSeen=rpg.seen,rpgAssisted=rpg.assisted,
+        rpgTarget=rpg.target and rpg.target.model.Name,rpgReason=rpg.reason,instantBullets=settings.InstantBullets,rpgInstant=settings.RPGInstant}
+end
+local function rocketWeapon()
+    local plane, module = aviation.plane, aviation.module
+    if not plane or not module or module.Plane ~= plane then return nil end
+    -- The HUD can say NONE while S-8 is selected. Read the live firing callback.
+    local loop = aviation.fireLoop
+    if not loop then return nil end
+    local up: any = debug.getupvalues(loop)
+    local hasPlane, hasPlayer = false, false
+    for _, value in ipairs(up) do
+        if value == plane then hasPlane = true elseif value == localPlayer then hasPlayer = true end
+    end
+    if not hasPlane or not hasPlayer then return nil end
+    local config: any = up[2]
+    -- 不再只认 S-8：任何带弹道参数的火箭弹、炸弹挂载都接管。
+    if type(config) == "table" and not config.SpecialType
+        and (tonumber(config.MuzzleVelocity) or tonumber(config.ShellMaxDist)) then return config end
+    return nil
+end
+local function findPlaneFireLoop(plane)
+    for _, connection in getconnections(RunService.Heartbeat) do
+        local callback: any = connection.Function
+        if type(callback) ~= "function" or getfenv(callback).script ~= aviation.weaponScript then continue end
+        local up: any = debug.getupvalues(callback)
+        local hasPlane, hasPlayer, hasHook = false, false, false
+        for _, value in ipairs(up) do
+            if value == plane then hasPlane = true elseif value == localPlayer then hasPlayer = true elseif value == aviation.hook then hasHook = true end
+        end
+        if hasPlane and hasPlayer and hasHook then return callback end
+    end
+    return nil
+end
+local function rocketOrigin(plane, config)
+    local hardpoints = plane:FindFirstChild("Hardpoints")
+    local point = hardpoints and config.HardpointData and hardpoints:FindFirstChild(config.HardpointData.Name)
+    -- This game's Mig-23 uses a BasePart named Hardpoints.Heatseekers.
+    if point and point:IsA("BasePart") then return point.Position end
+    return nil
+end
+local function chooseRocketTarget(origin, maxDistance)
+    local camera = workspace.CurrentCamera
+    if not camera then return nil end
+    local center, candidates = silentAimCenter(camera), {}
+    for _, record in records do
+        local eligible = record.model.Parent and record.root.Parent and record.humanoid.Health > 0
+            and record.model ~= localPlayer.Character and not record.model:FindFirstChildOfClass("ForceField")
+        if record.player then
+            eligible = eligible and settings.RocketPlayers and record.player ~= localPlayer
+                and (not settings.RocketTeamCheck or not sameSquad(record.player))
+        else eligible = eligible and settings.RocketNPCs end
+        if eligible then
+            local part = record.model:FindFirstChild("UpperTorso") or record.model:FindFirstChild("Torso") or record.root
+            local point, onScreen = camera:WorldToViewportPoint(part.Position)
+            local pixels = (Vector2.new(point.X, point.Y) - center).Magnitude
+            local distance = (part.Position - origin).Magnitude
+            if onScreen and point.Z > 0 and pixels <= settings.RocketFOV
+                and distance <= math.min(settings.RocketMaxDistance, maxDistance) then
+                table.insert(candidates, {record = record, part = part, pixels = pixels})
+            end
+        end
+    end
+    if settings.RocketVehicles then
+        for _, candidate in vehicleCandidates(origin,math.min(settings.RocketMaxDistance,maxDistance),settings.RocketFOV,settings.RocketTeamCheck,center) do table.insert(candidates,candidate) end
+    end
+    table.sort(candidates, function(a,b) return a.pixels < b.pixels end)
+    for _, candidate in candidates do
+        if not settings.RocketVisibleOnly or clearPath(origin, candidate.part.Position, candidate.record, aviation.plane) then
+            return candidate.record, candidate.part
+        end
+    end
+    return nil
+end
+local function rocketPoint(plane)
+    if not settings.RocketSilent or plane ~= aviation.plane then aviation.reason = "disabled / not piloting"; return nil end
+    local config = rocketWeapon()
+    if not config then aviation.reason = "select S-8 Rockets"; return nil end
+    local origin = rocketOrigin(plane, config)
+    if not origin then aviation.reason = "missing rocket muzzle"; return nil end
+    local record, part = chooseRocketTarget(origin, config.ShellMaxDist or 7000)
+    aviation.target = record
+    if not record then aviation.reason = "no eligible target in rocket FOV"; return nil end
+    local speed = config.MuzzleVelocity or 600
+    local acceleration = config.ShellGravity or baseAcceleration
+    local velocity = settings.RocketPrediction and record.root.AssemblyLinearVelocity or Vector3.zero
+    local direction, flight = intercept(origin, part.Position, velocity, speed, acceleration,
+        math.min(15, (config.ShellMaxDist or 7000) / speed))
+    if not direction then aviation.reason = "no ballistic solution"; return nil end
+    aviation.reason = "aim ready"
+    aviation.lastShot = {target=record.model.Name,kind=record.vehicleHealth and "Vehicle" or "Character",
+        weapon=config.Name,origin=origin,position=part.Position,velocity=velocity,speed=speed,
+        flight=flight,direction=direction,distance=(part.Position-origin).Magnitude}
+    return origin + direction * speed * flight
+end
+-- 空中与地面用两套独立参数：HeliFOV 300px / 5000 格是给空中狗斗调的，
+-- 坦克交火距离更近，混用会锁到视野外的远处目标。
+local function vehicleAimConfig()
+    if groundSeated() then
+        return {silent = settings.LandSilent, fov = settings.LandFOV,
+            maxDistance = settings.LandMaxDistance, visibleOnly = settings.LandVisibleOnly,
+            vehicles = settings.LandVehicles, players = settings.LandPlayers,
+            npcs = settings.LandNPCs, prediction = settings.LandPrediction, land = true}
+    end
+    return {silent = settings.HeliSilent, fov = settings.HeliFOV,
+        maxDistance = settings.HeliMaxDistance, visibleOnly = settings.HeliVisibleOnly,
+        vehicles = settings.HeliVehicles, players = settings.HeliPlayers,
+        npcs = settings.HeliNPCs, prediction = settings.HeliPrediction, land = false}
+end
+local function heliRecordAllowed(record, cfg)
+    cfg = cfg or vehicleAimConfig()
+    if not record.model.Parent or not record.root.Parent or record.humanoid.Health <= 0
+        or record.model:FindFirstChildOfClass("ForceField") then return false end
+    if record.player then
+        if not cfg.players or record.player == localPlayer then return false end
+        if settings.RocketTeamCheck and sameSquad(record.player) then return false end
+    elseif not cfg.npcs then return false end
+    return true
+end
+local function chooseHeliTarget(origin, maxDistance)
+    local camera = workspace.CurrentCamera
+    if not camera then return nil end
+    local cfg = vehicleAimConfig()
+    local center, candidates = silentAimCenter(camera), {}
+    local distanceLimit = math.min(cfg.maxDistance, maxDistance or cfg.maxDistance)
+    for _, record in records do
+        if heliRecordAllowed(record, cfg) then
+            local part = aimPart(record)
+            local distance = (part.Position - origin).Magnitude
+            if distance > 0.01 and distance <= distanceLimit then
+                local point, onScreen = camera:WorldToViewportPoint(part.Position)
+                local pixels = (Vector2.new(point.X, point.Y) - center).Magnitude
+                if onScreen and point.Z > 0 and pixels <= cfg.fov then
+                    table.insert(candidates, {record = record, part = part, pixels = pixels})
+                end
+            end
+        end
+    end
+    if cfg.vehicles then
+        for _, candidate in vehicleCandidates(origin, distanceLimit, cfg.fov, settings.RocketTeamCheck, center) do
+            table.insert(candidates, candidate)
+        end
+    end
+    table.sort(candidates, function(a, b) return a.pixels < b.pixels end)
+    local own = localVehicle()
+    for _, candidate in candidates do
+        if not cfg.visibleOnly or clearPath(origin, candidate.part.Position, candidate.record, own) then
+            return candidate.record, candidate.part
+        end
+    end
+    return nil
+end
+local function rewriteHeliShot(player, origin, direction, data)
+    -- 空中看 HeliSilent，地面看 LandSilent。原来这里只判 HeliSilent，
+    -- 所以关掉直升机开关时坦克弹道一律不改写——这是地面载具失效的根因。
+    if player ~= localPlayer or not running or type(data) ~= "table" then return nil end
+    local cfg = vehicleAimConfig()
+    if not cfg.silent then return nil end
+    if typeof(origin) ~= "Vector3" or typeof(direction) ~= "Vector3" then return nil end
+    local weapon = data.weaponName
+    if type(weapon) ~= "string" then return nil end
+    -- 空空导弹与热追踪走游戏原生锁定，改写会破坏引导；机炮、火箭、炸弹一律接管。
+    local lower = string.lower(weapon)
+    if lower:find("heatseeker") or lower:find("missile") or lower:find("hellfire") or lower:find("aim-") then return nil end
+    heliAim.seen += 1
+    heliAim.lastWeapon = weapon
+    local limit = tonumber(data.shellMaxDist) or cfg.maxDistance
+    local record, part = chooseHeliTarget(origin, limit)
+    heliAim.target, heliAim.targetPart = record, part
+    if not record or not part or not part.Parent then
+        heliAim.reason = "no eligible target in AH-1Z FOV"
+        return nil
+    end
+    local speed = tonumber(data.shellSpeed) or 300
+    if speed <= 0 then heliAim.reason = "invalid projectile speed"; return nil end
+    local velocity = cfg.prediction and record.root.AssemblyLinearVelocity or Vector3.zero
+    local acceleration = typeof(data.shellGravity) == "Vector3" and data.shellGravity or Vector3.new(0, -workspace.Gravity / 2, 0)
+    local newDirection, flight = intercept(origin, part.Position, velocity, speed, acceleration, math.min(15, limit / speed))
+    if not newDirection then heliAim.reason = "no ballistic solution"; return nil end
+    heliAim.assisted += 1
+    heliAim.reason = "aim ready"
+    heliAim.lastShot = {weapon = weapon, target = record.model.Name, part = part.Name,
+        origin = origin, position = part.Position, velocity = velocity, speed = speed, flight = flight,
+        direction = newDirection, distance = (part.Position - origin).Magnitude}
+    return newDirection
+end
+local function heliActiveWeapon()
+    local character = localPlayer.Character
+    local scriptInst = character and character:FindFirstChild("HelicopterWeapons")
+    local getter = scriptInst and scriptInst:FindFirstChild("GetActiveWeaponData")
+    if not getter or not getter:IsA("BindableFunction") then return nil end
+    local ok, config = pcall(function() return getter:Invoke() end)
+    if ok and type(config) == "table" then return config end
+    return nil
+end
+local function heliMuzzle(model, weapon)
+    -- 地面载具没有 Weaponry 结构，炮口在 Required.Dome.FollowPart。
+    -- 坦克开火时游戏读的就是 Dome.FollowPart.Position（TankWeapons 420 / 483 行）。
+    if groundSeated() then
+        local ref = vehicleAimReference(model)
+        if ref then return ref.Position end
+    end
+    local hardpoint = type(weapon.HardpointData) == "table" and weapon.HardpointData.Name or nil
+    local weaponry = model:FindFirstChild("Weaponry")
+    local folder = weaponry and hardpoint and weaponry:FindFirstChild(hardpoint)
+    local index = math.max(1, math.floor(tonumber(weapon.HardpointIndexToUse) or 1))
+    local muzzle = folder and (folder:FindFirstChild("Muzzle" .. index) or folder:FindFirstChild("Muzzle1"))
+    if muzzle and muzzle:IsA("BasePart") then return muzzle.Position end
+    local root = folder and folder:FindFirstChild("Root")
+    if root and root:IsA("BasePart") then return root.Position end
+    local primary = model.PrimaryPart
+    return primary and primary.Position or model:GetPivot().Position
+end
+heliAim.updatePreview = function()
+    if not running then return end
+    local model = localVehicle()
+    local cfg = vehicleAimConfig()
+    if not model or not cfg.silent then
+        heliAim.target, heliAim.targetPart = nil, nil
+        heliAim.reason = cfg.silent and heliAim.reason or "disabled"
+        return
+    end
+    -- 地面载具没有 HelicopterWeapons.GetActiveWeaponData，武器名要到开火时
+    -- args[4] 里才拿得到。这里只用炮塔朝向预览，不依赖角色脚本。
+    if cfg.land then
+        local record, part = chooseHeliTarget(heliMuzzle(model, {}), cfg.maxDistance)
+        heliAim.target, heliAim.targetPart = record, part
+        heliAim.lastWeapon = "ground"
+        heliAim.reason = record and "locked" or "no eligible target in ground FOV"
+        return
+    end
+    local weapon = heliActiveWeapon()
+    if not weapon or (weapon.Name ~= "Hydra Rockets" and weapon.Name ~= "20mm Gatling Gun") then
+        heliAim.target, heliAim.targetPart = nil, nil
+        heliAim.reason = "Heatseekers uses native lock-on"
+        return
+    end
+    local record, part = chooseHeliTarget(heliMuzzle(model, weapon), tonumber(weapon.ShellMaxDist) or cfg.maxDistance)
+    heliAim.target, heliAim.targetPart = record, part
+    heliAim.lastWeapon = weapon.Name
+    heliAim.reason = record and "locked" or "no eligible target in AH-1Z FOV"
+end
+heliAim.restoreSilentAim = function()
+    if heliAim.shootModule and heliAim.shootModule.fire == heliAim.fireWrapper then
+        heliAim.shootModule.fire = heliAim.originalFire
+    end
+    if heliAim.namecallHook then pcall(hookmetamethod, game, "__namecall", heliAim.namecallHook) end
+    heliAim.namecallHook, heliAim.pending, heliAim.hooked = nil, nil, false
+end
+heliAim.installSilentAim = function()
+    if heliAim.hooked then return end
+    local modules = ReplicatedStorage:FindFirstChild("Modules")
+    local projectile = modules and modules:FindFirstChild("Projectile")
+    local shootScript = projectile and projectile:FindFirstChild("ShootModule")
+    local acs = ReplicatedStorage:FindFirstChild("ACS_Engine")
+    local events = acs and acs:FindFirstChild("Events")
+    local serverBullet = events and events:FindFirstChild("ServerBullet")
+    if not shootScript or not serverBullet then heliAim.reason = "helipad modules unavailable"; return end
+    local ok, shootModule = pcall(require, shootScript)
+    if not ok or type(shootModule) ~= "table" or type(shootModule.fire) ~= "function" then
+        heliAim.reason = "ShootModule unavailable"; return
+    end
+    local originalFire = shootModule.fire
+    local function wrappedFire(...)
+        local args = table.pack(...)
+        local callOK, newDirection = pcall(rewriteHeliShot, args[1], args[2], args[3], args[4])
+        if callOK and newDirection then
+            args[3] = newDirection
+            heliAim.pending = {time = os.clock(), origin = args[2], direction = newDirection, weapon = args[4].weaponName}
+        elseif not callOK then
+            heliAim.errors += 1
+            heliAim.lastError = tostring(newDirection)
+        end
+        return originalFire(table.unpack(args, 1, args.n))
+    end
+    shootModule.fire = wrappedFire
+    heliAim.shootModule, heliAim.originalFire, heliAim.fireWrapper = shootModule, originalFire, wrappedFire
+    local originalNamecall
+    local hookOK, oldNamecall = pcall(hookmetamethod, game, "__namecall", function(self, ...)
+        local pending = heliAim.pending
+        if self == serverBullet and pending and settings.HeliSilent and running and os.clock() - pending.time < 0.5 then
+            if getnamecallmethod() == "FireServer" then
+                local args = table.pack(...)
+                heliAim.pending = nil
+                if typeof(args[1]) == "Vector3" and typeof(args[2]) == "Vector3"
+                    and (args[1] - pending.origin).Magnitude < 0.05 then
+                    args[2] = pending.direction
+                    heliAim.rewritten += 1
+                    return originalNamecall(self, table.unpack(args, 1, args.n))
+                end
+                return originalNamecall(self, ...)
+            end
+        end
+        return originalNamecall(self, ...)
+    end)
+    if not hookOK or type(oldNamecall) ~= "function" then
+        shootModule.fire = originalFire
+        heliAim.errors += 1
+        heliAim.lastError = tostring(oldNamecall)
+        heliAim.reason = "namecall hook unavailable"
+        return
+    end
+    originalNamecall = oldNamecall
+    heliAim.namecallHook = oldNamecall
+    heliAim.hooked = true
+    heliAim.reason = "ready"
+end
+table.insert(disposers, heliAim.restoreSilentAim)
+heliAim.silentStatus = function()
+    return {enabled = settings.HeliSilent == true, hooked = heliAim.hooked == true,
+        seated = heliSeated(), seen = heliAim.seen, assisted = heliAim.assisted,
+        rewritten = heliAim.rewritten or 0, errors = heliAim.errors, target = heliAim.target and heliAim.target.model.Name or nil,
+        weapon = heliAim.lastWeapon, reason = heliAim.reason, lastShot = heliAim.lastShot, lastError = heliAim.lastError}
+end
+heliAim.flareDecision = function(enabled, pilot, active, elapsed, cooldown, threat, onLock)
+    if not enabled then return false, "disabled" end
+    if not pilot then return false, "not piloting" end
+    if active then return false, "already active" end
+    if elapsed < cooldown then return false, "cooldown" end
+    if threat ~= "IncomingProjectile" and not (onLock and threat == "Locking") then return false, "no incoming missile" end
+    return true, "ready"
+end
+heliAim.deployFlares = function()
+    local plane, module = aviation.plane, aviation.module
+    local elapsed = os.time() - (module and module.flaresLastDeployed or 0)
+    local threat = os.clock() <= aviation.threatUntil and aviation.threat or nil
+    local ready = heliAim.flareDecision(settings.AutoFlares, plane ~= nil and module ~= nil and module.Plane == plane,
+        plane and plane:GetAttribute("Flares"), elapsed, aviation.cooldown or 26, threat, settings.FlaresOnLock)
+    if not ready then return false end
+    local remote = aviation.flareRemote
+    if not remote then return false end
+    local stamp = os.time()
+    module.flaresLastDeployed = stamp
+    if aviation.ui then aviation.ui.flaresLastDeployed = stamp end
+    aviation.pendingConfirm = os.clock()
+    remote:FireServer()
+    aviation.flares += 1
+    aviation.threatUntil = 0
+    return true
+end
+local function disconnectAircraft()
+    for _, connection in aviation.connections do connection:Disconnect() end
+    table.clear(aviation.connections)
+    aviation.plane, aviation.flareRemote, aviation.target = nil, nil, nil
+    aviation.fireLoop, aviation.fireSession = nil, nil
+    aviation.threat, aviation.pendingConfirm = nil, nil
+    aviation.threatUntil = 0
+end
+local function removeAircraftHook()
+    disconnectAircraft()
+    if aviation.hook then pcall(restorefunction, aviation.hook) end
+    aviation.hook, aviation.module, aviation.ui, aviation.script, aviation.weaponScript = nil, nil, nil, nil, nil
+end
+table.insert(disposers, removeAircraftHook)
+local function refreshAircraft()
+    local character = localPlayer.Character
+    local planeControl = character and character:FindFirstChild("PlaneControl")
+    if planeControl ~= aviation.script then
+        removeAircraftHook()
+        local weaponModule = planeControl and planeControl:FindFirstChild("WeaponModule")
+        local uiModule = planeControl and planeControl:FindFirstChild("UIModule")
+        if not weaponModule or not uiModule then return end
+        local module: any = require(weaponModule)
+        local up: any = debug.getupvalues(module.SetPlane)
+        -- 游戏更新会增删 upvalue；按函数名和字段识别，避免固定序号错位后静默失效。
+        local aimFunction, cooldown = nil, nil
+        for _, value in ipairs(up) do
+            if type(value) == "function" and debug.info(value, "n") == "GetAimPoint" then aimFunction = value end
+            if type(value) == "table" and type(value.Cooldown) == "number" then cooldown = value.Cooldown end
+        end
+        if type(aimFunction) ~= "function" or debug.info(aimFunction, "n") ~= "GetAimPoint" then
+            error("Aircraft aim-point layout changed")
+        end
+        aviation.module, aviation.ui, aviation.weaponScript = module, require(uiModule), weaponModule
+        aviation.cooldown = (cooldown or 25) + 1
+        local originalAim
+        originalAim = hookfunction(aimFunction, function(plane, distance)
+            aviation.seen += 1
+            if running then
+                local ok, point = pcall(rocketPoint, plane)
+                if ok and point then aviation.assisted += 1; return point end
+                if not ok then aviation.errors += 1; warn("[Aster Warfare] rockets", point) end
+            end
+            return originalAim(plane, distance)
+        end)
+        aviation.hook, aviation.script = aimFunction, planeControl
+    end
+    local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+    local seat = humanoid and humanoid.SeatPart
+    local plane = seat and seat:FindFirstAncestorOfClass("Model")
+    local required = plane and plane:FindFirstChild("Required")
+    if not required or required:FindFirstChild("PlaneSeat") ~= seat
+        or not aviation.module or aviation.module.Plane ~= plane then plane = nil end
+    if plane == aviation.plane then
+        if plane then
+            local session = aviation.module.SetPlane
+            if not aviation.fireLoop or aviation.fireSession ~= session then
+                aviation.fireLoop, aviation.fireSession = findPlaneFireLoop(plane), session
+            end
+        end
+        return
+    end
+    disconnectAircraft()
+    aviation.plane = plane
+    if not plane then return end
+    aviation.fireLoop = findPlaneFireLoop(plane)
+    aviation.fireSession = aviation.module.SetPlane
+    local networking = plane:FindFirstChild("Networking")
+    local rocketRemote = networking and networking:FindFirstChild("RocketEvent")
+    aviation.flareRemote = networking and networking:FindFirstChild("FlareEvent")
+    if rocketRemote then
+        table.insert(aviation.connections, rocketRemote.OnClientEvent:Connect(function(kind)
+            aviation.warnings += 1
+            if kind ~= "IncomingProjectile" and kind ~= "Locking" then return end
+            if kind == "IncomingProjectile" then aviation.incoming += 1 else aviation.locking += 1 end
+            if kind == "Locking" and aviation.threat == "IncomingProjectile" and os.clock() <= aviation.threatUntil then return end
+            aviation.threat, aviation.threatUntil = kind, os.clock() + 3
+            local ok, problem = pcall(heliAim.deployFlares)
+            if not ok then aviation.errors += 1; warn("[Aster Warfare] flares", problem) end
+        end))
+    end
+    table.insert(aviation.connections, plane:GetAttributeChangedSignal("Flares"):Connect(function()
+        if plane:GetAttribute("Flares") and aviation.pendingConfirm then
+            if os.clock() - aviation.pendingConfirm <= 3 then aviation.confirmed += 1 end
+            aviation.pendingConfirm = nil
+        end
+    end))
+end
+local function aircraftStatus()
+    return {plane = aviation.plane and aviation.plane.Name, attached = aviation.hook ~= nil,
+        weapon = rocketWeapon() and "S-8 Rockets", target = aviation.target and aviation.target.model.Name,
+        calls = aviation.seen, assisted = aviation.assisted, warnings = aviation.warnings,
+        incoming = aviation.incoming, locking = aviation.locking, flaresSent = aviation.flares,
+        flaresConfirmed = aviation.confirmed, errors = aviation.errors,
+        cooldownRemaining = aviation.module and math.max(0, (aviation.module.flaresLastDeployed or 0) + (aviation.cooldown or 26) - os.time()) or 0,
+        rocketEnabled = settings.RocketSilent, autoFlares = settings.AutoFlares,
+        onLock = settings.FlaresOnLock, players = settings.RocketPlayers, npcs = settings.RocketNPCs,
+        vehicles = settings.RocketVehicles, targetKind = aviation.target and (aviation.target.vehicleHealth and "Vehicle" or "Character"),
+        firingCallback = aviation.fireLoop ~= nil, aimState = aviation.reason}
+end
+local function aircraftTests()
+    local results = {}
+    for _, test in {
+        {name="incoming ready",args={true,true,false,30,26,"IncomingProjectile",false},expected=true},
+        {name="cooldown",args={true,true,false,20,26,"IncomingProjectile",false},expected=false},
+        {name="manual F shares cooldown",args={true,true,false,0,26,"IncomingProjectile",false},expected=false},
+        {name="active flares",args={true,true,true,30,26,"IncomingProjectile",false},expected=false},
+        {name="not pilot",args={true,false,false,30,26,"IncomingProjectile",false},expected=false},
+        {name="disabled",args={false,true,false,30,26,"IncomingProjectile",false},expected=false},
+        {name="lock warning only",args={true,true,false,30,26,"Locking",false},expected=false},
+        {name="optional lock defence",args={true,true,false,30,26,"Locking",true},expected=true},
+        {name="unknown warning",args={true,true,false,30,26,"Other",true},expected=false},
+    } do
+        local actual = heliAim.flareDecision(table.unpack(test.args))
+        table.insert(results,{name=test.name,passed=actual==test.expected})
+    end
+    local config = rocketWeapon()
+    local point = config and rocketPoint(aviation.plane)
+    return {flares=results,status=aircraftStatus(),aimPoint=point,
+        origin=config and rocketOrigin(aviation.plane,config),speed=config and config.MuzzleVelocity}
+end
+
+local function initialize()
+    local modules: any = ReplicatedStorage:FindFirstChild("Modules")
+    local projectile: any = modules and modules:FindFirstChild("Projectile")
+    local detectorModule: any = projectile and projectile:FindFirstChild("BulletHitDetector")
+    assert(detectorModule,"Bullet hit module unavailable")
+    instantDetector = require(detectorModule)
+    assert(type(instantDetector.canRayPierce)=="function" and type(instantDetector.onHit)=="function", "Bullet hit callbacks unavailable")
+    local explosiveModule: any = projectile:FindFirstChild("ExplosiveHitDetector")
+    assert(explosiveModule,"Explosive hit module unavailable")
+    instantExplosiveDetector = require(explosiveModule)
+    assert(type(instantExplosiveDetector.canRayPierce)=="function" and type(instantExplosiveDetector.onHit)=="function", "Explosive hit callbacks unavailable")
+    window = sharedUI.AsterFlow:CreateWindow({
+        Title = "ASTER / WARFARE", Subtitle = "ESP & precision targeting", Name = "AsterWarfare",
+        Size = UDim2.fromOffset(850, 620), Density = "Compact", Loading = false, Home = false,
+        UnsupportedExecutor = false, SaveSize = false, Backdrop = false,
+        ConfigurationSaving = {Enabled = false},
+    })
+    nativeDestroy = window.Destroy
+    window.Destroy = shutdown
+    window:SetKeybind(Enum.KeyCode.RightShift)
+    local function notify(title, content)
+        pcall(function() window:Notify({Title = title, Content = content, Duration = 4}) end)
+    end
+    local function characterRoot()
+        local character = localPlayer.Character
+        local root = character and character:FindFirstChild("HumanoidRootPart")
+        return root and root:IsA("BasePart") and root or nil
+    end
+    local function terrainPoint(position)
+        local params = RaycastParams.new()
+        params.FilterType = Enum.RaycastFilterType.Include
+        params.FilterDescendantsInstances = {workspace.Terrain}
+        params.IgnoreWater = true
+        local hit = workspace:Raycast(Vector3.new(position.X, 1000, position.Z), Vector3.new(0, -2000, 0), params)
+        return hit and (hit.Position + Vector3.new(0, 4, 0)) or Vector3.new(position.X, 350, position.Z)
+    end
+    teleportTo = function(position, label, exact)
+        local root = characterRoot()
+        if not root then
+            notify("传送", "角色尚未加载")
+            return false
+        end
+        local humanoid = localPlayer.Character:FindFirstChildOfClass("Humanoid")
+        if humanoid and humanoid.SeatPart then
+            notify("传送", "请先离开载具")
+            return false
+        end
+        local destination = exact and position or (position + Vector3.new(0, 4, 0))
+        root.CFrame = CFrame.new(destination) * (root.CFrame - root.CFrame.Position)
+        root.AssemblyLinearVelocity = Vector3.zero
+        root.AssemblyAngularVelocity = Vector3.zero
+        notify("传送", (label or "目标位置") .. " 已完成")
+        return true
+    end
+    local function teleportChoice(position, label, exact)
+        if position then teleportTo(position, label, exact) else notify("传送", "目标当前不可用") end
+    end
+    local function hardpointPosition(name)
+        local folder = workspace:FindFirstChild("Hardpoints")
+        local model = folder and folder:FindFirstChild(name)
+        if not model or not model:IsA("Model") then return nil end
+        local touch = model:FindFirstChild("TouchPart")
+        return touch and touch:IsA("BasePart") and touch.Position or model:GetPivot().Position
+    end
+    local function basePosition(name)
+        local model = workspace:FindFirstChild(name)
+        if not model or not model:IsA("Model") then return nil end
+        local spawn = model:FindFirstChild("Spawn")
+        if spawn and spawn:IsA("BasePart") then return spawn.Position end
+        local base = model:FindFirstChild("Base", true)
+        if base and base:IsA("BasePart") then return base.Position end
+        return model:GetPivot().Position
+    end
+    local function ownBaseName()
+        for index = 1, 16 do
+            local model = workspace:FindFirstChild("Tycoon" .. index)
+            local params = model and model:FindFirstChild("Params")
+            local owner = params and params:FindFirstChild("OwnerId")
+            if owner and tonumber(owner.Value) == localPlayer.UserId then return model.Name end
+        end
+        return nil
+    end
+    local function nearestDrop()
+        local root = characterRoot()
+        local origin = root and root.Position or Vector3.zero
+        local best, bestName, bestDistance
+        for _, folderName in ipairs({"Airdrops", "Drops"}) do
+            local folder = workspace:FindFirstChild(folderName)
+            if folder then
+                for _, drop in ipairs(folder:GetChildren()) do
+                    local part = drop:FindFirstChild("Handle", true) or drop:FindFirstChildWhichIsA("BasePart", true)
+                    if part and part:IsA("BasePart") then
+                        local distance = (part.Position - origin).Magnitude
+                        if not bestDistance or distance < bestDistance then
+                            best, bestName, bestDistance = part.Position, drop.Name, distance
+                        end
+                    end
+                end
+            end
+        end
+        return best, bestName
+    end
+    local visuals = window:Tab({Name = "Visuals", Icon = "scan-eye"})
+    local combat = window:Tab({Name = "Silent Aim", Icon = "crosshair"})
+    local aircraft = window:Tab({Name = "Aviation", Icon = "plane"})
+    local vehicleTab = window:Tab({Name = "Vehicles", Icon = "truck"})
+    local teleportTab = window:Tab({Name = "Teleport", Icon = "map-pin"})
+    local system = window:Tab({Name = "Session", Icon = "activity"})
+    local shopTab = window:Tab({Name = "一键购买", Icon = "shopping-cart"})
+    local vleft = visuals:Groupbox({Name = "Character ESP", Icon = "eye", Side = "Left"})
+    local vright = visuals:Groupbox({Name = "Appearance", Icon = "palette", Side = "Right"})
+    local aleft = combat:Groupbox({Name = "Targeting", Icon = "focus", Side = "Left"})
+    local aright = combat:Groupbox({Name = "Ballistics", Icon = "move-up-right", Side = "Right"})
+    local extendedOptions = combat:Groupbox({Name = "Extended Silent Aim", Icon = "crosshair", Side = "Left"})
+    local airAim = aircraft:Groupbox({Name = "固定翼飞机", Icon = "crosshair", Side = "Left"})
+    local airDefence = aircraft:Groupbox({Name = "Countermeasures", Icon = "shield", Side = "Right"})
+    local vehicleVisuals = vehicleTab:Groupbox({Name = "载具透视 / 飞机", Icon = "scan-eye", Side = "Left"})
+    local rpgOptions = vehicleTab:Groupbox({Name = "RPG-7 / vehicles", Icon = "crosshair", Side = "Right"})
+    local tleft = teleportTab:Groupbox({Name = "传送地点", Icon = "map", Side = "Left"})
+    local tright = teleportTab:Groupbox({Name = "自定义传送", Icon = "navigation", Side = "Right"})
+    local function toggle(container, name, key, description)
+        return container:Toggle({Name = name, Desc = description, Default = settings[key], Callback = function(value) settings[key] = value end})
+    end
+    toggle(vleft, "ESP", "ESP")
+    toggle(vleft, "Players", "Players")
+    toggle(vleft, "NPCs / zombies", "NPCs", "Living humanoid characters; no vehicles or decorative mannequins")
+    toggle(vleft, "Corner boxes", "Boxes")
+    toggle(vleft, "Names", "Names")
+    toggle(vleft, "Health bars", "Health")
+    toggle(vleft, "Distance", "Distance")
+    toggle(vleft, "掩体判断", "CoverCheck", "露在掩体外的部位标绿；锁定颜色和原描边不受影响")
+    -- ── 透视预览：正面静态视角，叠加层复刻实际 ESP 的框线与射线 ──
+    -- 不用 Spin：只显示正面，不旋转。
+    -- 旧实现只在启动时 SetModel 一次，窗口关掉再打开、切走 Tab 再切回就看不到；
+    -- 现在每 0.05 秒检查一次，模型丢了就重新克隆，叠加层一起重建。
+    local previewViewport = nil
+    pcall(function()
+        previewViewport = vleft:Viewport({
+            Name = "透视预览",
+            Desc = "正面静态预览：四角框、射线、血条与实际透视一致",
+            Height = 200,
+            Spin = false,
+            Distance = 1.15,
+            Pitch = 6,
+            Clone = true,
+        })
+    end)
+
+    local previewVpf = nil
+    local previewOverlay = nil
+    local previewPool = nil
+    local previewPainted = nil
+    local previewSigns = { -1, 1 }
+
+    local function previewRoots()
+        local roots = {}
+        if type(gethui) == "function" then
+            local okH, hui = pcall(gethui)
+            if okH and hui then roots[#roots + 1] = hui end
+        end
+        local pg = localPlayer and localPlayer:FindFirstChild("PlayerGui")
+        if pg then roots[#roots + 1] = pg end
+        return roots
+    end
+
+    local function findPreviewViewportFrame()
+        -- 按实例身份定位：只认本实例自己那张卡片里的 ViewportFrame。
+        -- 旧版按名字扫 AsterWarfare，多份实例并存时旧协程会摸到新 GUI，
+        -- 把模型和叠加层挂到别人的控件上——这就是「第二次打开出错」的机制。
+        -- 本实例的卡片一旦被销毁，这里直接返回 nil，旧协程自然停摆。
+        local own = previewViewport and previewViewport._frame
+        if not own or not own.Parent then return nil end
+        local found = nil
+        pcall(function()
+            for _, dd in ipairs(own:GetDescendants()) do
+                if dd:IsA("ViewportFrame") then
+                    found = dd
+                    return
+                end
+            end
+        end)
+        return found
+    end
+
+    local function previewChainVisible(node)
+        while node and node ~= game do
+            if node:IsA("ScreenGui") and not node.Enabled then return false end
+            if node:IsA("GuiObject") and not node.Visible then return false end
+            node = node.Parent
+        end
+        return true
+    end
+
+    local function ensurePreviewModel()
+        local vpf = previewVpf
+        if not vpf or not vpf.Parent then return nil end
+        local wm = vpf:FindFirstChildOfClass("WorldModel")
+        local first = wm and wm:GetChildren()[1]
+        if first and first:IsA("Model") then return first end
+        return nil
+    end
+
+    -- 记录每个部件克隆出来时是不是本来就不可见（命中盒、附件连接件），
+    -- 这类部件不能强行点亮，否则预览里会多出一堆方块。
+    local previewPaintInfo = setmetatable({}, { __mode = "k" })
+    local previewPaintClock = 0
+
+    local function paintPreviewModel(model)
+        if not model then return end
+        local now = os.clock()
+        -- 不能只刷一次：SetModel 是异步克隆，第一次进来时部件和衣服还没挂全，
+        -- 漏掉的 Clothing 会渲染成品红，漏掉的部件会保持透明。每 0.4 秒重刷一遍。
+        if previewPainted == model and now - previewPaintClock < 0.4 then return end
+        previewPainted = model
+        previewPaintClock = now
+        local tint = (typeof(settings.PlayerColor) == "Color3") and settings.PlayerColor or Color3.fromRGB(255, 209, 102)
+        for _, d in ipairs(model:GetDescendants()) do
+            if d:IsA("Clothing") then
+                pcall(function() d:Destroy() end)
+            elseif d:IsA("BasePart") then
+                local info = previewPaintInfo[d]
+                if not info then
+                    -- 只有附件把手这类「挂在模型下面、本来就不可见」的部件保持隐藏；
+                    -- 角色本体部件（父级就是模型）一律点亮，否则人会显得半透明。
+                    info = { hidden = d.Transparency >= 0.95 and d.Parent ~= model }
+                    previewPaintInfo[d] = info
+                    local sa = d:FindFirstChildOfClass("SurfaceAppearance")
+                    if sa then pcall(function() sa:Destroy() end) end
+                end
+                pcall(function()
+                    d.LocalTransparencyModifier = 0
+                    if info.hidden then
+                        d.Transparency = 1
+                    else
+                        d.Color = tint
+                        d.Material = Enum.Material.SmoothPlastic
+                        d.Transparency = 0
+                    end
+                end)
+            end
+        end
+    end
+
+    local function ensurePreviewPool(vpf)
+        local overlay = previewOverlay
+        if overlay and (not overlay.Parent or overlay.Parent ~= vpf.Parent) then
+            pcall(function() overlay:Destroy() end)
+            overlay = nil
+            previewOverlay = nil
+            previewPool = nil
+        end
+        if overlay and previewPool then return previewPool end
+        local media = vpf.Parent
+        if not media then return nil end
+
+        overlay = Instance.new("Frame")
+        overlay.Name = "AsterPreviewOverlay"
+        overlay.Size = UDim2.fromScale(1, 1)
+        overlay.BackgroundTransparency = 1
+        overlay.BorderSizePixel = 0
+        overlay.ClipsDescendants = true
+        overlay.ZIndex = 5
+        overlay.Parent = media
+
+        local pool = { segs = {} }
+        for i = 1, 8 do
+            local seg = Instance.new("Frame")
+            seg.Name = "PreviewSeg" .. i
+            seg.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+            seg.BorderSizePixel = 0
+            seg.ZIndex = 6
+            seg.Visible = false
+            seg.Parent = overlay
+            pool.segs[i] = seg
+        end
+
+        local ray = Instance.new("Frame")
+        ray.Name = "PreviewRay"
+        ray.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+        ray.BorderSizePixel = 0
+        ray.AnchorPoint = Vector2.new(0, 0.5)
+        ray.ZIndex = 6
+        ray.Visible = false
+        ray.Parent = overlay
+        pool.ray = ray
+
+        local hbBack = Instance.new("Frame")
+        hbBack.Name = "PreviewHealthBack"
+        hbBack.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+        hbBack.BackgroundTransparency = 0.45
+        hbBack.BorderSizePixel = 0
+        hbBack.ZIndex = 6
+        hbBack.Visible = false
+        hbBack.Parent = overlay
+        pool.healthBack = hbBack
+
+        local hbFill = Instance.new("Frame")
+        hbFill.Name = "PreviewHealthFill"
+        hbFill.BackgroundColor3 = Color3.fromRGB(71, 230, 157)
+        hbFill.BorderSizePixel = 0
+        hbFill.ZIndex = 7
+        hbFill.Visible = false
+        hbFill.Parent = overlay
+        pool.healthFill = hbFill
+
+        local nameLabel = Instance.new("TextLabel")
+        nameLabel.Name = "PreviewName"
+        nameLabel.BackgroundTransparency = 1
+        nameLabel.Font = Enum.Font.GothamMedium
+        nameLabel.TextSize = 11
+        nameLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+        nameLabel.TextXAlignment = Enum.TextXAlignment.Center
+        nameLabel.AnchorPoint = Vector2.new(0.5, 1)
+        nameLabel.ZIndex = 7
+        nameLabel.Visible = false
+        nameLabel.Parent = overlay
+        pool.name = nameLabel
+
+        previewOverlay = overlay
+        previewPool = pool
+        return pool
+    end
+
+    -- 手动透视投影：ViewportFrame 的相机没有可靠的 WorldToViewportPoint，
+    -- 用垂直 FOV 直接算像素坐标，和控件内部的 CFrame 完全一致。
+    local function projectPreview(cam, vpf, world)
+        local rel = cam.CFrame:PointToObjectSpace(world)
+        if rel.Z >= -0.05 then return nil end
+        local depth = -rel.Z
+        local vs = vpf.AbsoluteSize
+        if vs.Y < 8 then return nil end
+        local focal = (vs.Y / 2) / math.tan(math.rad(cam.FieldOfView) / 2)
+        local sx = rel.X / depth * focal + vs.X / 2
+        local sy = -rel.Y / depth * focal + vs.Y / 2
+        return Vector2.new(sx, sy), depth
+    end
+
+    local function drawPreviewOverlay(model, vpf, pool)
+        local cam = vpf.CurrentCamera
+        if not cam then return end
+        local ux, uy = vpf.AbsoluteSize.X, vpf.AbsoluteSize.Y
+        if ux < 16 or uy < 16 then return end
+
+        local humanoid = model:FindFirstChildOfClass("Humanoid")
+        local rootPart = model:FindFirstChild("HumanoidRootPart")
+        local x, y, width, height
+
+        -- 不再按部件名字找 Head / HumanoidRootPart：克隆体不一定带这些名字，
+        -- 找不到就退回包围盒，框会变成横长条（实测 139×57），根本套不住人。
+        -- 这里把所有可见 BasePart 都投影一遍，纵向取最高/最低点定高度，
+        -- 横向取 HumanoidRootPart 的投影（取不到就用所有部件的平均值），
+        -- 宽度按 height * 0.54 推，和游戏内 ESP 的比例一致。
+        local topY, bottomY, sumX, nParts = math.huge, -math.huge, 0, 0
+        for _, d in ipairs(model:GetDescendants()) do
+            if d:IsA("BasePart") and d.Transparency < 0.95 then
+                local point = projectPreview(cam, vpf, d.Position)
+                if point then
+                    if point.Y < topY then topY = point.Y end
+                    if point.Y > bottomY then bottomY = point.Y end
+                    sumX += point.X
+                    nParts += 1
+                end
+            end
+        end
+        if nParts == 0 then return end
+        height = bottomY - topY
+        if height < 6 then return end
+        local centerX = nil
+        if rootPart and rootPart:IsA("BasePart") then
+            local rp = projectPreview(cam, vpf, rootPart.Position)
+            if rp then centerX = rp.X end
+        end
+        if not centerX then centerX = sumX / nParts end
+        width = math.max(height * 0.54, 6)
+        x = centerX - width / 2
+        y = topY
+
+        local tint = (typeof(settings.PlayerColor) == "Color3") and settings.PlayerColor or Color3.fromRGB(255, 209, 102)
+        local cut = math.min(width * 0.3, 16)
+        -- 实测：lw=2 在菜单 UIScale 下只剩 1 物理像素，肉眼基本看不到；4 才稳定出 3px。
+        local lw = 4
+
+        -- 位置和尺寸必须用 fromScale（相对父级绝对尺寸）。
+        -- fromOffset 会先被菜单的 UIScale 再缩放一次，算出来的像素坐标直接当 Offset 用，
+        -- 框会整体缩小并朝左上偏移，和小人对不上——上一版就是栽在这里。
+        local function place(px, py, pw, ph)
+            return UDim2.fromScale(px / ux, py / uy), UDim2.fromScale(pw / ux, ph / uy)
+        end
+
+        local segs = {
+            { x, y, x + cut, y },
+            { x, y, x, y + cut },
+            { x + width - cut, y, x + width, y },
+            { x + width, y, x + width, y + cut },
+            { x, y + height, x + cut, y + height },
+            { x, y + height - cut, x, y + height },
+            { x + width - cut, y + height, x + width, y + height },
+            { x + width, y + height - cut, x + width, y + height },
+        }
+
+        for i = 1, 8 do
+            local s = segs[i]
+            local seg = pool.segs[i]
+            local horizontal = math.abs(s[3] - s[1]) >= math.abs(s[4] - s[2])
+            local pos, size
+            if horizontal then
+                pos, size = place(math.min(s[1], s[3]), s[2] - lw / 2, math.max(math.abs(s[3] - s[1]), lw), lw)
+            else
+                pos, size = place(s[1] - lw / 2, math.min(s[2], s[4]), lw, math.max(math.abs(s[4] - s[2]), lw))
+            end
+            seg.Position = pos
+            seg.Size = size
+            seg.BackgroundColor3 = tint
+            seg.Visible = true
+        end
+
+        -- 射线起点跟「射线起点」下拉一致，终点落在框中心，画法和游戏内曳光相同。
+        if settings.Tracers ~= false then
+            local fromX, fromY = ux / 2, uy
+            if settings.TracerOrigin == "中心" then
+                fromX, fromY = ux / 2, uy / 2
+            elseif settings.TracerOrigin == "顶部" then
+                fromX, fromY = ux / 2, 0
+            elseif settings.TracerOrigin == "自定义" then
+                fromX = ux * math.clamp(tonumber(settings.TracerX) or 50, 0, 100) / 100
+                fromY = uy * math.clamp(tonumber(settings.TracerY) or 100, 0, 100) / 100
+            end
+            local toX, toY = x + width / 2, y + height / 2
+            local rdx, rdy = toX - fromX, toY - fromY
+            local rlen = math.sqrt(rdx * rdx + rdy * rdy)
+            if rlen > 4 then
+                pool.ray.Position = UDim2.fromScale(fromX / ux, fromY / uy)
+                pool.ray.Size = UDim2.fromScale(rlen / ux, lw / uy)
+                pool.ray.Rotation = math.deg(math.atan2(rdy, rdx))
+                pool.ray.BackgroundColor3 = tint
+                pool.ray.Visible = true
+            else
+                pool.ray.Visible = false
+            end
+        else
+            pool.ray.Visible = false
+        end
+
+        if humanoid and settings.Health ~= false then
+            local health = math.clamp(humanoid.Health / math.max(humanoid.MaxHealth, 1), 0, 1)
+            local bx = x - 9
+            local bpos, bsize = place(bx, y, 6, height)
+            pool.healthBack.Position = bpos
+            pool.healthBack.Size = bsize
+            pool.healthBack.Visible = true
+            local fillHeight = height * health
+            local fpos, fsize = place(bx + 2, y + height - fillHeight, 3, math.max(fillHeight, 0))
+            pool.healthFill.Position = fpos
+            pool.healthFill.Size = fsize
+            pool.healthFill.BackgroundColor3 = Color3.fromRGB(255, 88, 104):Lerp(Color3.fromRGB(71, 230, 157), health)
+            pool.healthFill.Visible = true
+        else
+            pool.healthBack.Visible = false
+            pool.healthFill.Visible = false
+        end
+
+        if settings.Names ~= false then
+            local npos, nsize = place(x + width / 2, y - 3, math.max(width, 48), 12)
+            pool.name.Text = (localPlayer and localPlayer.DisplayName) or model.Name
+            pool.name.Position = npos
+            pool.name.Size = nsize
+            pool.name.TextColor3 = tint
+            pool.name.Visible = true
+        else
+            pool.name.Visible = false
+        end
+    end
+
+    task.spawn(function()
+        local lastFind = 0
+        local lastRepair = 0
+        while running ~= false do
+            task.wait(0.05)
+            -- 本实例的卡片被销毁（窗口关掉重建、或脚本被重新加载）就退出，
+            -- 不要再去找别人的 GUI 续命。
+            local ownFrame = previewViewport and previewViewport._frame
+            if previewViewport and ownFrame and not ownFrame.Parent then break end
+            if not previewVpf or not previewVpf.Parent then
+                local now = os.clock()
+                if now - lastFind > 0.5 then
+                    lastFind = now
+                    previewVpf = findPreviewViewportFrame()
+                end
+            end
+            local vpf = previewVpf
+            if vpf and vpf.Parent and previewChainVisible(vpf) then
+                local model = ensurePreviewModel()
+                if model then
+                    paintPreviewModel(model)
+                    local pool = ensurePreviewPool(vpf)
+                    if pool then
+                        pcall(drawPreviewOverlay, model, vpf, pool)
+                    end
+                else
+                    -- 卡片被重建后 WorldModel 会空掉，限频重新克隆
+                    local now = os.clock()
+                    if now - lastRepair > 1 then
+                        lastRepair = now
+                        local char = localPlayer and localPlayer.Character
+                        if char and previewViewport then
+                            pcall(function() previewViewport:SetModel(char) end)
+                        end
+                    end
+                end
+            end
+        end
+    end)
+
+    pcall(function()
+        localPlayer.CharacterAdded:Connect(function()
+            task.wait(1)
+            previewPainted = nil
+            local char = localPlayer.Character
+            if char and previewViewport then
+                pcall(function() previewViewport:SetModel(char) end)
+            end
+        end)
+    end)
+    toggle(vright, "Character outlines", "Chams")
+    toggle(vright, "Skeleton", "Skeleton")
+    toggle(vright, "Offscreen arrows", "Arrows")
+    toggle(vright, "Hide overlays over the menu", "HideOnMenu")
+    vright:Section({Name = "射线设置"})
+    toggle(vright, "射线", "Tracers", "从自定义屏幕位置绘制到每个可见目标的射线")
+    vright:Slider({Name = "射线刷新率", Min = 5, Max = 40, Step = 1, Default = settings.TracerHz, Suffix = " Hz", Callback = function(value) settings.TracerHz = value end})
+    vright:Dropdown({Name = "射线起点", Options = {"底部", "中心", "顶部", "自定义"}, Default = settings.TracerOrigin, Callback = function(value) settings.TracerOrigin = value end})
+    vright:Slider({Name = "射线 X (%)", Min = 0, Max = 100, Step = 1, Default = settings.TracerX, Suffix = " %", Callback = function(value) settings.TracerX = value end})
+    vright:Slider({Name = "射线 Y (%)", Min = 0, Max = 100, Step = 1, Default = settings.TracerY, Suffix = " %", Callback = function(value) settings.TracerY = value end})
+    for _, option in {{"Players", "PlayerColor"}, {"NPCs", "NPCColor"}, {"Selected target", "TargetColor"}, {"掩体可见", "CoverColor"}} do
+        local key = option[2]
+        vright:ColorPicker({Name = option[1], Default = settings[key], Callback = function(value) settings[key] = value end})
+    end
+    vright:Slider({Name = "Max distance", Min = 100, Max = 7000, Step = 100, Default = settings.MaxDistance, Suffix = " studs", Callback = function(v) settings.MaxDistance = v end})
+    toggle(aleft, "Silent Aim", "Silent", "Redirects ordinary weapon bullets; camera stays free")
+    toggle(aleft, "Visibility check", "VisibleOnly")
+    toggle(aleft, "Ignore own squad", "TeamCheck", "Off by default: players from every squad are eligible")
+    toggle(aleft, "Only while holding RMB", "HoldAim")
+    toggle(aleft, "FOV circle", "ShowFOV")
+    aleft:Slider({Name = "FOV radius", Min = 30, Max = 900, Step = 10, Default = settings.FOV, Suffix = " px", Callback = function(v) settings.FOV = v end})
+    aleft:Dropdown({Name = "瞄准部位", Options = {"头部", "胸口", "腹部", "左臂", "右臂", "左腿", "右腿", "最近部位", "随机部位"}, Default = settings.AimPart, Callback = function(v) settings.AimPart = v end})
+    aleft:Slider({Name = "自瞄触发概率", Min = 0, Max = 100, Step = 5, Default = settings.AimChance, Suffix = " %", Callback = function(v) settings.AimChance = v end})
+    toggle(aright, "Movement prediction", "Prediction")
+    toggle(aright, "Instant bullets", "InstantBullets", "Immediate contact for ordinary bullets, including manual aim; no travel time")
+    aright:Paragraph({Name = "Projectile compensation", Content = "Instant bullets use the target's current position and game hit callbacks. Turn it off to use normal speed, gravity and movement prediction. S-8 has separate Aviation settings."})
+    local targetLabel = aright:Paragraph({Name = "Current target", Content = "Waiting for a target inside FOV"})
+    extendedOptions:Toggle({Name="Extended hits",Desc="Starts OFF. Extends melee reach and ordinary bullet targeting",Default=false,Callback=setExtension})
+    toggle(extendedOptions,"Automatic melee","ExtendedMelee","Only while a melee weapon is equipped; uses its normal attack interval")
+    toggle(extendedOptions,"Through obstacles","ExtendedThroughWalls")
+    toggle(extendedOptions,"360° target selection","Extended360","Selects the nearest character in range; off uses the ordinary FOV")
+    toggle(extendedOptions,"Players","ExtendedPlayers")
+    toggle(extendedOptions,"NPCs / zombies","ExtendedNPCs")
+    toggle(extendedOptions,"Ignore own squad","ExtendedTeamCheck")
+    extendedOptions:Slider({Name="Extended distance",Min=100,Max=12000,Step=100,Default=settings.ExtendedDistance,Suffix=" studs",Callback=function(v) settings.ExtendedDistance=v end})
+    local extensionLabel=extendedOptions:Paragraph({Name="Extension status",Content="Disabled — enable explicitly for a gameplay test"})
+    toggle(airAim, "飞机静默自瞄", "RocketSilent", "所有固定翼飞机的火箭弹与炸弹；保留手动开火、正常弹药和装填")
+    toggle(airAim, "Players", "RocketPlayers")
+    toggle(airAim, "NPCs / zombies", "RocketNPCs")
+    toggle(airAim, "Vehicles", "RocketVehicles", "Planes, helicopters and ground vehicles; your own Mig-23 is excluded")
+    toggle(airAim, "Visibility check", "RocketVisibleOnly")
+    toggle(airAim, "Movement prediction", "RocketPrediction")
+    toggle(airAim, "Ignore own squad", "RocketTeamCheck")
+    airAim:Slider({Name = "Rocket FOV", Min = 30, Max = 900, Step = 10, Default = settings.RocketFOV, Suffix = " px", Callback = function(v) settings.RocketFOV = v end})
+    airAim:Slider({Name = "Rocket max distance", Min = 100, Max = 7000, Step = 100, Default = settings.RocketMaxDistance, Suffix = " studs", Callback = function(v) settings.RocketMaxDistance = v end})
+    airAim:Toggle({Name = "只锁定有人载具", Desc = "开启后跳过停在基地和停机坪上的空载具（无人坦克、飞机、直升机）", Default = settings.NoEmptyVehicles, Callback = function(v) settings.NoEmptyVehicles = v end})
+    airAim:Toggle({Name = "锁定空载具", Desc = "强制接管上一条：停放中的无人载具也作为目标，用于专门打基地里的载具", Default = settings.LockEmptyVehicles, Callback = function(v) settings.LockEmptyVehicles = v end})
+    airAim:Slider({Name = "载具圈显示大小", Min = 0.3, Max = 3, Step = 0.1, Default = settings.VehicleFovDisplay, Suffix = " 倍", Callback = function(v) settings.VehicleFovDisplay = v end})
+    airAim:Slider({Name = "瞄准圈透明度", Min = 0, Max = 0.9, Step = 0.05, Default = settings.FovTransparency, Callback = function(v) settings.FovTransparency = v end})
+    airAim:Paragraph({Name = "瞄准圈说明", Content = "显示大小只改变屏幕上画的圈，实际锁定范围仍由 Rocket FOV / Heli FOV 决定。圆心跟随机体准星，会自动平滑，不再随地形晃动。"})
+    local heliGroup = aircraft:Groupbox({Name = "直升机", Icon = "crosshair", Side = "Left"})
+    toggle(heliGroup, "AH-1Z Silent Aim", "HeliSilent", "Hydra rockets and 20mm Gatling Gun; Heatseekers keep native lock-on")
+    toggle(heliGroup, "Players", "HeliPlayers")
+    toggle(heliGroup, "NPCs / zombies", "HeliNPCs")
+    toggle(heliGroup, "Vehicles", "HeliVehicles")
+    toggle(heliGroup, "Visibility check", "HeliVisibleOnly")
+    toggle(heliGroup, "Movement prediction", "HeliPrediction")
+    heliGroup:Slider({Name = "Heli FOV", Min = 30, Max = 900, Step = 10, Default = settings.HeliFOV, Suffix = " px", Callback = function(v) settings.HeliFOV = v end})
+    heliGroup:Slider({Name = "Heli max distance", Min = 100, Max = 7000, Step = 100, Default = settings.HeliMaxDistance, Suffix = " studs", Callback = function(v) settings.HeliMaxDistance = v end})
+    local heliStatusLabel = heliGroup:Paragraph({Name = "Heli status", Content = "Enter an AH-1Z Viper weapon seat"})
+    -- 陆地载具属于地面目标，放在「Vehicles」栏，不要跟飞机挤在「Aviation」栏。
+    local massBuyGroup = shopTab:Groupbox({Name = "自己家商店", Icon = "shopping-cart", Side = "Left"})
+    local landGroup = vehicleTab:Groupbox({Name = "陆地载具", Icon = "crosshair", Side = "Left"})
+    toggle(landGroup, "坦克/装甲车静默自瞄", "LandSilent", "主炮与并列机枪；导弹类保持原生制导")
+    toggle(landGroup, "玩家", "LandPlayers")
+    toggle(landGroup, "NPC / 僵尸", "LandNPCs")
+    toggle(landGroup, "载具", "LandVehicles")
+    toggle(landGroup, "可见性检查", "LandVisibleOnly")
+    toggle(landGroup, "移动预判", "LandPrediction")
+    landGroup:Slider({Name = "锁定半径（像素）", Min = 30, Max = 900, Step = 10, Default = settings.LandFOV, Suffix = " px", Callback = function(v) settings.LandFOV = v end})
+    landGroup:Slider({Name = "最大锁定距离", Min = 100, Max = 7000, Step = 100, Default = settings.LandMaxDistance, Suffix = " 格", Callback = function(v) settings.LandMaxDistance = v end})
+    landGroup:Paragraph({Name = "说明", Content = "只接管 TankSeat / ApcSeat / GunnerSeat / DriveSeat / CarSeat；飞机与直升机走各自的开关。"})
+
+    -- ── 一键购买：按钮与资金面板（独立分类）──
+    massBuyGroup:Paragraph({Name = "说明", Content = "一次性购买自己家的全部项目：地面载具、直升机、飞机，以及车库、围墙、武器、装备等所有购买点。只走游戏币通道，带 PassId 的 Robux 通行证和 Stun 项自动跳过。"})
+    massBuyGroup:Button({Name = "一键购买全部", Desc = "走全部类别；已拥有项服务端静默跳过，不会重复扣钱", Style = "Primary", Callback = function()
+        massBuyRunCategory(nil)
+    end})
+    massBuyGroup:Button({Name = "刷新价格统计", Desc = "逐项读取商店价格并汇总，不购买", Callback = function()
+        massBuyRefresh()
+    end})
+    local mbTotalLabel = massBuyGroup:Paragraph({Name = "所需全部资金", Content = "未扫描"})
+    local mbMoneyLabel = massBuyGroup:Paragraph({Name = "我的资金", Content = "—"})
+    local mbGapLabel = massBuyGroup:Paragraph({Name = "还差多少", Content = "—"})
+    local mbProgress = massBuyGroup:Progress({
+        Name = "购买进度",
+        Desc = "按开始时还剩多少可买项计算",
+        Default = 0,
+        Format = function(v)
+            local base = tonumber(massBuyState.baseline) or 0
+            local left = math.floor(base * (1 - v) + 0.5)
+            return string.format("还剩 %d 项", left)
+        end,
+    })
+    -- ── 购买策略 ──
+    massBuyGroup:Slider({Name = "单价上限", Desc = "只买单价不超过此值的项；0 表示不限", Min = 0, Max = 5000000, Step = 1000, Default = 0, Suffix = " $", Callback = function(v)
+        massBuyState.maxUnitPrice = v
+    end})
+    massBuyGroup:Slider({Name = "预算上限", Desc = "这一轮最多花这么多；0 表示不限", Min = 0, Max = 100000000, Step = 10000, Default = 0, Suffix = " $", Callback = function(v)
+        massBuyState.maxBudget = v
+    end})
+    massBuyGroup:Slider({Name = "保留资金比例", Desc = "始终留下这么多比例的资金不花", Min = 0, Max = 0.9, Step = 0.05, Default = 0, Callback = function(v)
+        massBuyState.reserveRatio = v
+    end})
+    massBuyGroup:Dropdown({Name = "购买顺序", Options = { "默认", "便宜优先", "贵优先" }, Default = "默认", Callback = function(v)
+        massBuyState.sortMode = v
+    end})
+    massBuyGroup:Toggle({Name = "仅预览不下单", Desc = "列出将要买什么、各自多少钱，不发任何请求", Default = false, Callback = function(v)
+        massBuyState.previewOnly = v
+    end})
+    local mbCatLabel = massBuyGroup:Paragraph({Name = "分类小计", Content = "扫描后显示各类剩余项数与金额"})
+    local mbLogLabel = massBuyGroup:Paragraph({Name = "最近购买", Content = "—"})
+
+    -- ── 分类按钮：默认全部折叠，用一个展开一个 ──
+    for _, cat in ipairs(MASS_BUY_CATEGORIES) do
+        local catGroup = shopTab:Groupbox({ Name = cat.name, Icon = cat.icon, Side = "Left", Collapsed = true })
+        catGroup:Button({Name = "购买" .. cat.name, Desc = "只买这一类；已拥有项服务端静默跳过", Callback = function()
+            massBuyRunCategory(cat.key)
+        end})
+    end
+    local otherGroup = shopTab:Groupbox({ Name = "未分类", Icon = "package", Side = "Left", Collapsed = true })
+    otherGroup:Button({Name = "购买未分类项", Desc = "名字规则没匹配上的条目集中在这里", Callback = function()
+        massBuyRunCategory("other")
+    end})
+
+    local function massBuyComma(n)
+        local s = tostring(math.floor(tonumber(n) or 0))
+        local out = s:reverse():gsub("(%d%d%d)", "%1,"):reverse()
+        return (out:gsub("^,", ""))
+    end
+    local function massBuyLabelSet(control, text)
+        if not control then return end
+        if type(control.Set) == "function" then
+            if pcall(control.Set, control, text) then return end
+        end
+        if type(control.set) == "function" then
+            if pcall(control.set, control, text) then return end
+        end
+    end
+    local function refreshMassBuyLabels()
+        local st = massBuyStatus()
+        if mbProgress then
+            local base = tonumber(st.baseline) or 0
+            local left = tonumber(st.items) or 0
+            if base > 0 then
+                mbProgress:Set((base - left) / base)
+            else
+                mbProgress:Set(0)
+            end
+        end
+        if st.scanning then
+            massBuyLabelSet(mbTotalLabel, "扫描中…")
+        elseif not st.scanned then
+            massBuyLabelSet(mbTotalLabel, "未扫描（点「刷新价格统计」）")
+        else
+            local text = string.format("$%s（共 %d 项）", massBuyComma(st.total), st.items)
+            if (st.invalidCount or 0) > 0 then
+                text = text .. string.format("  · 另有 %d 项需声望/任务解锁", st.invalidCount)
+            end
+            massBuyLabelSet(mbTotalLabel, text)
+        end
+        if st.tycoonError then
+            massBuyLabelSet(mbMoneyLabel, "$" .. massBuyComma(st.money) .. "  · 自己家：" .. tostring(st.tycoonError))
+        else
+            massBuyLabelSet(mbMoneyLabel, "$" .. massBuyComma(st.money))
+        end
+        if not st.scanned then
+            massBuyLabelSet(mbGapLabel, "—")
+        elseif st.gap <= 0 then
+            massBuyLabelSet(mbGapLabel, "资金充足")
+        else
+            massBuyLabelSet(mbGapLabel, "$" .. massBuyComma(st.gap))
+        end
+        -- 分类小计：只列出有剩余项的分类
+        if st.catTotals then
+            local parts = {}
+            for _, cat in ipairs(MASS_BUY_CATEGORIES) do
+                local entry = st.catTotals[cat.key]
+                if entry and entry.count > 0 then
+                    parts[#parts + 1] = string.format("%s %d 项 $%s", cat.name, entry.count, massBuyComma(entry.total))
+                end
+            end
+            local otherEntry = st.catTotals["other"]
+            if otherEntry and otherEntry.count > 0 then
+                parts[#parts + 1] = string.format("未分类 %d 项 $%s", otherEntry.count, massBuyComma(otherEntry.total))
+            end
+            massBuyLabelSet(mbCatLabel, #parts > 0 and table.concat(parts, "　") or "暂无剩余项")
+        end
+        -- 最近购买日志
+        local logEntries = st.log or {}
+        if #logEntries > 0 then
+            massBuyLabelSet(mbLogLabel, table.concat(logEntries, "　"))
+        elseif (st.bought or 0) > 0 then
+            massBuyLabelSet(mbLogLabel, string.format("本轮已买 %d 项", st.bought))
+        end
+    end
+    task.spawn(function()
+        while running ~= false do
+            task.wait(1)
+            pcall(refreshMassBuyLabels)
+        end
+    end)
+    task.spawn(function()
+        task.wait(2)
+        pcall(massBuyRefresh)
+    end)
+    landGroup:Toggle({Name = "陆地载具机动增强", Desc = "提高前进/倒车极速与加速度，刹车能力保持不变", Default = settings.LandMobilityBoost, Callback = function(value)
+        settings.LandMobilityBoost = value
+        applyLandMobility()
+    end})
+    landGroup:Slider({Name = "陆地机动倍率", Min = 1, Max = 3, Step = 0.1, Default = settings.LandMobilityMultiplier, Callback = function(value)
+        settings.LandMobilityMultiplier = value
+        applyLandMobility()
+    end})
+    local landStatusLabel = landGroup:Paragraph({Name = "状态", Content = "进入坦克或装甲车武器位"})
+    local alertGroup = vehicleTab:Groupbox({Name = "威胁告警 / 开火提示", Icon = "shield", Side = "Right"})
+    toggle(alertGroup, "被锁定告警", "ThreatAlert", "空中载具用服务端 RocketEvent；陆地载具没有该事件，改为扫描朝向你的敌人")
+    toggle(alertGroup, "可开火提示", "LockNotice", "解算出目标时主胶囊变绿并显示目标名")
+    alertGroup:Slider({Name = "朝向判定阈值", Min = 0.5, Max = 0.99, Step = 0.01, Default = settings.ThreatConeDot, Callback = function(v) settings.ThreatConeDot = v end})
+    alertGroup:Slider({Name = "威胁扫描距离", Min = 500, Max = 12000, Step = 100, Default = settings.ThreatMaxDistance, Suffix = " studs", Callback = function(v) settings.ThreatMaxDistance = v end})
+    alertGroup:Paragraph({Name = "告警说明", Content = "固定翼与直升机收到服务端锁定/来袭事件时立即显示；陆地载具没有该事件，靠扫描炮塔朝向你且距离最近的敌人。阈值越低越灵敏，误报也会变多。"})
+    toggle(airDefence, "Automatic flares", "AutoFlares", "Uses the same deployment as F when your Mig-23 receives an incoming missile warning")
+    toggle(airDefence, "Also react to lock warning", "FlaresOnLock", "Off: deploy only after launch. On: react as soon as an enemy starts locking")
+    airDefence:Paragraph({Name = "Shared cooldown", Content = "Respects the game's 25-second cooldown and client guard. Manual F and automatic deployment share the same timer."})
+    local airStatusLabel = airDefence:Paragraph({Name = "Flight status", Content = "Enter the pilot seat of a Mig-23"})
+    local flightTuneGroup = aircraft:Groupbox({Name = "飞行调校", Icon = "gauge", Side = "Right"})
+    flightTuneGroup:Toggle({Name = "最大速度增强", Desc = "提高米格-23的飞行极速，倍率由下方滑块控制", Default = settings.FlightSpeedBoost, Callback = function(value)
+        settings.FlightSpeedBoost = value
+        applyFlightTuning()
+    end})
+    flightTuneGroup:Slider({Name = "最大速度倍率", Min = 1, Max = 4, Step = 0.1, Default = settings.FlightSpeedMultiplier, Suffix = " 倍", Callback = function(value)
+        settings.FlightSpeedMultiplier = value
+        applyFlightTuning()
+    end})
+    flightTuneGroup:Toggle({Name = "转向速度增强", Desc = "提高俯仰、滚转和偏航速度，同时提高滚转加速度", Default = settings.FlightTurnBoost, Callback = function(value)
+        settings.FlightTurnBoost = value
+        applyFlightTuning()
+    end})
+    flightTuneGroup:Slider({Name = "转向速度倍率", Min = 1, Max = 4, Step = 0.1, Default = settings.FlightTurnMultiplier, Suffix = " 倍", Callback = function(value)
+        settings.FlightTurnMultiplier = value
+        applyFlightTuning()
+    end})
+    flightTuneGroup:Toggle({Name = "缩小转向半径", Desc = "提高米格-23的过载上限（GLimit）并同步降低失速速度，同速下能拉出更急的弯；默认 ×2", Default = settings.FlightRadiusBoost, Callback = function(value)
+        settings.FlightRadiusBoost = value
+        applyFlightTuning()
+    end})
+    flightTuneGroup:Slider({Name = "转向半径收紧倍率", Min = 1, Max = 3, Step = 0.1, Default = settings.FlightRadiusMultiplier, Suffix = " 倍", Callback = function(value)
+        settings.FlightRadiusMultiplier = value
+        applyFlightTuning()
+    end})
+    flightTuneGroup:Toggle({Name = "飞机防坠毁", Desc = "拦截客户端上报的坠毁请求：撞地形、贴水面、碰到停机坪上的隐形载具都不会爆炸；实体碰撞仍然存在", Default = settings.NoPlaneCrash, Callback = function(value)
+        settings.NoPlaneCrash = value
+        applyNoCrash()
+    end})
+    flightTuneGroup:Paragraph({Name = "调校说明", Content = "在米格-23上实时生效。关闭增强或卸载脚本会恢复游戏原始速度与转向参数。"})
+    local flightTuneLabel = flightTuneGroup:Paragraph({Name = "飞行调校状态", Content = "登上米格-23后生效"})
+    flightTuneGroup:Section({Name = "直升机机动"})
+    flightTuneGroup:Toggle({Name = "直升机机动增强", Desc = "提高直升机的最高速度、升降限速、加速度和鼠标转向灵敏度", Default = settings.HeliMobilityBoost, Callback = function(value)
+        settings.HeliMobilityBoost = value
+        applyHeliMobility()
+    end})
+    flightTuneGroup:Slider({Name = "直升机机动倍率", Min = 1, Max = 3, Step = 0.1, Default = settings.HeliMobilityMultiplier, Suffix = " 倍", Callback = function(value)
+        settings.HeliMobilityMultiplier = value
+        applyHeliMobility()
+    end})
+    flightTuneGroup:Paragraph({Name = "直升机调校说明", Content = "需在进入直升机前开启；若在机上切换，请先离开再重新登机，让转向和升力参数重新读取。"})
+    local heliMobilityLabel = flightTuneGroup:Paragraph({Name = "直升机机动状态", Content = "进入直升机后生效"})
+    toggle(vehicleVisuals,"Vehicle ESP in Mig-23","VehicleESPInMig","Automatically appears while seated in a Mig-23 and hides when you leave")
+    toggle(vehicleVisuals,"Vehicle boxes","VehicleBoxes")
+    toggle(vehicleVisuals,"Vehicle names","VehicleNames")
+    toggle(vehicleVisuals,"Vehicle health","VehicleHealth")
+    toggle(vehicleVisuals,"Vehicle distance","VehicleDistance")
+    toggle(vehicleVisuals,"Offscreen vehicle arrows","VehicleArrows")
+    toggle(vehicleVisuals,"Vehicle outlines","VehicleChams")
+    vehicleVisuals:ColorPicker({Name="Vehicle color",Default=settings.VehicleColor,Callback=function(v) settings.VehicleColor=v end})
+    vehicleVisuals:Slider({Name="ESP distance",Min=100,Max=12000,Step=100,Default=settings.VehicleMaxDistance,Suffix=" studs",Callback=function(v) settings.VehicleMaxDistance=v end})
+    toggle(rpgOptions,"RPG-7 Silent Aim","RPGAim","Aims RPG-7 rockets at live vehicles inside the RPG FOV")
+    toggle(rpgOptions,"Instant RPG impact","RPGInstant","Immediate impact on the selected vehicle; movement prediction is used only with normal flight")
+    toggle(rpgOptions,"Visibility check","RPGVisibleOnly")
+    toggle(rpgOptions,"Movement prediction","RPGPrediction")
+    toggle(rpgOptions,"Ignore own squad","RPGTeamCheck")
+    rpgOptions:Slider({Name="RPG FOV",Min=30,Max=900,Step=10,Default=settings.RPGFOV,Suffix=" px",Callback=function(v) settings.RPGFOV=v end})
+    rpgOptions:Slider({Name="RPG max distance",Min=100,Max=7000,Step=100,Default=settings.RPGMaxDistance,Suffix=" studs",Callback=function(v) settings.RPGMaxDistance=v end})
+    local vehicleLabel = rpgOptions:Paragraph({Name="Vehicle status",Content="Waiting for vehicles"})
+    tleft:Section({Name = "据点"})
+    local hardpointFolder = workspace:FindFirstChild("Hardpoints")
+    local hardpointModels = {}
+    if hardpointFolder then
+        for _, model in ipairs(hardpointFolder:GetChildren()) do if model:IsA("Model") then table.insert(hardpointModels, model.Name) end end
+    end
+    table.sort(hardpointModels)
+    for _, hardpointName in ipairs(hardpointModels) do
+        local label = hardpointName == "RadioTower" and "无线电塔" or hardpointName == "Town" and "城镇" or hardpointName
+        tleft:Button({Name = label, Desc = "传送到该据点", Icon = "locate-fixed", Callback = function()
+            teleportChoice(hardpointPosition(hardpointName), "据点 " .. label)
+        end})
+    end
+    if #hardpointModels == 0 then tleft:Paragraph({Name = "据点", Content = "当前地图没有可用据点"}) end
+    tleft:Section({Name = "基地"})
+    local baseNames = {}
+    local ownBase = ownBaseName()
+    for index = 1, 16 do
+        local model = workspace:FindFirstChild("Tycoon" .. index)
+        if model then table.insert(baseNames, model.Name) end
+    end
+    local selectedBase = ownBase or baseNames[1]
+    if #baseNames > 0 then
+        tleft:Dropdown({Name = "基地列表", Options = baseNames, Default = selectedBase, Callback = function(value) selectedBase = value end})
+        tleft:Button({Name = "我的基地", Desc = "传送到自己的基地出生点", Icon = "locate-fixed", Callback = function()
+            local name = ownBaseName()
+            if not name then notify("传送", "没有找到你的基地") return end
+            teleportChoice(basePosition(name), "我的基地 " .. name)
+        end})
+        tleft:Button({Name = "传送到所选基地", Desc = "传送到基地出生点", Icon = "map-pin", Callback = function()
+            teleportChoice(basePosition(selectedBase), "基地 " .. tostring(selectedBase))
+        end})
+    end
+    tleft:Section({Name = "空投与补给"})
+    tleft:Button({Name = "最近空投", Desc = "传送到最近的空投或地面补给", Icon = "package", Callback = function()
+        local position, name = nearestDrop()
+        if position then teleportChoice(position, "空投 " .. tostring(name)); return end
+        notify("传送", "当前没有空投或地面补给")
+    end})
+    tleft:Button({Name = "空投区域", Desc = "传送到空投投放区域", Icon = "map-pin", Callback = function()
+        local folder = workspace:FindFirstChild("AirdropAreas")
+        local part = folder and folder:FindFirstChildWhichIsA("BasePart", true)
+        if part then teleportChoice(terrainPoint(part.Position), "空投区域", true) else notify("传送", "当前没有空投区域") end
+    end})
+    tright:Section({Name = "自定义坐标"})
+    local root = characterRoot()
+    local startPos = root and root.Position or Vector3.zero
+    local customX, customY, customZ = startPos.X, startPos.Y, startPos.Z
+    local inputX = tright:Input({Name = "X", PlaceholderText = "X 坐标", Default = string.format("%.1f", customX), Numeric = true, Callback = function(value) customX = tonumber(value) or customX end})
+    local inputY = tright:Input({Name = "Y", PlaceholderText = "Y 坐标", Default = string.format("%.1f", customY), Numeric = true, Callback = function(value) customY = tonumber(value) or customY end})
+    local inputZ = tright:Input({Name = "Z", PlaceholderText = "Z 坐标", Default = string.format("%.1f", customZ), Numeric = true, Callback = function(value) customZ = tonumber(value) or customZ end})
+    tright:Button({Name = "记录当前位置", Desc = "把当前坐标填入上方输入框", Icon = "locate", Callback = function()
+        local current = characterRoot()
+        if not current then notify("传送", "角色尚未加载") return end
+        customX, customY, customZ = current.Position.X, current.Position.Y, current.Position.Z
+        inputX:Set(string.format("%.1f", customX))
+        inputY:Set(string.format("%.1f", customY))
+        inputZ:Set(string.format("%.1f", customZ))
+        notify("传送", "已记录当前位置")
+    end})
+    tright:Button({Name = "传送到自定义位置", Desc = "坐标为世界坐标，精确传送", Icon = "navigation", Callback = function()
+        customX = tonumber(inputX:Get()) or customX
+        customY = tonumber(inputY:Get()) or customY
+        customZ = tonumber(inputZ:Get()) or customZ
+        teleportTo(Vector3.new(customX, customY, customZ), "自定义位置", true)
+    end})
+    tright:Paragraph({Name = "传送说明", Content = "传送使用角色位置移动。若目标在载具内或角色尚未加载，会拒绝执行。"})
+    local live = system:Groupbox({Name = "Live status", Icon = "activity", Side = "Left"})
+    local statusLabel = live:Paragraph({Name = "Profile ready", Content = "Initializing…"})
+    local controls = system:Groupbox({Name = "Controls", Icon = "keyboard", Side = "Right"})
+    controls:Paragraph({Name = "Right Shift", Content = "Minimize / restore the Aster window. ESP continues while the menu is minimized."})
+    controls:Section({Name = "秒互动"})
+    controls:Toggle({Name = "秒互动", Desc = "把游戏内所有 ProximityPrompt 的长按时间改为 0，并允许隔墙互动", Default = settings.InstantInteract, Callback = function(value)
+        settings.InstantInteract = value
+        local count = applyInstantInteract(value)
+        if value then
+            notify("秒互动", "已加速 " .. tostring(count) .. " 个互动点")
+        else
+            notify("秒互动", "已恢复 " .. tostring(count) .. " 个互动点")
+        end
+    end})
+    controls:Paragraph({Name = "互动说明", Content = "开启后仍需按下提示键，但不再需要长按等待。关闭或卸载脚本会恢复原始设置。"})
+    controls:Button({Name = "Unload profile", Icon = "power", Callback = shutdown})
+    ---------------------------------------------------------------- AsterUI 可切换界面（GitHub Zhoufuz/AsterUI）
+    local asterUIState = (function()
+        local uiWin = nil
+        local uiLib = nil
+        local setUIMode
+        local baseRestore = window.Restore
+        local islandSaved = nil
+        local islandMarks = {}
+        -- 黑金主题：哑光黑 + 香槟金
+        local ASTERUI_INK = Color3.fromRGB(230, 207, 158)
+        local ASTERUI_MUTED = Color3.fromRGB(156, 143, 117)
+        local ASTERUI_ACCENT = Color3.fromRGB(201, 168, 106)
+        local ASTERUI_GLASS = Color3.fromRGB(18, 19, 23)
+        local ASTERUI_THEME = {
+            Background = Color3.fromRGB(14, 15, 18),
+            Surface = Color3.fromRGB(20, 21, 25),
+            Surface2 = Color3.fromRGB(27, 28, 34),
+            Surface3 = Color3.fromRGB(36, 37, 44),
+            Stroke = Color3.fromRGB(90, 77, 51),
+            StrokeHover = Color3.fromRGB(140, 119, 76),
+            Accent = ASTERUI_ACCENT,
+            AccentDark = Color3.fromRGB(42, 43, 50),
+            Text = ASTERUI_INK,
+            Muted = ASTERUI_MUTED,
+            Success = Color3.fromRGB(110, 160, 120),
+            Warning = Color3.fromRGB(201, 168, 106),
+            Error = Color3.fromRGB(224, 90, 90),
+        }
+        -- Luau 里 Color3 不能按值做 table key，这里用 RGB 数值比较
+        local function mapIslandColor(c)
+            if typeof(c) ~= "Color3" then return nil end
+            local r = math.floor(c.R * 255 + 0.5)
+            local g = math.floor(c.G * 255 + 0.5)
+            local b = math.floor(c.B * 255 + 0.5)
+            if r == 111 and g == 222 and b == 173 then return ASTERUI_ACCENT end
+            if r == 34 and g == 160 and b == 110 then return ASTERUI_ACCENT end
+            if r == 138 and g == 162 and b == 155 then return ASTERUI_MUTED end
+            if r == 233 and g == 244 and b == 237 then return ASTERUI_INK end
+            if r == 18 and g == 26 and b == 28 then return ASTERUI_GLASS end
+            if r == 22 and g == 32 and b == 34 then return Color3.fromRGB(27, 28, 34) end
+            if r == 35 and g == 49 and b == 49 then return Color3.fromRGB(36, 37, 44) end
+            if r == 40 and g == 57 and b == 56 then return Color3.fromRGB(90, 77, 51) end
+            if r == 13 and g == 19 and b == 21 then return ASTERUI_GLASS end
+            if r == 12 and g == 37 and b == 29 then return Color3.fromRGB(42, 43, 50) end
+            return nil
+        end
+
+        local function saveSet(obj, prop, value)
+            if not islandSaved then islandSaved = {} end
+            local found = false
+            for _, e in ipairs(islandSaved) do
+                if e.obj == obj and e.prop == prop then found = true; break end
+            end
+            if not found then islandSaved[#islandSaved + 1] = { obj = obj, prop = prop, value = obj[prop] } end
+            pcall(function() obj[prop] = value end)
+        end
+
+        local function inState(obj, stateName, stopAt)
+            local p = obj.Parent
+            while p and p ~= stopAt do
+                if p.Name == stateName then return true end
+                p = p.Parent
+            end
+            return false
+        end
+
+        local function makeMark(parent, anchor, position, size, z)
+            local root = Instance.new("Frame")
+            root.Name = "AsterUILogo"
+            root.BackgroundTransparency = 1
+            root.BorderSizePixel = 0
+            root.AnchorPoint = anchor
+            root.Position = position
+            root.Size = UDim2.fromOffset(size, size)
+            root.ZIndex = z or 1
+            root.Parent = parent
+            for i = 1, 3 do
+                local blade = Instance.new("Frame")
+                blade.Name = "Blade"
+                blade.AnchorPoint = Vector2.new(0.5, 0.5)
+                blade.Position = UDim2.fromScale(0.19 + 0.31 * (i - 1), 0.5)
+                blade.Size = UDim2.fromOffset(size * 0.26, size * (i == 2 and 0.96 or 0.66))
+                blade.BackgroundColor3 = ASTERUI_ACCENT:Lerp(Color3.new(1, 1, 1), (i - 1) * 0.19)
+                blade.BorderSizePixel = 0
+                blade.Rotation = 25
+                blade.ZIndex = (z or 1) + 1
+                local corner = Instance.new("UICorner")
+                corner.CornerRadius = UDim.new(1, 0)
+                corner.Parent = blade
+                blade.Parent = root
+            end
+            return root
+        end
+
+        local function restyleIsland()
+            local gui = window.Gui
+            local island = gui and gui:FindFirstChild("Island")
+            if not island then return end
+            saveSet(island, "BackgroundColor3", ASTERUI_GLASS)
+            saveSet(island, "BackgroundTransparency", 0.04)
+            for _, d in ipairs(island:GetDescendants()) do
+                if d.Name ~= "AsterIslandTint" then
+                    if d:IsA("TextLabel") or d:IsA("TextButton") then
+                        local mapped = mapIslandColor(d.TextColor3)
+                        saveSet(d, "TextColor3", mapped or ASTERUI_INK)
+                        saveSet(d, "Font", Enum.Font.BuilderSans)
+                    elseif d:IsA("ImageLabel") or d:IsA("ImageButton") then
+                        if d:IsA("ImageLabel") and (inState(d, "Compact", island) or inState(d, "Expanded", island)) then
+                            saveSet(d, "ImageTransparency", 1)
+                            if not d.Parent:FindFirstChild("AsterUILogo") then
+                                local mk = makeMark(d.Parent, d.AnchorPoint, d.Position, d.Size.X.Offset, d.ZIndex)
+                                islandMarks[#islandMarks + 1] = mk
+                            end
+                        elseif inState(d, "Locked", island) then
+                            saveSet(d, "ImageColor3", ASTERUI_ACCENT)
+                        else
+                            saveSet(d, "ImageColor3", ASTERUI_ACCENT)
+                        end
+                    elseif d:IsA("Frame") then
+                        local locked = inState(d, "Locked", island)
+                        local c = d.BackgroundColor3
+                        local r = math.floor(c.R * 255 + 0.5)
+                        local g = math.floor(c.G * 255 + 0.5)
+                        local b = math.floor(c.B * 255 + 0.5)
+                        if locked and r == 34 and g == 160 and b == 110 then
+                            if d.Size.X.Scale >= 1 and d.Size.Y.Scale >= 1 then
+                                -- 锁定态整块 wash：去掉彩色，保持玻璃底
+                                saveSet(d, "BackgroundColor3", ASTERUI_GLASS)
+                                saveSet(d, "BackgroundTransparency", 1)
+                            else
+                                -- 锁定态徽章：AsterUI 浅蓝强调底（与面板选中态一致）
+                                saveSet(d, "BackgroundColor3", Color3.fromRGB(224, 233, 255))
+                            end
+                        elseif locked and r == 111 and g == 222 and b == 173 then
+                            saveSet(d, "BackgroundColor3", ASTERUI_ACCENT)
+                        else
+                            local mapped = mapIslandColor(d.BackgroundColor3)
+                            if mapped then saveSet(d, "BackgroundColor3", mapped) end
+                        end
+                    end
+                end
+            end
+            local pill = gui and gui:FindFirstChild("AsterLockPill")
+            if pill then
+                saveSet(pill, "BackgroundColor3", ASTERUI_GLASS)
+                saveSet(pill, "BackgroundTransparency", 0.05)
+                local stroke = pill:FindFirstChildOfClass("UIStroke")
+                if stroke then saveSet(stroke, "Color", ASTERUI_ACCENT) end
+                local label = pill:FindFirstChild("Text")
+                if label then
+                    saveSet(label, "TextColor3", ASTERUI_INK)
+                    saveSet(label, "Font", Enum.Font.BuilderSans)
+                end
+            end
+        end
+
+        local function restoreIsland()
+            if islandSaved then
+                for _, e in ipairs(islandSaved) do
+                    pcall(function() e.obj[e.prop] = e.value end)
+                end
+            end
+            islandSaved = nil
+            for _, mk in ipairs(islandMarks) do pcall(function() mk:Destroy() end) end
+            islandMarks = {}
+        end
+
+        task.spawn(function()
+            while true do
+                task.wait(0.5)
+                if uiWin then
+                    restyleIsland()
+                    if uiWin.launcher then pcall(function() uiWin.launcher.Visible = false end) end
+                end
+            end
+        end)
+
+        local function getLib()
+            if uiLib then return uiLib end
+            if type(asterUILoader) ~= "function" then return nil end
+            local ok, lib = pcall(asterUILoader)
+            if ok and type(lib) == "table" and type(lib.new) == "function" then uiLib = lib end
+            return uiLib
+        end
+
+        local function build()
+            local lib = getLib()
+            if not lib then return nil end
+            local okNew, win = pcall(function()
+                return lib.new({Name = "AsterWarfareAsterUI", Title = "Aster", Accent = Color3.fromHex("C9A86A"), Opacity = 0.9, DisplayOrder = 45})
+            end)
+            if not okNew or not win then return nil end
+            getgenv().__AsterUIWin = win
+            -- 去掉 AsterUI 自带浮标（窗口隐藏时出现的 Logo 按钮）
+            do
+                local baseSetVisible = win.SetVisible
+                win.SetVisible = function(self, visible)
+                    baseSetVisible(self, visible)
+                    if self.launcher then pcall(function() self.launcher.Visible = false end) end
+                end
+                if win.launcher then pcall(function() win.launcher.Visible = false end) end
+            end
+
+
+            local function tg(g, label, key, desc, after)
+                return g:Toggle({Label = label, Flag = "au_" .. key, Default = settings[key] == true, Tooltip = desc, Changed = function(v)
+                    settings[key] = v
+                    if after then after() end
+                end})
+            end
+            local function sl(g, label, key, min, max, step, unit, after)
+                return g:Slider({Label = label, Flag = "au_" .. key, Min = min, Max = max, Step = step, Default = settings[key], Unit = unit or "", Changed = function(v)
+                    settings[key] = v
+                    if after then after() end
+                end})
+            end
+            local function dd(g, label, key, options, after)
+                return g:Dropdown({Label = label, Flag = "au_" .. key, Options = options, Default = settings[key], Changed = function(v)
+                    settings[key] = v
+                    if after then after() end
+                end})
+            end
+            local function cp(g, label, key)
+                return g:ColorPicker({Label = label, Flag = "au_" .. key, Default = settings[key], Changed = function(v) settings[key] = v end})
+            end
+
+            -- 视觉
+            local tVisual = win:Tab("视觉", {Icon = "eye", Id = "visuals"})
+            local gEsp = tVisual:Group("角色透视", "eye")
+            tg(gEsp, "ESP", "ESP")
+            tg(gEsp, "玩家", "Players")
+            tg(gEsp, "NPC / 僵尸", "NPCs")
+            tg(gEsp, "四角方框", "Boxes")
+            tg(gEsp, "名称", "Names")
+            tg(gEsp, "血条", "Health")
+            tg(gEsp, "距离", "Distance")
+            tg(gEsp, "掩体判断", "CoverCheck", "露在掩体外的部位标绿；锁定颜色和原描边不受影响")
+            tg(gEsp, "角色描边", "Chams")
+            tg(gEsp, "骨骼", "Skeleton")
+            tg(gEsp, "离屏箭头", "Arrows")
+            tg(gEsp, "菜单打开时隐藏叠加", "HideOnMenu")
+            tg(gEsp, "射线", "Tracers", "从自定义屏幕位置绘制到每个可见目标的射线")
+            sl(gEsp, "射线刷新率", "TracerHz", 5, 40, 1, " Hz")
+            dd(gEsp, "射线起点", "TracerOrigin", {"底部", "中心", "顶部", "自定义"})
+            sl(gEsp, "射线 X (%)", "TracerX", 0, 100, 1, " %")
+            sl(gEsp, "射线 Y (%)", "TracerY", 0, 100, 1, " %")
+            cp(gEsp, "玩家颜色", "PlayerColor")
+            cp(gEsp, "NPC 颜色", "NPCColor")
+            cp(gEsp, "锁定目标颜色", "TargetColor")
+            cp(gEsp, "掩体可见颜色", "CoverColor")
+            sl(gEsp, "最大距离", "MaxDistance", 100, 7000, 100, " 格")
+
+            -- ── 透视预览（固定浮层：真实角色正面 ViewportFrame + ESP 叠加，仿 REMOTIO ESP Preview）──
+            do
+                local gPrev = tVisual:Group("透视预览", "eye")
+                local pRow, pLabel = gPrev:_row({ Label = "", Searchable = false }, 330)
+                if pLabel then pLabel.Visible = false end
+                for _, ch in ipairs(pRow:GetChildren()) do
+                    if ch.Name == "Divider" then ch.Visible = false end
+                end
+                gPrev.frame.Visible = false -- 占位（让页面排成两列），真正的卡片用固定浮层
+
+                local GOLD = Color3.fromRGB(201, 168, 106)
+                local CREAM = Color3.fromRGB(239, 227, 200)
+                local MUTED = Color3.fromRGB(156, 143, 117)
+                local CARD_BG = Color3.fromRGB(14, 15, 18)
+
+                -- 放进 AsterUI 的同一个 ScreenGui（ZIndex=2：高于窗口本体，低于 ZIndex 20+ 的弹出层/分类面板）
+                local gui = win.gui
+
+                local card = Instance.new("Frame")
+                card.Name = "Card"
+                card.BackgroundColor3 = CARD_BG
+                card.BackgroundTransparency = 0.03
+                card.BorderSizePixel = 0
+                card.ClipsDescendants = true
+                card.Visible = false
+                card.ZIndex = 2
+                card.Parent = gui
+                local ccorner = Instance.new("UICorner")
+                ccorner.CornerRadius = UDim.new(0, 16)
+                ccorner.Parent = card
+                local cstroke = Instance.new("UIStroke")
+                cstroke.Color = Color3.fromRGB(96, 80, 50)
+                cstroke.Thickness = 1
+                cstroke.Parent = card
+
+                -- 网格
+                for i = 1, 20 do
+                    local v = Instance.new("Frame")
+                    v.BackgroundColor3 = GOLD
+                    v.BackgroundTransparency = 0.93
+                    v.BorderSizePixel = 0
+                    v.Position = UDim2.fromOffset(i * 32, 0)
+                    v.Size = UDim2.new(0, 1, 1, 0)
+                    v.Parent = card
+                    local h = Instance.new("Frame")
+                    h.BackgroundColor3 = GOLD
+                    h.BackgroundTransparency = 0.93
+                    h.BorderSizePixel = 0
+                    h.Position = UDim2.fromOffset(0, i * 32)
+                    h.Size = UDim2.new(1, 0, 0, 1)
+                    h.Parent = card
+                end
+
+                local title = Instance.new("TextLabel")
+                title.BackgroundTransparency = 1
+                title.Font = Enum.Font.BuilderSansMedium
+                title.TextSize = 13
+                title.TextColor3 = GOLD
+                title.Text = "透视预览"
+                title.TextXAlignment = Enum.TextXAlignment.Left
+                title.Position = UDim2.fromOffset(18, 10)
+                title.Size = UDim2.fromOffset(120, 18)
+                title.Parent = card
+
+                -- 角色预览区
+                local VPW, VPH = 190, 236
+                local vp = Instance.new("ViewportFrame")
+                vp.BackgroundTransparency = 1
+                vp.BorderSizePixel = 0
+                vp.AnchorPoint = Vector2.new(0.5, 0.5)
+                vp.Position = UDim2.new(0.5, 0, 0.5, 10)
+                vp.Size = UDim2.fromOffset(VPW, VPH)
+                vp.Parent = card
+                local world = Instance.new("WorldModel")
+                world.Parent = vp
+                local vcam = Instance.new("Camera")
+                vcam.FieldOfView = 30
+                vcam.CameraType = Enum.CameraType.Scriptable
+                vp.CurrentCamera = vcam
+                vp.Ambient = Color3.fromRGB(165, 155, 135)
+                vp.LightColor = Color3.fromRGB(255, 240, 210)
+                vp.LightDirection = Vector3.new(-0.5, -1, -0.7)
+
+                local model = nil
+                local modelCF = nil
+                local modelSize = nil
+
+                local function cloneCharacter()
+                    local plr = game:GetService("Players").LocalPlayer
+                    local ch = plr and plr.Character
+                    if not ch then return end
+                    if model then model:Destroy() model = nil end
+                    local ok, cl = pcall(function()
+                        local arch = ch.Archivable
+                        ch.Archivable = true
+                        local c = ch:Clone()
+                        ch.Archivable = arch
+                        return c
+                    end)
+                    if not ok or not cl then return end
+                    for _, d in ipairs(cl:GetDescendants()) do
+                        if d:IsA("BasePart") then
+                            pcall(function()
+                                d.Anchored = true
+                                d.CanCollide = false
+                            end)
+                        elseif d:IsA("Motor6D") then
+                            pcall(function() d.Transform = CFrame.new() end)
+                        elseif d:IsA("Animator") or d:IsA("AnimationController") then
+                            pcall(function() d:Destroy() end)
+                        end
+                    end
+                    cl.Parent = world
+                    model = cl
+                    -- 把克隆体摆正：去掉俯仰/翻滚，只保留朝向（否则角色低头/前倾会被带进来）
+                    local cf0 = cl:GetBoundingBox()
+                    local flatLook = Vector3.new(cf0.LookVector.X, 0, cf0.LookVector.Z)
+                    if flatLook.Magnitude < 1e-3 then flatLook = Vector3.new(0, 0, -1) end
+                    pcall(function()
+                        cl:PivotTo(CFrame.lookAt(cf0.Position, cf0.Position + flatLook.Unit))
+                    end)
+                    -- 头部被游戏/人形驱动会低头：断开颈部关节并把头摆正
+                    local headPart = cl:FindFirstChild("Head")
+                    local torsoPart = cl:FindFirstChild("UpperTorso") or cl:FindFirstChild("Torso")
+                    if headPart and torsoPart then
+                        for _, m in ipairs(cl:GetDescendants()) do
+                            if m:IsA("Motor6D") and m.Part1 == headPart then
+                                pcall(function() m:Destroy() end)
+                                break
+                            end
+                        end
+                        local look = Vector3.new(torsoPart.CFrame.LookVector.X, 0, torsoPart.CFrame.LookVector.Z)
+                        if look.Magnitude < 1e-3 then look = Vector3.new(0, 0, -1) end
+                        pcall(function()
+                            headPart.CFrame = CFrame.lookAt(headPart.Position, headPart.Position + look.Unit)
+                        end)
+                    end
+                    -- 只按身体部件算包围盒（排除枪/背包等挂件），这样人物能占满取景框
+                    local bodyNames = {
+                        Head = true, UpperTorso = true, LowerTorso = true,
+                        LeftUpperArm = true, LeftLowerArm = true, LeftHand = true,
+                        RightUpperArm = true, RightLowerArm = true, RightHand = true,
+                        LeftUpperLeg = true, LeftLowerLeg = true, LeftFoot = true,
+                        RightUpperLeg = true, RightLowerLeg = true, RightFoot = true,
+                        Torso = true, ["Left Arm"] = true, ["Right Arm"] = true, ["Left Leg"] = true, ["Right Leg"] = true,
+                    }
+                    local minV = Vector3.new(math.huge, math.huge, math.huge)
+                    local maxV = Vector3.new(-math.huge, -math.huge, -math.huge)
+                    for _, d in ipairs(cl:GetDescendants()) do
+                        if d:IsA("BasePart") and bodyNames[d.Name] then
+                            local p, h = d.Position, d.Size * 0.5
+                            minV = Vector3.new(math.min(minV.X, p.X - h.X), math.min(minV.Y, p.Y - h.Y), math.min(minV.Z, p.Z - h.Z))
+                            maxV = Vector3.new(math.max(maxV.X, p.X + h.X), math.max(maxV.Y, p.Y + h.Y), math.max(maxV.Z, p.Z + h.Z))
+                        end
+                    end
+                    local bsize = maxV - minV
+                    if bsize.Y <= 0 or bsize.Y > 1e6 then
+                        local cf2, sz2 = cl:GetBoundingBox()
+                        minV = cf2.Position - sz2 * 0.5
+                        maxV = cf2.Position + sz2 * 0.5
+                        bsize = sz2
+                    end
+                    local center = (minV + maxV) * 0.5
+                    modelCF = CFrame.new(center)
+                    modelSize = bsize
+                    -- 相机：站在角色正前方看过去（角色 LookVector 方向）
+                    local dist = math.max(bsize.Y * 2.15, 4.6)
+                    vcam.CFrame = CFrame.lookAt(center + flatLook.Unit * dist, center)
+                    vcam.FieldOfView = 32
+                end
+
+                -- 叠加层（方框 / 名字 / 距离 / 血条 / 骨骼 / 射线）
+                local function mkFrame(parent, color, alpha, radius)
+                    local f = Instance.new("Frame")
+                    f.BackgroundColor3 = color
+                    f.BackgroundTransparency = alpha or 0
+                    f.BorderSizePixel = 0
+                    if radius then
+                        local c = Instance.new("UICorner")
+                        c.CornerRadius = UDim.new(0, radius)
+                        c.Parent = f
+                    end
+                    f.Parent = parent
+                    f.ZIndex = 3
+                    return f
+                end
+
+                local function mkText(parent, text, size, color, font)
+                    local t = Instance.new("TextLabel")
+                    t.BackgroundTransparency = 1
+                    t.Font = font or Enum.Font.BuilderSans
+                    t.TextSize = size
+                    t.TextColor3 = color
+                    t.Text = text
+                    t.TextXAlignment = Enum.TextXAlignment.Center
+                    t.ZIndex = 4
+                    t.Parent = parent
+                    return t
+                end
+
+                local corners = {}
+                for i = 1, 8 do corners[i] = mkFrame(card, Color3.new(1, 1, 1), 0) end
+                local cornerDefs = { { 0, 0, 20, 2 }, { 0, 0, 2, 20 }, { -20, 0, 20, 2 }, { -2, 0, 2, 20 }, { 0, -2, 20, 2 }, { 0, -20, 2, 20 }, { -20, -2, 20, 2 }, { -2, -20, 2, 20 } }
+                for i, d in ipairs(cornerDefs) do
+                    corners[i].AnchorPoint = Vector2.new(d[1] < 0 and 1 or 0, d[2] < 0 and 1 or 0)
+                    corners[i].Size = UDim2.fromOffset(d[3], d[4])
+                    corners[i].Visible = false
+                end
+
+                local hpTrack = mkFrame(card, Color3.fromRGB(20, 24, 36), 0.25)
+                local hpFill = mkFrame(hpTrack, Color3.fromRGB(54, 122, 101), 0)
+                hpFill.AnchorPoint = Vector2.new(0, 1)
+                hpFill.Position = UDim2.new(0, 0, 1, 0)
+                hpFill.Size = UDim2.new(1, 0, 0.76, 0)
+                local hpText = mkText(card, "76", 11, CREAM)
+                hpText.Size = UDim2.fromOffset(30, 14)
+                hpText.TextXAlignment = Enum.TextXAlignment.Right
+                hpText.Visible = false
+
+                local nameL = mkText(card, "示例玩家", 14, CREAM, Enum.Font.BuilderSansMedium)
+                nameL.Size = UDim2.fromOffset(200, 18)
+                nameL.Visible = false
+                local distL = mkText(card, "[ 508 格 ]", 12, CREAM)
+                distL.Size = UDim2.fromOffset(200, 16)
+                distL.Visible = false
+
+                local bones = {}
+                for i = 1, 14 do
+                    local b = mkFrame(card, Color3.new(1, 1, 1), 0)
+                    b.AnchorPoint = Vector2.new(0.5, 0.5)
+                    b.Visible = false
+                    bones[i] = b
+                end
+
+                local snap = mkFrame(card, Color3.new(1, 1, 1), 0)
+                snap.AnchorPoint = Vector2.new(0.5, 0.5)
+                snap.Visible = false
+
+                local arrow = mkText(card, "▲", 16, GOLD)
+                arrow.Size = UDim2.fromOffset(20, 20)
+                arrow.Position = UDim2.fromOffset(14, 10)
+                arrow.Rotation = 38
+                arrow.Visible = false
+
+                local SKEL_R15 = {
+                    { "Head", "UpperTorso" }, { "UpperTorso", "LowerTorso" },
+                    { "UpperTorso", "LeftUpperArm" }, { "LeftUpperArm", "LeftLowerArm" }, { "LeftLowerArm", "LeftHand" },
+                    { "UpperTorso", "RightUpperArm" }, { "RightUpperArm", "RightLowerArm" }, { "RightLowerArm", "RightHand" },
+                    { "LowerTorso", "LeftUpperLeg" }, { "LeftUpperLeg", "LeftLowerLeg" }, { "LeftLowerLeg", "LeftFoot" },
+                    { "LowerTorso", "RightUpperLeg" }, { "RightUpperLeg", "RightLowerLeg" }, { "RightLowerLeg", "RightFoot" },
+                }
+                local SKEL_R6 = {
+                    { "Head", "Torso" }, { "Torso", "Left Arm" }, { "Torso", "Right Arm" }, { "Torso", "Left Leg" }, { "Torso", "Right Leg" },
+                }
+
+                local function project(pos)
+                    local rel = vcam.CFrame:PointToObjectSpace(pos)
+                    if rel.Z > -0.05 then return nil end
+                    local tanHalf = math.tan(math.rad(vcam.FieldOfView * 0.5))
+                    local aspect = VPW / VPH
+                    local nx = (rel.X / -rel.Z) / (tanHalf * aspect)
+                    local ny = (rel.Y / -rel.Z) / tanHalf
+                    return Vector2.new((nx * 0.5 + 0.5) * VPW, (0.5 - ny * 0.5) * VPH)
+                end
+
+                local function pcol(key, fallback)
+                    local v = settings[key]
+                    if typeof(v) == "Color3" then return v end
+                    return fallback
+                end
+
+                local function setLine(f, x0, y0, x1, y1, th)
+                    local dx, dy = x1 - x0, y1 - y0
+                    f.Size = UDim2.fromOffset(math.max(math.sqrt(dx * dx + dy * dy), 1), th or 2)
+                    f.Position = UDim2.fromOffset((x0 + x1) / 2, (y0 + y1) / 2)
+                    f.Rotation = math.deg(math.atan2(dy, dx))
+                end
+
+                local lastChar = nil
+                local lastRefresh = 0
+
+                local function renderPreview()
+                    local plr = game:GetService("Players").LocalPlayer
+                    local ch = plr and plr.Character
+                    if ch ~= lastChar or model == nil then
+                        lastChar = ch
+                        cloneCharacter()
+                    end
+                    local master = settings.ESP == true
+                    local pc = pcol("PlayerColor", GOLD)
+                    local cardSize = card.AbsoluteSize
+                    local CW, CH = cardSize.X, cardSize.Y
+                    local vpLeft = CW * 0.5 - VPW * 0.5
+                    local vpTop = CH * 0.5 + 10 - VPH * 0.5
+
+                    local boxRect = nil
+                    if model and modelCF and modelSize then
+                        local cf, sz = modelCF, modelSize
+                        local minX, minY, maxX, maxY = math.huge, math.huge, -math.huge, -math.huge
+                        for _, sx in ipairs({ -1, 1 }) do
+                            for _, sy in ipairs({ -1, 1 }) do
+                                for _, sz2 in ipairs({ -1, 1 }) do
+                                    local p = project(cf.Position + cf.RightVector * (sz.X * 0.5 * sx) + cf.UpVector * (sz.Y * 0.5 * sy) + cf.LookVector * (sz.Z * 0.5 * sz2))
+                                    if p then
+                                        minX = math.min(minX, p.X); maxX = math.max(maxX, p.X)
+                                        minY = math.min(minY, p.Y); maxY = math.max(maxY, p.Y)
+                                    end
+                                end
+                            end
+                        end
+                        if maxX > minX and maxY > minY then
+                            boxRect = { x0 = vpLeft + minX, y0 = vpTop + minY, x1 = vpLeft + maxX, y1 = vpTop + maxY }
+                        end
+                    end
+
+                    local boxOn = master and settings.Boxes == true and boxRect ~= nil
+                    for i, c in ipairs(corners) do
+                        c.Visible = boxOn
+                        if boxOn then
+                            local d = cornerDefs[i]
+                            c.BackgroundColor3 = pc
+                            if d[1] == 0 then c.Position = UDim2.fromOffset(boxRect.x0 + d[3], boxRect.y0)
+                            elseif d[1] == -20 then c.Position = UDim2.fromOffset(boxRect.x1 + d[1], boxRect.y0)
+                            elseif d[1] == -2 then c.Position = UDim2.fromOffset(boxRect.x1 + d[1], boxRect.y0) end
+                            -- 下排
+                            if i == 5 then c.Position = UDim2.fromOffset(boxRect.x0, boxRect.y1 - 2)
+                            elseif i == 6 then c.Position = UDim2.fromOffset(boxRect.x0, boxRect.y1 - 20)
+                            elseif i == 7 then c.Position = UDim2.fromOffset(boxRect.x1 - 20, boxRect.y1 - 2)
+                            elseif i == 8 then c.Position = UDim2.fromOffset(boxRect.x1 - 2, boxRect.y1 - 20) end
+                        end
+                    end
+
+                    if boxRect then
+                        local cx = (boxRect.x0 + boxRect.x1) * 0.5
+                        nameL.Visible = master and settings.Names == true
+                        nameL.TextColor3 = pc
+                        nameL.Position = UDim2.fromOffset(cx - 100, boxRect.y0 - 24)
+                        distL.Visible = master and settings.Distance == true
+                        distL.TextColor3 = pc
+                        distL.Position = UDim2.fromOffset(cx - 100, boxRect.y1 + 4)
+                        local hpOn = master and settings.Health == true
+                        hpTrack.Visible = hpOn
+                        hpText.Visible = hpOn
+                        if hpOn then
+                            hpTrack.Position = UDim2.fromOffset(boxRect.x0 - 12, boxRect.y0)
+                            hpTrack.Size = UDim2.fromOffset(4, boxRect.y1 - boxRect.y0)
+                            hpFill.BackgroundColor3 = pc
+                            hpText.Position = UDim2.fromOffset(boxRect.x0 - 46, boxRect.y0 + (1 - 0.76) * (boxRect.y1 - boxRect.y0) - 7)
+                            hpText.TextColor3 = pc
+                        end
+                    else
+                        nameL.Visible = false
+                        distL.Visible = false
+                        hpTrack.Visible = false
+                        hpText.Visible = false
+                    end
+
+                    -- 骨骼
+                    local skOn = master and settings.Skeleton == true and model ~= nil
+                    local joints = nil
+                    if skOn then
+                        joints = model:FindFirstChild("UpperTorso") and SKEL_R15 or SKEL_R6
+                    end
+                    for i = 1, #bones do
+                        local b = bones[i]
+                        local okLine = false
+                        if joints and joints[i] then
+                            local a = model:FindFirstChild(joints[i][1])
+                            local bb = model:FindFirstChild(joints[i][2])
+                            if a and bb and a:IsA("BasePart") and bb:IsA("BasePart") then
+                                local pa = project(a.Position)
+                                local pb = project(bb.Position)
+                                if pa and pb then
+                                    b.BackgroundColor3 = pc
+                                    setLine(b, vpLeft + pa.X, vpTop + pa.Y, vpLeft + pb.X, vpTop + pb.Y, 2)
+                                    okLine = true
+                                end
+                            end
+                        end
+                        b.Visible = okLine
+                    end
+
+                    -- 射线（从起点到方框边缘，不穿过人物）
+                    local trOn = master and settings.Tracers == true and boxRect ~= nil
+                    snap.Visible = trOn
+                    if trOn then
+                        snap.BackgroundColor3 = pc
+                        local ox, oy = CW * 0.5, CH - 6
+                        local org = settings.TracerOrigin
+                        if org == "顶部" then oy = 6
+                        elseif org == "中心" then oy = CH * 0.5
+                        elseif org == "自定义" then
+                            ox = CW * (math.clamp(tonumber(settings.TracerX) or 50, 0, 100) / 100)
+                            oy = CH * (math.clamp(tonumber(settings.TracerY) or 100, 0, 100) / 100)
+                        end
+                        local midY = (boxRect.y0 + boxRect.y1) * 0.5
+                        local ey = oy < midY and boxRect.y0 or boxRect.y1
+                        setLine(snap, ox, oy, (boxRect.x0 + boxRect.x1) * 0.5, ey, 1)
+                    end
+
+                    arrow.Visible = master and settings.Arrows == true
+                    arrow.TextColor3 = GOLD
+                end
+
+                local body = gEsp.frame.Parent
+                local function updatePlacement()
+                    local fr = gPrev.frame
+                    local visible = win.frame.Visible and (not win.mini) and win.current == tVisual
+                    local bodyVisible = body and body.AbsoluteSize.X > 0 and body.AbsoluteSize.Y > 0
+                    if not (visible and bodyVisible and fr.AbsoluteSize.X > 10) then
+                        card.Visible = false
+                        return
+                    end
+                    local x = fr.AbsolutePosition.X + body.CanvasPosition.X
+                    local y = fr.AbsolutePosition.Y + body.CanvasPosition.Y
+                    card.Position = UDim2.fromOffset(x, y)
+                    card.Size = UDim2.fromOffset(fr.AbsoluteSize.X, fr.AbsoluteSize.Y)
+                    card.Visible = true
+                end
+
+                task.spawn(function()
+                    while win.frame and win.frame.Parent ~= nil and pRow.Parent ~= nil do
+                        task.wait(0.15)
+                        pcall(updatePlacement)
+                        pcall(renderPreview)
+                    end
+                    pcall(function() card:Destroy() end)
+                end)
+            end
+
+            -- 静默瞄准
+            local tAim = win:Tab("静默瞄准", {Icon = "focus", Id = "aim"})
+            local gAim = tAim:Group("目标", "focus")
+            tg(gAim, "静默自瞄", "Silent", "重定向普通武器子弹；镜头保持自由")
+            tg(gAim, "可见性检查", "VisibleOnly")
+            tg(gAim, "忽略己方", "TeamCheck")
+            tg(gAim, "仅按住右键时", "HoldAim")
+            tg(gAim, "FOV 圆圈", "ShowFOV")
+            sl(gAim, "FOV 半径", "FOV", 30, 900, 10, " 像素")
+            dd(gAim, "瞄准部位", "AimPart", {"头部", "胸口", "腹部", "左臂", "右臂", "左腿", "右腿", "最近部位", "随机部位"})
+            sl(gAim, "自瞄触发概率", "AimChance", 0, 100, 5, " %")
+            local gBal = tAim:Group("弹道", "sliders")
+            tg(gBal, "移动预判", "Prediction")
+            tg(gBal, "瞬间子弹", "InstantBullets", "普通子弹立即命中，包含手动瞄准；关闭后使用正常弹速、重力与移动预判")
+            gBal:Paragraph({Label = "说明", Text = "瞬间子弹使用目标当前位置与游戏命中回调；关闭后使用正常弹速、重力与移动预判。"})
+            local gExt = tAim:Group("扩展静默", "stack")
+            gExt:Toggle({Label = "扩展命中", Flag = "au_ExtendedSilent", Default = settings.ExtendedSilent == true, Tooltip = "默认关闭；开启后扩展近战距离与普通子弹目标选择", Changed = function(v) setExtension(v) end})
+            tg(gExt, "自动近战", "ExtendedMelee")
+            tg(gExt, "隔墙命中", "ExtendedThroughWalls")
+            tg(gExt, "360° 目标选择", "Extended360")
+            tg(gExt, "玩家", "ExtendedPlayers")
+            tg(gExt, "NPC / 僵尸", "ExtendedNPCs")
+            tg(gExt, "忽略己方", "ExtendedTeamCheck")
+            sl(gExt, "扩展距离", "ExtendedDistance", 100, 12000, 100, " 格")
+
+            -- 航空
+            local tAir = win:Tab("航空", {Icon = "compass", Id = "aviation"})
+            local gPlane = tAir:Group("固定翼飞机", "compass")
+            tg(gPlane, "飞机静默自瞄", "RocketSilent")
+            tg(gPlane, "玩家", "RocketPlayers")
+            tg(gPlane, "NPC / 僵尸", "RocketNPCs")
+            tg(gPlane, "载具", "RocketVehicles")
+            tg(gPlane, "可见性检查", "RocketVisibleOnly")
+            tg(gPlane, "移动预判", "RocketPrediction")
+            tg(gPlane, "忽略己方", "RocketTeamCheck")
+            sl(gPlane, "Rocket FOV", "RocketFOV", 30, 900, 10, " 像素")
+            sl(gPlane, "Rocket 最大距离", "RocketMaxDistance", 100, 7000, 100, " 格")
+            tg(gPlane, "只锁定有人载具", "NoEmptyVehicles")
+            tg(gPlane, "锁定空载具", "LockEmptyVehicles")
+            sl(gPlane, "载具圈显示大小", "VehicleFovDisplay", 0.3, 3, 0.1, " 倍")
+            sl(gPlane, "瞄准圈透明度", "FovTransparency", 0, 0.9, 0.05, "")
+            local gHeli = tAir:Group("直升机", "compass")
+            tg(gHeli, "AH-1Z 静默自瞄", "HeliSilent")
+            tg(gHeli, "玩家", "HeliPlayers")
+            tg(gHeli, "NPC / 僵尸", "HeliNPCs")
+            tg(gHeli, "载具", "HeliVehicles")
+            tg(gHeli, "可见性检查", "HeliVisibleOnly")
+            tg(gHeli, "移动预判", "HeliPrediction")
+            sl(gHeli, "Heli FOV", "HeliFOV", 30, 900, 10, " 像素")
+            sl(gHeli, "Heli 最大距离", "HeliMaxDistance", 100, 7000, 100, " 格")
+            local gCounter = tAir:Group("反制", "alert")
+            tg(gCounter, "自动热诱弹", "AutoFlares")
+            tg(gCounter, "被锁定预警时也反应", "FlaresOnLock")
+            local gTune = tAir:Group("飞行调校", "sliders")
+            tg(gTune, "最大速度增强", "FlightSpeedBoost", nil, applyFlightTuning)
+            sl(gTune, "最大速度倍率", "FlightSpeedMultiplier", 1, 4, 0.1, " 倍", applyFlightTuning)
+            tg(gTune, "转向速度增强", "FlightTurnBoost", nil, applyFlightTuning)
+            sl(gTune, "转向速度倍率", "FlightTurnMultiplier", 1, 4, 0.1, " 倍", applyFlightTuning)
+            tg(gTune, "缩小转向半径", "FlightRadiusBoost", nil, applyFlightTuning)
+            sl(gTune, "转向半径收紧倍率", "FlightRadiusMultiplier", 1, 3, 0.1, " 倍", applyFlightTuning)
+            tg(gTune, "飞机防坠毁", "NoPlaneCrash", nil, applyNoCrash)
+            tg(gTune, "直升机机动增强", "HeliMobilityBoost", nil, applyHeliMobility)
+            sl(gTune, "直升机机动倍率", "HeliMobilityMultiplier", 1, 3, 0.1, " 倍", applyHeliMobility)
+
+            -- 载具
+            local tVeh = win:Tab("载具", {Icon = "cube", Id = "vehicles"})
+            local gVeh = tVeh:Group("载具透视 / 飞机", "cube")
+            tg(gVeh, "米格-23 内载具 ESP", "VehicleESPInMig")
+            tg(gVeh, "载具方框", "VehicleBoxes")
+            tg(gVeh, "载具名称", "VehicleNames")
+            tg(gVeh, "载具血量", "VehicleHealth")
+            tg(gVeh, "载具距离", "VehicleDistance")
+            tg(gVeh, "离屏载具箭头", "VehicleArrows")
+            tg(gVeh, "载具描边", "VehicleChams")
+            cp(gVeh, "载具颜色", "VehicleColor")
+            sl(gVeh, "ESP 距离", "VehicleMaxDistance", 100, 12000, 100, " 格")
+            local gRpg = tVeh:Group("RPG-7 / 载具", "focus")
+            tg(gRpg, "RPG-7 静默自瞄", "RPGAim")
+            tg(gRpg, "RPG 瞬间命中", "RPGInstant")
+            tg(gRpg, "可见性检查", "RPGVisibleOnly")
+            tg(gRpg, "移动预判", "RPGPrediction")
+            tg(gRpg, "忽略己方", "RPGTeamCheck")
+            sl(gRpg, "RPG FOV", "RPGFOV", 30, 900, 10, " 像素")
+            sl(gRpg, "RPG 最大距离", "RPGMaxDistance", 100, 7000, 100, " 格")
+            local gLand = tVeh:Group("陆地载具", "cube")
+            tg(gLand, "坦克/装甲车静默自瞄", "LandSilent")
+            tg(gLand, "玩家", "LandPlayers")
+            tg(gLand, "NPC / 僵尸", "LandNPCs")
+            tg(gLand, "载具", "LandVehicles")
+            tg(gLand, "可见性检查", "LandVisibleOnly")
+            tg(gLand, "移动预判", "LandPrediction")
+            sl(gLand, "锁定半径（像素）", "LandFOV", 30, 900, 10, " 像素")
+            sl(gLand, "最大锁定距离", "LandMaxDistance", 100, 7000, 100, " 格")
+            tg(gLand, "陆地载具机动增强", "LandMobilityBoost", nil, applyLandMobility)
+            sl(gLand, "陆地机动倍率", "LandMobilityMultiplier", 1, 3, 0.1, " 倍", applyLandMobility)
+            local gThreat = tVeh:Group("威胁告警 / 开火提示", "bell")
+            tg(gThreat, "被锁定告警", "ThreatAlert")
+            tg(gThreat, "可开火提示", "LockNotice")
+            sl(gThreat, "朝向判定阈值", "ThreatConeDot", 0.5, 0.99, 0.01, "")
+            sl(gThreat, "威胁扫描距离", "ThreatMaxDistance", 500, 12000, 100, " 格")
+
+            -- 传送
+            local tTp = win:Tab("传送", {Icon = "pin", Id = "teleport"})
+            local gTp = tTp:Group("传送地点", "pin")
+            for _, hardpointName in ipairs(hardpointModels) do
+                local label = hardpointName == "RadioTower" and "无线电塔" or hardpointName == "Town" and "城镇" or hardpointName
+                gTp:Button({Label = label, Activated = function() teleportChoice(hardpointPosition(hardpointName), "据点 " .. label) end})
+            end
+            if #hardpointModels == 0 then gTp:Paragraph({Label = "据点", Text = "当前地图没有可用据点"}) end
+            if #baseNames > 0 then
+                gTp:Dropdown({Label = "基地列表", Flag = "au_BaseList", Options = baseNames, Default = selectedBase, Changed = function(v) selectedBase = v end})
+            end
+            gTp:Button({Label = "我的基地", Activated = function()
+                local name = ownBaseName()
+                if not name then notify("传送", "没有找到你的基地") return end
+                teleportChoice(basePosition(name), "我的基地 " .. name)
+            end})
+            gTp:Button({Label = "传送到所选基地", Activated = function() teleportChoice(basePosition(selectedBase), "基地 " .. tostring(selectedBase)) end})
+            gTp:Button({Label = "最近空投", Activated = function()
+                local position, name = nearestDrop()
+                if position then teleportChoice(position, "空投 " .. tostring(name)); return end
+                notify("传送", "当前没有空投或地面补给")
+            end})
+            gTp:Button({Label = "空投区域", Activated = function()
+                local folder = workspace:FindFirstChild("AirdropAreas")
+                local part = folder and folder:FindFirstChildWhichIsA("BasePart", true)
+                if part then teleportChoice(terrainPoint(part.Position), "空投区域", true) else notify("传送", "当前没有空投区域") end
+            end})
+            local gCustom = tTp:Group("自定义传送", "compass")
+            local auX = gCustom:Input({Label = "X", Placeholder = "X 坐标", Default = string.format("%.1f", customX), Changed = function(v) customX = tonumber(v) or customX end})
+            local auY = gCustom:Input({Label = "Y", Placeholder = "Y 坐标", Default = string.format("%.1f", customY), Changed = function(v) customY = tonumber(v) or customY end})
+            local auZ = gCustom:Input({Label = "Z", Placeholder = "Z 坐标", Default = string.format("%.1f", customZ), Changed = function(v) customZ = tonumber(v) or customZ end})
+            gCustom:Button({Label = "记录当前位置", Activated = function()
+                local current = characterRoot()
+                if not current then notify("传送", "角色尚未加载") return end
+                customX, customY, customZ = current.Position.X, current.Position.Y, current.Position.Z
+                auX:Set(string.format("%.1f", customX))
+                auY:Set(string.format("%.1f", customY))
+                auZ:Set(string.format("%.1f", customZ))
+                notify("传送", "已记录当前位置")
+            end})
+            gCustom:Button({Label = "传送到自定义位置", Activated = function()
+                customX = tonumber(auX:Get()) or customX
+                customY = tonumber(auY:Get()) or customY
+                customZ = tonumber(auZ:Get()) or customZ
+                teleportTo(Vector3.new(customX, customY, customZ), "自定义位置", true)
+            end})
+
+            -- 会话
+            local tSes = win:Tab("会话", {Icon = "clock", Id = "session"})
+            local gSes = tSes:Group("界面", "window")
+            gSes:Toggle({Label = "使用 AsterUI 界面", Flag = "au_UseAsterUI", Default = true, Tooltip = "关闭后切回原 AsterFlow 界面", Changed = function(v)
+                if not v then task.defer(function() setUIMode(false) end) end
+            end})
+            gSes:Button({Label = "切回原界面（AsterFlow）", Activated = function() task.defer(function() setUIMode(false) end) end})
+            local gSes2 = tSes:Group("控制", "controls")
+            gSes2:Toggle({Label = "秒互动", Flag = "au_InstantInteract", Default = settings.InstantInteract == true, Tooltip = "把游戏内所有 ProximityPrompt 的长按时间改为 0，并允许隔墙互动", Changed = function(v)
+                settings.InstantInteract = v
+                local count = applyInstantInteract(v)
+                if v then notify("秒互动", "已加速 " .. tostring(count) .. " 个互动点") else notify("秒互动", "已恢复 " .. tostring(count) .. " 个互动点") end
+            end})
+            gSes2:Button({Label = "卸载脚本", Activated = function() shutdown() end})
+            -- RightShift 切换 AsterUI 窗口显隐。每次重载重连，避免旧连接残留。
+            -- 旧版脚本（__AsterUIKeyHook 时代）的连接句柄未保存、断不掉，会与本钩子叠加导致一次按键
+            -- 被 Toggle 偶数次而看似无反应。这里先用 getconnections 兜底断开所有 InputBegan 残留，
+            -- 再连一个带 0.3s 去重的新钩子，保证一次按键只生效一次。
+            local kbCtrl = gSes2:Keybind({Label = "窗口显隐", Flag = "au_windowKey", Default = "None", WindowToggle = true})
+            pcall(function() kbCtrl:Set("None") end)
+            if getgenv().__AsterUIKeyConn then
+                pcall(function() getgenv().__AsterUIKeyConn:Disconnect() end)
+                getgenv().__AsterUIKeyConn = nil
+            end
+            pcall(function()
+                if getconnections then
+                    for _, c in ipairs(getconnections(game:GetService("UserInputService").InputBegan)) do
+                        pcall(function() c:Disconnect() end)
+                    end
+                end
+            end)
+            getgenv().__AsterUIKeyConn = game:GetService("UserInputService").InputBegan:Connect(function(input, processed)
+                if input.KeyCode == Enum.KeyCode.RightShift and not processed then
+                    local now = os.clock()
+                    if now - (getgenv().__AsterUIKeyLast or 0) < 0.3 then return end
+                    getgenv().__AsterUIKeyLast = now
+                    local w = getgenv().__AsterUIWin
+                    if w and w.frame then pcall(function() w:Toggle() end) end
+                end
+            end)
+
+            -- 一键购买
+            local tShop = win:Tab("一键购买", {Icon = "chart", Id = "shop"})
+            local gShop = tShop:Group("自己家商店", "chart")
+            gShop:Paragraph({Label = "说明", Text = "一次性购买自己家的全部项目：地面载具、直升机、飞机，以及车库、围墙、武器、装备等所有购买点。只走游戏币通道，带 PassId 的 Robux 通行证和 Stun 项自动跳过。"})
+            gShop:Button({Label = "一键购买全部", Activated = function() massBuyRunCategory(nil) end})
+            gShop:Button({Label = "刷新价格统计", Activated = function() massBuyRefresh() end})
+            gShop:Slider({Label = "单价上限", Flag = "au_mb_maxUnitPrice", Min = 0, Max = 5000000, Step = 1000, Default = massBuyState.maxUnitPrice or 0, Unit = " $", Changed = function(v) massBuyState.maxUnitPrice = v end})
+            gShop:Slider({Label = "预算上限", Flag = "au_mb_maxBudget", Min = 0, Max = 100000000, Step = 10000, Default = massBuyState.maxBudget or 0, Unit = " $", Changed = function(v) massBuyState.maxBudget = v end})
+            gShop:Slider({Label = "保留资金比例", Flag = "au_mb_reserveRatio", Min = 0, Max = 0.9, Step = 0.05, Default = massBuyState.reserveRatio or 0, Changed = function(v) massBuyState.reserveRatio = v end})
+            gShop:Dropdown({Label = "购买顺序", Flag = "au_mb_sortMode", Options = {"默认", "便宜优先", "贵优先"}, Default = massBuyState.sortMode or "默认", Changed = function(v) massBuyState.sortMode = v end})
+            gShop:Toggle({Label = "仅预览不下单", Flag = "au_mb_previewOnly", Default = massBuyState.previewOnly == true, Changed = function(v) massBuyState.previewOnly = v end})
+            for _, cat in ipairs(MASS_BUY_CATEGORIES) do
+                local cg = tShop:Group(cat.name, "cube")
+                cg:Button({Label = "购买" .. cat.name, Activated = function() massBuyRunCategory(cat.key) end})
+            end
+            local gOther = tShop:Group("未分类", "stack")
+            gOther:Button({Label = "购买未分类项", Activated = function() massBuyRunCategory("other") end})
+
+            -- 一键收集（地图上的解锁部件：ProximityPrompt ActionText = Pick up）
+            local gCollect = tShop:Group("收集品（解锁部件）", "pin")
+            gCollect:Paragraph({Label = "说明", Text = "触发地图上所有「Pick up / 捡起」部件（Workspace.UnlockParts），用于解锁载具与武器。"})
+            local function collectPickups()
+                local n = 0
+                local okW, list = pcall(function() return workspace:GetDescendants() end)
+                if not okW or type(list) ~= "table" then return 0 end
+                for _, d in ipairs(list) do
+                    if d:IsA("ProximityPrompt") and d.Enabled and (d.ActionText == "Pick up" or d.ActionText == "捡起") then
+                        pcall(function() fireproximityprompt(d) end)
+                        n = n + 1
+                    end
+                end
+                return n
+            end
+            gCollect:Button({Label = "一键收集全部部件", Activated = function()
+                local total = 0
+                for i = 1, 8 do
+                    local n = collectPickups()
+                    total = total + n
+                    if n == 0 then break end
+                    task.wait(0.3)
+                end
+                if type(notify) == "function" then pcall(notify, "收集", "已收集 " .. total .. " 个部件") end
+            end})
+            gCollect:Toggle({Label = "自动收集（每 3 秒）", Flag = "au_AutoCollect", Default = settings.AutoCollect == true, Changed = function(v)
+                settings.AutoCollect = v == true
+                getgenv().__AsterAutoCollect = v == true
+            end})
+            task.spawn(function()
+                while win.frame and win.frame.Parent ~= nil do
+                    task.wait(3)
+                    if getgenv().__AsterAutoCollect then pcall(collectPickups) end
+                end
+                if getgenv().__AsterUIWin == win then getgenv().__AsterAutoCollect = false end
+            end)
+
+            -- 自动收集现金（CollectCashEvent:FireServer()，每 3 秒一次；实测不受距离限制）
+            gCollect:Toggle({Label = "自动收集现金（每 3 秒）", Flag = "au_AutoCash", Default = settings.AutoCash == true, Changed = function(v)
+                settings.AutoCash = v == true
+                getgenv().__AsterAutoCash = v == true
+            end})
+            getgenv().__AsterAutoCash = settings.AutoCash == true
+            getgenv().__AsterAutoCollect = settings.AutoCollect == true
+            gCollect:Button({Label = "立即收取现金", Activated = function()
+                local rem = game:GetService("ReplicatedStorage"):FindFirstChild("CollectCashEvent")
+                if rem then pcall(function() rem:FireServer() end) end
+            end})
+            task.spawn(function()
+                while win.frame and win.frame.Parent ~= nil do
+                    task.wait(3)
+                    if getgenv().__AsterAutoCash then
+                        local rem = game:GetService("ReplicatedStorage"):FindFirstChild("CollectCashEvent")
+                        if rem then pcall(function() rem:FireServer() end) end
+                    end
+                end
+                if getgenv().__AsterUIWin == win then getgenv().__AsterAutoCash = false end
+            end)
+
+            return win
+        end
+
+        function setUIMode(useAster)
+            useAster = useAster == true
+            if useAster then
+                if not uiWin then uiWin = build() end
+                if uiWin then
+                    sharedUI.AsterFlow.ThemePresets.AsterUI = ASTERUI_THEME
+                    pcall(function() sharedUI.AsterFlow:SetTheme("AsterUI") end)
+                    if not window.Minimized then pcall(function() window:Minimize() end) end
+                    window.Restore = function(self)
+                        if settings.UseAsterUI and uiWin then
+                            uiWin:Toggle()
+                            return
+                        end
+                        return baseRestore(self)
+                    end
+                    window:SetKeybind(nil)
+                    restyleIsland()
+                    task.delay(0.35, restyleIsland)
+                    uiWin:SetVisible(true)
+                else
+                    useAster = false
+                    notify("AsterUI", "AsterUI 界面创建失败，保留原界面")
+                end
+            end
+            if not useAster then
+                window.Restore = baseRestore
+                restoreIsland()
+                pcall(function() sharedUI.AsterFlow:SetTheme("Aster") end)
+                if uiWin then
+                    local w = uiWin
+                    uiWin = nil
+                    pcall(function() w:Destroy() end)
+                end
+                window:SetKeybind(Enum.KeyCode.RightShift)
+                if window.Minimized then pcall(function() window:Restore() end) end
+            end
+            settings.UseAsterUI = useAster
+            saveSettings()
+            return useAster
+        end
+
+        local function destroy()
+            if getgenv().__AsterEspPreviewGui then
+                pcall(function() getgenv().__AsterEspPreviewGui:Destroy() end)
+                getgenv().__AsterEspPreviewGui = nil
+            end
+            if uiWin then
+                local w = uiWin
+                uiWin = nil
+                pcall(function() w:Destroy() end)
+            end
+        end
+
+        local function isOpen()
+            return uiWin ~= nil and uiWin.frame ~= nil and uiWin.frame.Visible == true
+        end
+        return {SetMode = setUIMode, Destroy = destroy, IsOpen = isOpen}
+    end)()
+
+    controls:Toggle({Name = "AsterUI 界面", Desc = "切换到 AsterUI 界面（GitHub Zhoufuz/AsterUI）；关闭后回到原界面", Default = settings.UseAsterUI == true, Callback = function(value)
+        task.defer(function() asterUIState.SetMode(value == true) end)
+    end})
+    if settings.UseAsterUI then task.defer(function() asterUIState.SetMode(true) end) end
+    disposers[#disposers + 1] = function() asterUIState.Destroy() end
+    window._asterUIState = asterUIState
+    pcall(function() getgenv().__AsterUIState = asterUIState end)
+    window:SelectTab(visuals)
+    local heliHookOK, heliHookError = pcall(heliAim.installSilentAim)
+    if not heliHookOK then
+        heliAim.errors += 1
+        heliAim.lastError = tostring(heliHookError)
+        heliAim.reason = "hook installation failed"
+        warn("[Aster Warfare] AH-1Z silent aim", heliHookError)
+    end
+
+    local w: any = workspace
+    for _, humanoid in w:QueryDescendants("Humanoid") do addHumanoid(humanoid) end
+    refreshVehicles()
+    applyHeliMobility()
+    connect(workspace.DescendantAdded, function(instance)
+        if settings.InstantInteract then
+            if instance:IsA("ProximityPrompt") then makePromptInstant(instance) end
+            for _, descendant in ipairs(instance:GetDescendants()) do
+                if descendant:IsA("ProximityPrompt") then makePromptInstant(descendant) end
+            end
+        end
+        if instance:IsA("Humanoid") then
+            task.defer(function() addHumanoid(instance) end)
+            task.delay(0.7, function() if running and instance.Parent then addHumanoid(instance) end end)
+        end
+    end)
+    if settings.InstantInteract then applyInstantInteract(true) end
+    connect(Players.PlayerRemoving, function(person) if person.Character then removeRecord(person.Character) end end)
+    -- 圈默认画得更实：原来 Transparency 0.5 几乎看不见，改为 0.15 并加粗到 2px。
+    local fov = draw("Circle", {Thickness = 2, Filled = false, Transparency = 0.15})
+    local targetDot = draw("Circle", {Radius = 3, Thickness = 1, Filled = true, Transparency = 1})
+    local rocketDot = draw("Circle", {Radius = 5, Thickness = 1.5, Filled = false, Transparency = 1})
+    -- 威胁告警与可开火提示：文字必须走 ScreenGui 的 TextLabel。
+    -- Drawing 的文字接口只有引擎内置拉丁字形，中文没有对应字体，渲染出来只能是方框或问号，
+    -- 换字号、颜色、编码都无效。TextLabel 走完整字体系统，中文正常显示。
+    local alertGui = Instance.new("ScreenGui")
+    alertGui.Name = "AsterWarfareAlert"
+    alertGui.IgnoreGuiInset = true
+    alertGui.ResetOnSpawn = false
+    alertGui.DisplayOrder = 2
+    alertGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+    -- 主胶囊只负责「能不能打」：可开火时整颗胶囊变绿，不放文字。
+    -- 威胁提示放进岛下方单独的小胶囊；同一来源连续瞄准满 2 秒才出现。
+    local ALERT_ACCENT = Color3.fromRGB(230, 207, 158)
+    local ALERT_GREEN = Color3.fromRGB(18, 19, 23)
+    local ALERT_WARN = Color3.fromRGB(244, 125, 132)
+    local ALERT_RED = Color3.fromRGB(255, 72, 72)
+    local ALERT_THREAT_HOLD = 2
+    local function makeAlertLabel(name, textSize, color)
+        local label = Instance.new("TextLabel")
+        label.Name = name
+        label.TextSize = textSize
+        label.TextColor3 = color
+        label.TextWrapped = false
+        label.Visible = false
+        return label
+    end
+    local threatLabel = makeAlertLabel("Threat", 15, ALERT_WARN)
+    local lockLabel = makeAlertLabel("Lock", 13, ALERT_ACCENT)
+    local threatHoldStart, threatHoldSource, threatHoldLostAt = 0, nil, nil
+    -- One small helper (instead of two top-level locals): keep the script under Luau's 200-register limit.
+    window._lockTargetInfo = function(record)
+        local kind = nil
+        local model = record and record.model
+        -- 载具 record 也可能带有 record.player（驾驶员），必须只按 humanoid 判断人物。
+        if record and record.humanoid then return "person", "人物" end
+        if model then
+            local required = model:FindFirstChild("Required")
+            if required then
+                if required:FindFirstChild("HeliSeat") then kind = "heli"
+                elseif required:FindFirstChild("PlaneSeat") then kind = "plane"
+                elseif required:FindFirstChild("TankSeat") then kind = "tank"
+                else
+                    for _, key in ipairs(LAND_SEAT_KEYS) do
+                        if required:FindFirstChild(key) then kind = "vehicle"; break end
+                    end
+                end
+            end
+            if not kind then
+                local name = string.lower(model.Name)
+                if string.find(name, "heli", 1, true) or string.find(name, "viper", 1, true)
+                    or string.find(name, "black hawk", 1, true) or string.find(name, "little bird", 1, true)
+                    or string.find(name, "hind", 1, true) then kind = "heli"
+                elseif string.find(name, "tank", 1, true) or string.find(name, "sherman", 1, true)
+                    or string.find(name, "t-72", 1, true) or string.find(name, "leopard", 1, true) then kind = "tank"
+                else kind = "vehicle" end
+            end
+        end
+        if kind == "tank" then return kind, "坦克" end
+        if kind == "heli" then return kind, "直升机" end
+        if kind == "plane" then return kind, "固定翼飞机" end
+        if kind == "vehicle" then return kind, "地面载具" end
+        return nil, nil
+    end
+    local function islandRootGui()
+        local host = alertGui and alertGui.Parent
+        return host and host:FindFirstChild("AsterWarfare")
+    end
+    -- 主胶囊底色：垫在 Compact 最底层，不改 AsterFlow 自己的属性，避免被它的补间覆盖。
+    local function islandTintFrame()
+        local rootGui = islandRootGui()
+        local island = rootGui and rootGui:FindFirstChild("Island")
+        local compact = island and island:FindFirstChild("Compact")
+        if not compact then return nil, island end
+        local stale = compact:FindFirstChild("AsterAlertText")
+        if stale then stale:Destroy() end
+        -- 右侧圆点由 AsterFlow 建在 Compact 里，名字就叫 Frame；每帧压制，防止它重建时又冒出来。
+        local dots = compact:FindFirstChild("Frame")
+        if dots and dots.Visible then dots.Visible = false end
+        local frame = compact:FindFirstChild("AsterIslandTint")
+        if frame then
+            local txt = frame:FindFirstChild("Text")
+            if not txt then
+                txt = Instance.new("TextLabel")
+                txt.Name = "Text"
+                txt.BackgroundTransparency = 1
+                txt.BorderSizePixel = 0
+                txt.AnchorPoint = Vector2.new(0, 0.5)
+                txt.Position = UDim2.new(0, 34, 0.5, 0)
+                txt.Size = UDim2.new(1, -40, 0, 18)
+                txt.Font = Enum.Font.GothamBold
+                txt.TextSize = 13
+                txt.TextColor3 = Color3.fromRGB(255, 255, 255)
+                txt.TextWrapped = false
+                txt.TextXAlignment = Enum.TextXAlignment.Left
+                txt.TextYAlignment = Enum.TextYAlignment.Center
+                txt.Text = ""
+                txt.ZIndex = 2
+                txt.Parent = frame
+            end
+            return frame, island, txt
+        end
+        frame = Instance.new("Frame")
+        frame.Name = "AsterIslandTint"
+        frame.Position = UDim2.fromOffset(0, 0)
+        frame.Size = UDim2.fromScale(1, 1)
+        frame.BackgroundColor3 = ALERT_GREEN
+        frame.BackgroundTransparency = 1
+        frame.BorderSizePixel = 0
+        frame.ZIndex = 0
+        frame.Visible = false
+        local corner = Instance.new("UICorner")
+        corner.CornerRadius = UDim.new(0, 18)
+        corner.Parent = frame
+        local label = Instance.new("TextLabel")
+        label.Name = "Text"
+        label.BackgroundTransparency = 1
+        label.BorderSizePixel = 0
+        label.AnchorPoint = Vector2.new(0, 0.5)
+        label.Position = UDim2.new(0, 34, 0.5, 0)
+        label.Size = UDim2.new(1, -40, 0, 18)
+        label.Font = Enum.Font.GothamBold
+        label.TextSize = 13
+        label.TextColor3 = Color3.fromRGB(255, 255, 255)
+        label.TextWrapped = false
+        label.TextXAlignment = Enum.TextXAlignment.Left
+        label.TextYAlignment = Enum.TextYAlignment.Center
+        label.Text = ""
+        label.ZIndex = 2
+        label.Parent = frame
+        frame.Parent = compact
+        return frame, island, label
+    end
+    -- 岛下方的小胶囊：和岛同一个父级、同一套相对坐标，不碰绝对坐标。
+    local function lockPill()
+        local rootGui = islandRootGui()
+        if not rootGui then return nil, nil end
+        local pill = rootGui:FindFirstChild("AsterLockPill")
+        if not pill then
+            pill = Instance.new("Frame")
+            pill.Name = "AsterLockPill"
+            pill.AnchorPoint = Vector2.new(0.5, 0)
+            pill.Position = UDim2.new(0.5, 0, 0, 50)
+            pill.Size = UDim2.fromOffset(180, 24)
+            pill.BackgroundColor3 = Color3.fromRGB(13, 19, 21)
+            pill.BackgroundTransparency = 0.08
+            pill.BorderSizePixel = 0
+            pill.ZIndex = 29
+            pill.Visible = false
+            local corner = Instance.new("UICorner")
+            corner.CornerRadius = UDim.new(0, 12)
+            corner.Parent = pill
+            local stroke = Instance.new("UIStroke")
+            stroke.Color = ALERT_WARN
+            stroke.Thickness = 1
+            stroke.Transparency = 0.5
+            stroke.Parent = pill
+            local label = Instance.new("TextLabel")
+            label.Name = "Text"
+            label.BackgroundTransparency = 1
+            label.Size = UDim2.fromScale(1, 1)
+            label.Font = Enum.Font.GothamBold
+            label.TextSize = 12
+            label.TextColor3 = ALERT_WARN
+            label.TextWrapped = false
+            label.TextXAlignment = Enum.TextXAlignment.Center
+            label.ZIndex = 30
+            label.Parent = pill
+            pill.Parent = rootGui
+        end
+        return pill, pill:FindFirstChild("Text")
+    end
+    -- 对方位置指示：视野内用红圈套住目标，视野外用屏幕边缘的箭头指向它。
+    -- 全部用 Frame 拼装，不走 Drawing，避免 Line 图元在部分执行器上不渲染的问题。
+    local pointer = nil
+    local function threatPointer()
+        if pointer then return pointer end
+        local ring = Instance.new("Frame")
+        ring.Name = "AsterThreatRing"
+        ring.AnchorPoint = Vector2.new(0.5, 0.5)
+        ring.Size = UDim2.fromOffset(64, 64)
+        ring.BackgroundTransparency = 1
+        ring.BorderSizePixel = 0
+        ring.Visible = false
+        ring.ZIndex = 40
+        local ringCorner = Instance.new("UICorner")
+        ringCorner.CornerRadius = UDim.new(0.5, 0)
+        ringCorner.Parent = ring
+        local ringStroke = Instance.new("UIStroke")
+        ringStroke.Color = ALERT_RED
+        ringStroke.Thickness = 2
+        ringStroke.Transparency = 0.1
+        ringStroke.Parent = ring
+        ring.Parent = alertGui
+
+        local arrow = Instance.new("Frame")
+        arrow.Name = "AsterThreatArrow"
+        arrow.AnchorPoint = Vector2.new(0.5, 0.5)
+        arrow.Size = UDim2.fromOffset(46, 46)
+        arrow.BackgroundTransparency = 1
+        arrow.BorderSizePixel = 0
+        arrow.Visible = false
+        arrow.ZIndex = 40
+        for _, tilt in ipairs({ 40, -40 }) do
+            local bar = Instance.new("Frame")
+            bar.AnchorPoint = Vector2.new(1, 0.5)
+            bar.Position = UDim2.new(1, -6, 0.5, 0)
+            bar.Size = UDim2.fromOffset(24, 4)
+            bar.Rotation = tilt
+            bar.BackgroundColor3 = ALERT_RED
+            bar.BorderSizePixel = 0
+            bar.ZIndex = 40
+            bar.Parent = arrow
+        end
+        local dist = Instance.new("TextLabel")
+        dist.Name = "Distance"
+        dist.BackgroundTransparency = 1
+        dist.AnchorPoint = Vector2.new(0.5, 0)
+        dist.Position = UDim2.new(0.5, 0, 1, 2)
+        dist.Size = UDim2.fromOffset(104, 16)
+        dist.Font = Enum.Font.GothamBold
+        dist.TextSize = 12
+        dist.TextColor3 = ALERT_RED
+        dist.TextWrapped = false
+        dist.TextXAlignment = Enum.TextXAlignment.Center
+        dist.Text = ""
+        dist.ZIndex = 41
+        dist.Parent = arrow
+        arrow.Parent = alertGui
+
+        pointer = { ring = ring, arrow = arrow, dist = dist }
+        return pointer
+    end
+    -- 瞄准部位十字：每帧画在 aimPart(selected) 上，选「最近部位」时也能看清实际打哪一节。
+    local aimCrossRef = nil
+    local function aimCross()
+        if aimCrossRef then return aimCrossRef end
+        local function bar(name, w, h, z)
+            local f = Instance.new("Frame")
+            f.Name = name
+            f.AnchorPoint = Vector2.new(0.5, 0.5)
+            f.Size = UDim2.fromOffset(w, h)
+            f.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+            f.BackgroundTransparency = 0
+            f.BorderSizePixel = 0
+            f.Visible = false
+            f.ZIndex = z
+            local s = Instance.new("UIStroke")
+            s.Color = Color3.fromRGB(0, 0, 0)
+            s.Thickness = 1
+            s.Transparency = 0.15
+            s.Parent = f
+            f.Parent = alertGui
+            return f
+        end
+        -- 连线：从屏幕中心（玩家准星）拉到瞄准部位十字，用「中点定位 + 长度 + 旋转」实现。
+        local link = Instance.new("Frame")
+        link.Name = "AsterAimLink"
+        link.AnchorPoint = Vector2.new(0.5, 0.5)
+        link.Size = UDim2.fromOffset(1, 1)
+        link.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+        link.BackgroundTransparency = 0.55
+        link.BorderSizePixel = 0
+        link.Visible = false
+        link.ZIndex = 44
+        local linkStroke = Instance.new("UIStroke")
+        linkStroke.Color = Color3.fromRGB(0, 0, 0)
+        linkStroke.Thickness = 1
+        linkStroke.Transparency = 0.8
+        linkStroke.Parent = link
+        link.Parent = alertGui
+        aimCrossRef = { h = bar("AsterAimCrossH", 22, 2, 45), v = bar("AsterAimCrossV", 2, 22, 45), link = link }
+        return aimCrossRef
+    end
+    local function attachAlertGui()
+        -- 优先挂 gethui()：游戏清理 PlayerGui 时提示不跟着消失，也更不容易被反作弊扫到。
+        local target = nil
+        if type(gethui) == "function" then
+            local ok, hui = pcall(gethui)
+            if ok and hui then target = hui end
+        end
+        if not target then target = localPlayer:FindFirstChildOfClass("PlayerGui") end
+        if target and alertGui.Parent ~= target then alertGui.Parent = target end
+    end
+    attachAlertGui()
+    table.insert(disposers, function() pcall(function() alertGui:Destroy() end) end)
+    -- 每 1 秒确认告警 GUI 还挂着：角色重生或 PlayerGui 重建时自动回挂。
+    local alertGuiNextCheck = os.clock() + 1
+    -- 埋点：告警分支真实执行次数，供外部探针读取；不参与任何显示逻辑。
+    local alertDebug = {frames = 0, shown = 0, drawn = 0, kind = nil}
+    if type(getgenv) == "function" then
+        local okEnv, env = pcall(getgenv)
+        if okEnv and type(env) == "table" then env.__AsterAlertDebug = alertDebug end
+    end
+    -- 埋点：掩体判定结果与方框八段实际取色，供外部探针读取；不参与任何显示逻辑。
+    -- seg 是 8 位 0/1 串，顺序对应方框 1~8 段（1/3 上横、2 左上竖、4 右上竖、
+    -- 5 左下横、7 右下横、6/8 下竖），1 表示这一段落到了掩体色。
+    local coverDebug = {}
+    if type(getgenv) == "function" then
+        local okEnvC, envC = pcall(getgenv)
+        if okEnvC and type(envC) == "table" then
+            envC.__AsterCoverDebug = coverDebug
+            envC.__AsterRecords = records
+        end
+    end
+    local function percentToScale(value, fallback)
+        return math.clamp(tonumber(value) or fallback, 0, 100) / 100
+    end
+    local function hide(record)
+        for _, object in record.objects do
+            if object ~= record.tracer then object.Visible = false end
+        end
+        record.highlight.Enabled = false
+        hideCoverPartHighlights(record)
+    end
+    local function line(pair, a, b, color)
+        for _, object in pair do object.From = a; object.To = b; object.Visible = true end
+        pair[2].Color = color
+    end
+    local clock, tracerClock, tracerGeneration = 0, 0, 0
+    local characterDrawingsShown = false
+    connect(RunService.RenderStepped, function(dt)
+        if not running then return end
+        if os.clock() >= alertGuiNextCheck then
+            alertGuiNextCheck = os.clock() + 1
+            attachAlertGui()
+        end
+        clock += dt
+        tracerClock += dt
+        if clock < 1 / 40 then return end
+        clock = 0
+        resetCoverHLBudget()
+        coverGroupMap.probes = 0
+        local updateTracers = false
+        if settings.Tracers then
+            local hz = math.clamp(tonumber(settings.TracerHz) or 15, 5, 40)
+            if tracerClock >= 1 / hz then
+                tracerClock = 0
+                tracerGeneration += 1
+                updateTracers = true
+            end
+        end
+        drawingScale.refresh()
+        local camera = workspace.CurrentCamera
+        if not camera then return end
+        local center, view = camera.ViewportSize / 2, camera.ViewportSize
+        local overlays = not settings.HideOnMenu or not ((window.Open and not window.Minimized) or (asterUIState and asterUIState.IsOpen and asterUIState.IsOpen()))
+        local flying = aviation.plane and rocketWeapon()
+        local heliFlying = heliSeated() and settings.HeliSilent == true
+        local groundFlying = groundSeated() and settings.LandSilent == true
+        local holdingRPG = rpgEquipped()
+        -- 只要坐在载具驾驶位就算「在载具内」，不依赖是否已选中武器。
+        -- 之前用 flying（= 已选 S-8）判断，没选武器就会退回屏幕中心并显示人物准星圈。
+        -- groundSeated 必须在这里：它是载具，圈心要跟炮塔而不是屏幕中心。
+        local inAircraft = migSeated() or heliSeated() or groundSeated()
+        if not settings.Tracers or not settings.ESP or not overlays then
+            for _, record in records do
+                if record.tracerShown then record.tracer.Visible = false; record.tracerShown = false end
+            end
+        end
+        -- 载具静默自瞄的圈跟随机体准星，人物与 RPG 仍在屏幕中心。
+        fov.Position = inAircraft and silentAimCenter(camera) or center
+        -- 显示半径与锁定半径分开：圈的大小可单独调，不影响实际锁定范围。
+        local aimRadius
+        if holdingRPG then aimRadius = settings.RPGFOV
+        elseif migSeated() then aimRadius = settings.RocketFOV
+        elseif heliSeated() then aimRadius = settings.HeliFOV
+        elseif groundSeated() then aimRadius = settings.LandFOV
+        else aimRadius = settings.FOV end
+        if holdingRPG or inAircraft then
+            aimRadius = aimRadius * math.clamp(tonumber(settings.VehicleFovDisplay) or 1, 0.3, 3)
+        end
+        fov.Radius = aimRadius
+        fov.Thickness = (holdingRPG or inAircraft) and 2 or 1.5
+        fov.Transparency = math.clamp(tonumber(settings.FovTransparency) or 0.15, 0, 0.9)
+        fov.Color = (holdingRPG or inAircraft) and settings.TargetColor or settings.PlayerColor
+        -- 载具内不再走人物准星分支，否则屏幕中心会多画一个人物圈。
+        fov.Visible = (holdingRPG and settings.RPGAim or not holdingRPG and ((flying and settings.RocketSilent) or (heliFlying and not flying) or (groundFlying and not flying and not heliFlying) or (not inAircraft and not flying and not heliFlying and settings.Silent))) and settings.ShowFOV and overlays
+        targetDot.Visible = false
+        rocketDot.Visible = false
+        if holdingRPG and settings.RPGAim and overlays and rpg.target and rpg.target.root.Parent
+            and ((rpg.target.vehicleHealth and rpg.target.vehicleHealth.Value>0)
+                or (rpg.target.humanoid and rpg.target.humanoid.Health>0)) then
+            local point,visible = camera:WorldToViewportPoint(rpg.target.root.Position)
+            if visible then rocketDot.Position=Vector2.new(point.X,point.Y); rocketDot.Color=settings.TargetColor; rocketDot.Visible=true end
+        end
+        if flying and settings.RocketSilent and overlays and aviation.target and aviation.target.model.Parent
+            and (aviation.target.vehicleHealth and aviation.target.vehicleHealth.Value > 0
+                or aviation.target.humanoid and aviation.target.humanoid.Health > 0) then
+            local point, visible = camera:WorldToViewportPoint(aviation.target.root.Position)
+            if visible then rocketDot.Position = Vector2.new(point.X,point.Y); rocketDot.Color = settings.TargetColor; rocketDot.Visible = true end
+        end
+        if heliFlying and settings.HeliSilent and overlays and heliAim.target and heliAim.target.model.Parent
+            and (heliAim.target.vehicleHealth and heliAim.target.vehicleHealth.Value > 0
+                or heliAim.target.humanoid and heliAim.target.humanoid.Health > 0) then
+            local point, visible = camera:WorldToViewportPoint(heliAim.target.root.Position)
+            if visible then rocketDot.Position = Vector2.new(point.X, point.Y); rocketDot.Color = settings.TargetColor; rocketDot.Visible = true end
+        end
+        -- 威胁告警：空中靠 RocketEvent，陆地靠朝向扫描，两条来源共用同一套文字与方框。
+        do
+            local now = os.clock()
+            if threatAlert.expireAt > 0 and now > threatAlert.expireAt then
+                threatAlert.kind, threatAlert.source, threatAlert.sourceRoot, threatAlert.sourceName = nil, nil, nil, nil
+                threatAlert.expireAt = 0
+            end
+            local selfModel = alertSelfModel()
+            local alertOn = settings.ThreatAlert == true and overlays
+            if alertOn and selfModel then
+                refreshThreatWatcher()
+                local interval = math.max(0.08, tonumber(settings.ThreatScanInterval) or 0.25)
+                if now - (threatAlert.lastScan or 0) >= interval then
+                    threatAlert.lastScan = now
+                    local source, root, name = scanThreatSource(selfModel)
+                    if source then
+                        threatAlert.source, threatAlert.sourceRoot, threatAlert.sourceName = source, root, name
+                        threatAlert.viaScan += 1
+                        if not threatAlert.kind then threatAlert.kind = "Aiming" end
+                        threatAlert.expireAt = math.max(threatAlert.expireAt or 0, now + 0.8)
+                    elseif not threatAlert.kind then
+                        threatAlert.source, threatAlert.sourceRoot, threatAlert.sourceName = nil, nil, nil
+                    end
+                end
+            elseif not alertOn then
+                threatAlert.kind, threatAlert.source, threatAlert.sourceRoot, threatAlert.sourceName = nil, nil, nil, nil
+            end
+
+            local alertShown = alertOn and threatAlert.kind ~= nil
+            alertDebug.frames += 1
+            alertDebug.kind = threatAlert.kind
+            alertDebug.selected = selected and selected.model and selected.model.Name
+            alertDebug.rpgTarget = rpg.target and rpg.target.model and rpg.target.model.Name
+            if alertShown then alertDebug.shown += 1 end
+            threatLabel.Visible = alertShown
+            if alertShown then
+                local label
+                if threatAlert.kind == "IncomingProjectile" then label = "导弹来袭"
+                elseif threatAlert.kind == "Locking" then label = "正在被锁定"
+                else label = "敌方正朝向你" end
+                if threatAlert.sourceName then label = label .. " · " .. tostring(threatAlert.sourceName) end
+                threatLabel.Text = label
+                threatLabel.TextSize = 15
+                threatLabel.TextColor3 = ALERT_WARN
+            end
+
+            -- 可开火提示：静默自瞄解算出目标时在屏幕上方写一行。
+            local lockOn = settings.LockNotice == true and overlays
+                and (inAircraft or selected ~= nil or (holdingRPG and rpg.target ~= nil))
+            local lockRoot, lockName, lockReason, lockRecord = nil, nil, nil, nil
+            if holdingRPG then
+                lockRecord = rpg.target
+                lockRoot = rpg.target and rpg.target.root
+                lockName = rpg.target and rpg.target.model and rpg.target.model.Name
+                lockReason = rpg.reason
+            elseif migSeated() then
+                lockRecord = aviation.target
+                lockRoot = aviation.target and aviation.target.root
+                lockName = aviation.target and aviation.target.model and aviation.target.model.Name
+                lockReason = aviation.reason
+            elseif heliSeated() or groundSeated() then
+                lockRecord = heliAim.target
+                lockRoot = heliAim.target and heliAim.target.root
+                lockName = heliAim.target and heliAim.target.model and heliAim.target.model.Name
+                lockReason = heliAim.reason
+            elseif selected then
+                lockRecord = selected
+                lockRoot = selected.root
+                lockName = selected.model and selected.model.Name
+                lockReason = "静默瞄准"
+            end
+            lockLabel.Visible = false
+            if lockOn then
+                local ready = lockRoot ~= nil and lockRoot.Parent ~= nil
+                local text
+                if ready then
+                    text = "可开火 · " .. tostring(lockName or "目标")
+                else
+                    text = "无目标 · " .. tostring(lockReason or "搜索中")
+                end
+                lockLabel.Text = text
+                lockLabel.TextSize = 13
+                lockLabel.TextColor3 = ready and ALERT_ACCENT or Color3.fromRGB(168, 174, 186)
+                lockLabel.Visible = true
+            end
+            -- 可开火：让灵动岛像鼠标悬停一样柔和展开，带目标类型图标；丢失后自动收回。
+            local tintFrame, _, tintText = islandTintFrame()
+            local canFire = lockLabel.Visible and string.find(lockLabel.Text, "可开火", 1, true) ~= nil
+            alertDebug.lockOn = lockOn
+            alertDebug.canFire = canFire
+            alertDebug.lockName = lockName
+            alertDebug.lockKind = nil
+            if tintFrame then
+                tintFrame.Visible = false
+                tintFrame.BackgroundTransparency = 1
+                if tintText then tintText.Text = "" end
+            end
+            if canFire then
+                local kind, kindText = window._lockTargetInfo(lockRecord)
+                alertDebug.lockKind = kind
+                window:_islandLock(true, "已锁定 · " .. tostring(lockName or "目标"),
+                    (kindText and (kindText .. " · 可开火") or "可开火"), kind)
+            else
+                window:_islandLock(false)
+            end
+            -- 下方小胶囊：同一来源连续瞄准满 ALERT_THREAT_HOLD 秒才显示。
+            -- 威胁在扫描间隔内短暂丢失时保留计时，避免小胶囊一闪一闪。
+            local pill, pillText = lockPill()
+            if pill then
+                if threatLabel.Visible then
+                    local holdSource = tostring(threatAlert.sourceName or "未知目标")
+                    if threatHoldSource ~= holdSource then
+                        threatHoldSource, threatHoldStart = holdSource, now
+                    end
+                    threatHoldLostAt = nil
+                elseif threatHoldSource then
+                    threatHoldLostAt = threatHoldLostAt or now
+                    if now - threatHoldLostAt >= 0.6 then
+                        threatHoldSource, threatHoldStart, threatHoldLostAt = nil, 0, nil
+                    end
+                end
+                local showThreat = threatHoldSource ~= nil and (now - threatHoldStart) >= ALERT_THREAT_HOLD
+                if showThreat then
+                    local kindText
+                    if threatAlert.kind == "IncomingProjectile" then kindText = "导弹来袭"
+                    elseif threatAlert.kind == "Locking" then kindText = "被锁定"
+                    else kindText = "被瞄准" end
+                    pillText.Text = kindText .. " · " .. tostring(threatHoldSource)
+                    pill.Size = UDim2.fromOffset(math.clamp(#threatHoldSource * 13 + 76, 150, 320), 24)
+                    pill.Visible = true
+                else
+                    pill.Visible = false
+                end
+                -- 标出对方位置：视野内红圈套住目标，视野外屏幕边缘箭头 + 距离。
+                local ptr = threatPointer()
+                if ptr then
+                    local root = showThreat and threatAlert.sourceRoot or nil
+                    if root and root.Parent then
+                        local point, onScreen = camera:WorldToViewportPoint(root.Position)
+                        local inside = onScreen and point.Z > 0
+                            and point.X >= 0 and point.X <= view.X
+                            and point.Y >= 0 and point.Y <= view.Y
+                        local distance = (root.Position - camera.CFrame.Position).Magnitude
+                        local distText = distance >= 1000
+                            and string.format("%.1f km", distance / 1000)
+                            or string.format("%d m", math.floor(distance))
+                        if inside then
+                            ptr.ring.Visible = true
+                            ptr.ring.Position = UDim2.fromOffset(point.X, point.Y)
+                            ptr.arrow.Visible = false
+                        else
+                            ptr.ring.Visible = false
+                            local cx, cy = center.X, center.Y
+                            local dx, dy
+                            if point.Z > 0 then
+                                dx, dy = point.X - cx, point.Y - cy
+                            else
+                                -- 目标在身后：把方向翻转，箭头指回真实方位。
+                                dx, dy = cx - point.X, cy - point.Y
+                            end
+                            local len = math.sqrt(dx * dx + dy * dy)
+                            if len < 1 then dx, dy, len = 1, 0, 1 end
+                            local pad = 56
+                            local halfW = math.max(cx - pad, 1)
+                            local halfH = math.max(cy - pad, 1)
+                            local scale = math.min(
+                                halfW / math.max(math.abs(dx), 0.001),
+                                halfH / math.max(math.abs(dy), 0.001))
+                            ptr.arrow.Position = UDim2.fromOffset(cx + dx * scale, cy + dy * scale)
+                            ptr.arrow.Rotation = math.deg(math.atan2(dy, dx))
+                            ptr.dist.Text = distText
+                            ptr.arrow.Visible = true
+                        end
+                    else
+                        ptr.ring.Visible = false
+                        ptr.arrow.Visible = false
+                    end
+                end
+            end
+        end
+        -- 瞄准部位十字：每帧重新投影，选「最近部位」时随视角变化跟随真实落点。
+        local cross = aimCross()
+        local crossPart, crossPoint = nil, nil
+        if not holdingRPG and overlays and selected and aimActive() and allowed(selected) then
+            local part = aimPart(selected)
+            if part and part.Parent then
+                local pt, visible = camera:WorldToViewportPoint(part.Position)
+                if visible then targetDot.Position = Vector2.new(pt.X, pt.Y); targetDot.Color = settings.TargetColor; targetDot.Visible = true end
+                if visible and pt.Z > 0 then crossPart, crossPoint = part, pt end
+            end
+        end
+        if cross then
+            local showCross = crossPart ~= nil and crossPoint ~= nil
+            cross.h.Visible = showCross
+            cross.v.Visible = showCross
+            if cross.link then cross.link.Visible = false end
+            if showCross then
+                local px, py = crossPoint.X, crossPoint.Y
+                -- 随距离缩放：近大远小，臂长和线宽一起变。
+                -- 上限压到 1.5：原来 3 会让 200 米内一律 66px/5px，近距离糊成方块。
+                -- 4~14 米再线性收敛到 0.6 倍，特写时十字不会盖住目标本体。
+                local depth = (crossPart.Position - camera.CFrame.Position).Magnitude
+                local k = math.clamp(600 / math.max(depth, 1), 0.5, 1.5)
+                k = k * (0.6 + 0.4 * math.clamp((depth - 4) / 10, 0, 1))
+                local armLen = 22 * k
+                local thick = math.clamp(2 * k, 1, 3)
+                cross.h.Size = UDim2.fromOffset(armLen, thick)
+                cross.v.Size = UDim2.fromOffset(thick, armLen)
+                cross.h.Position = UDim2.fromOffset(px, py)
+                cross.v.Position = UDim2.fromOffset(px, py)
+                if cross.link then
+                    -- 屏幕中心 = 玩家自己的准星；长度取两点距离，角度取 atan2，位置取中点。
+                    local vcx, vcy = camera.ViewportSize.X / 2, camera.ViewportSize.Y / 2
+                    local dx, dy = px - vcx, py - vcy
+                    local len = math.sqrt(dx * dx + dy * dy)
+                    if len > 1 then
+                        cross.link.Size = UDim2.fromOffset(len, 1.5)
+                        cross.link.Position = UDim2.fromOffset(vcx + dx / 2, vcy + dy / 2)
+                        cross.link.Rotation = math.deg(math.atan2(dy, dx))
+                        cross.link.Visible = true
+                    end
+                end
+            end
+        end
+        local count = 0
+        local drawCharacters = overlays and settings.ESP
+        if not drawCharacters then
+            if characterDrawingsShown then
+                for _, record in records do hide(record) end
+                characterDrawingsShown = false
+            end
+            for model, record in records do
+                if not model.Parent or record.humanoid.Health <= 0 then removeRecord(model)
+                elseif allowed(record) then count += 1 end
+            end
+        else
+        characterDrawingsShown = true
+        local tracerFrom = updateTracers and tracerStart(view, center) or nil
+        for model, record in records do
+            hide(record)
+            if not model.Parent or record.humanoid.Health <= 0 then removeRecord(model)
+            elseif allowed(record) then
+                count += 1
+                local distance = (record.root.Position - camera.CFrame.Position).Magnitude
+                local distanceLimit = settings.MaxDistance
+                if record.espInRange then distanceLimit += math.max(50, settings.MaxDistance * 0.03) end
+                local inRange = distance <= distanceLimit
+                record.espInRange = inRange or nil
+                if overlays and settings.ESP and inRange then
+                    local isLocked = selected == record or aviation.target == record
+                        or heliAim.target == record or rpg.target == record
+                    local color = isLocked and settings.TargetColor or (record.player and settings.PlayerColor or settings.NPCColor)
+                    local point = camera:WorldToViewportPoint(record.root.Position)
+                    local margin = 80
+                    local nearView = point.Z > 0 and point.X >= -margin and point.X <= view.X + margin and point.Y >= -margin and point.Y <= view.Y + margin
+                    if nearView then
+                        -- 掩体判断：露在掩体外的目标，把绘制换成红色。
+                        -- 锁定态（枪 / RPG / 航空 / 直升机目标）保持原来的颜色，一点不改。
+                        local coverLocked = isLocked
+                        local drawColor = color
+                        if settings.CoverCheck and not coverLocked then
+                            pcall(coverProbe, record, camera.CFrame.Position, distance)
+                            if record.coverAny then drawColor = settings.CoverColor end
+                        end
+                        -- 部分露出：关整模型 Highlight，改用部件级 Highlight，只给露出的部件上色。
+                        -- 全露 / 未开掩体判断 / 锁定 / 配额不足：退回整模型单色（1 个 Highlight）。
+                        local usePartHL = settings.Chams and settings.CoverCheck and not coverLocked
+                            and record.coverAny and not record.coverAll
+                        local partHLUsed = false
+                        if usePartHL then
+                            local map = ensureCoverPartHighlights(record)
+                            local seenMap = record.coverPartSeen or {}
+                            local want = 0
+                            for nm in pairs(map) do if seenMap[nm] then want += 1 end end
+                            if want > 0 and coverHLUsed + want <= coverHLBudget then
+                                coverHLUsed += want
+                                partHLUsed = true
+                                record.highlight.Enabled = false
+                                for nm, h in pairs(map) do
+                                    local on = seenMap[nm] == true
+                                    h.Enabled = on
+                                    if on then
+                                        h.FillColor, h.OutlineColor = settings.CoverColor, settings.CoverColor
+                                        h.FillTransparency = settings.ChamsOpacity
+                                    end
+                                end
+                            end
+                        end
+                        if not partHLUsed then
+                            hideCoverPartHighlights(record)
+                            record.highlight.Enabled = settings.Chams
+                            record.highlight.FillColor, record.highlight.OutlineColor = drawColor, drawColor
+                            record.highlight.FillTransparency = settings.ChamsOpacity
+                        end
+                        if tracerFrom and point.Z > 0 and updateTracers then
+                            if record.tracerFromCache ~= tracerFrom then
+                                record.tracer.From = tracerFrom
+                                record.tracerFromCache = tracerFrom
+                            end
+                            local cachedTo = record.tracerToCache
+                            if not cachedTo or math.abs(cachedTo.X - point.X) > 0.25 or math.abs(cachedTo.Y - point.Y) > 0.25 then
+                                local to = Vector2.new(point.X, point.Y)
+                                record.tracer.To = to
+                                record.tracerToCache = to
+                            end
+                            if record.tracerColorCache ~= drawColor then
+                                record.tracer.Color = drawColor
+                                record.tracerColorCache = drawColor
+                            end
+                            if record.tracerThicknessCache ~= settings.TracerThickness then
+                                record.tracer.Thickness = settings.TracerThickness
+                                record.tracerThicknessCache = settings.TracerThickness
+                            end
+                            if not record.tracerShown then record.tracer.Visible = true; record.tracerShown = true end
+                            record.tracerStamp = tracerGeneration
+                        end
+                        local top = record.head.Position + Vector3.new(0, record.head.Size.Y * 0.65, 0)
+                        local bottom = record.root.Position - Vector3.new(0, record.humanoid.HipHeight + record.root.Size.Y / 2 + 0.15, 0)
+                        local upper = camera:WorldToViewportPoint(top)
+                        local lower = camera:WorldToViewportPoint(bottom)
+                        local height = math.abs(lower.Y - upper.Y)
+                        local width = height * 0.54
+                        if height > 0.5 and height < view.Y * 3 and upper.Z > 0 and lower.Z > 0 then
+                            local x, y = math.floor((upper.X + lower.X) / 2 - width / 2), math.floor(math.min(upper.Y, lower.Y))
+                            local right, base, cut = x + width, y + height, math.min(width * 0.3, 18)
+                            if settings.Boxes then
+                                -- 完整矩形按身体高度切片，共 13 段，每段只绑一个部位，绝不合并：
+                                -- 1 上边（头）；2~5 左竖（头/胸/腹/左腿）；6~9 右竖（头/胸/腹/右腿）；
+                                -- 10 下边左半（左腿）；11 下边右半（右腿）；
+                                -- 12/13 框内左右短竖（左臂/右臂）——手臂没有独立高度位置，
+                                -- 只能单独画一条，否则「手臂露出」会连带胸段一起变红。
+                                local hHead = y + height * 0.16
+                                local hChest = y + height * 0.48
+                                local hBelly = y + height * 0.68
+                                local midX = x + width / 2
+                                local armLX = x + width * 0.12
+                                local armRX = right - width * 0.12
+                                local segments = {
+                                    {x, y, right, y},
+                                    {x, y, x, hHead},
+                                    {x, hHead, x, hChest},
+                                    {x, hChest, x, hBelly},
+                                    {x, hBelly, x, base},
+                                    {right, y, right, hHead},
+                                    {right, hHead, right, hChest},
+                                    {right, hChest, right, hBelly},
+                                    {right, hBelly, right, base},
+                                    {x, base, midX, base},
+                                    {midX, base, right, base},
+                                    {armLX, hHead, armLX, hChest},
+                                    {armRX, hHead, armRX, hChest},
+                                }
+                                local segBits = {}
+                                for i, s in segments do
+                                    local segColor = color
+                                    local segSeen = false
+                                    if settings.CoverCheck and not coverLocked then
+                                        local seen = false
+                                        if i == 1 or i == 2 or i == 6 then seen = record.coverHead
+                                        elseif i == 3 or i == 7 then seen = record.coverChest
+                                        elseif i == 4 or i == 8 then seen = record.coverBelly
+                                        elseif i == 5 or i == 10 then seen = record.coverLegL
+                                        elseif i == 9 or i == 11 then seen = record.coverLegR
+                                        elseif i == 12 then seen = record.coverArmL
+                                        elseif i == 13 then seen = record.coverArmR
+                                        end
+                                        segSeen = seen
+                                        if seen then segColor = settings.CoverColor end
+                                    end
+                                    segBits[i] = segSeen and "1" or "0"
+                                    line(record.lines[i], Vector2.new(s[1],s[2]), Vector2.new(s[3],s[4]), segColor)
+                                end
+                                -- 埋点：把这一帧该目标八段的实际取色与判定标记暴露出去。
+                                -- 外部探针读 __AsterCoverDebug 就能核对接色是否落在预期段。
+                                local partBits = {}
+                                for pi, nm in ipairs(coverAllParts) do
+                                    partBits[pi] = (record.coverPartSeen and record.coverPartSeen[nm]) and "1" or "0"
+                                end
+                                coverDebug[model.Name] = {
+                                    seg = table.concat(segBits),
+                                    head = record.coverHead and 1 or 0,
+                                    chest = record.coverChest and 1 or 0,
+                                    belly = record.coverBelly and 1 or 0,
+                                    armL = record.coverArmL and 1 or 0,
+                                    armR = record.coverArmR and 1 or 0,
+                                    legL = record.coverLegL and 1 or 0,
+                                    legR = record.coverLegR and 1 or 0,
+                                    any = record.coverAny and 1 or 0,
+                                    all = record.coverAll and 1 or 0,
+                                    locked = coverLocked and 1 or 0,
+                                    parts = table.concat(partBits),
+                                    partHL = partHLUsed and 1 or 0,
+                                }
+                            end
+                            if settings.Names then
+                                record.name.Text = record.player and record.player.DisplayName or ("[NPC] " .. model.Name)
+                                record.name.Position, record.name.Color, record.name.Visible = Vector2.new(x + width / 2, y - 18), drawColor, true
+                            end
+                            if settings.Distance then
+                                record.info.Text = string.format("%d studs", math.floor(distance))
+                                record.info.Position, record.info.Color, record.info.Visible = Vector2.new(x + width / 2, base + 4), Color3.fromRGB(220, 229, 239), true
+                            end
+                            if settings.Health then
+                                local health = math.clamp(record.humanoid.Health / math.max(record.humanoid.MaxHealth, 1), 0, 1)
+                                record.healthBack.Position, record.healthBack.Size = Vector2.new(x - 7, y - 1), Vector2.new(4, height + 2)
+                                record.healthFill.Position, record.healthFill.Size = Vector2.new(x - 6, y + height * (1 - health)), Vector2.new(2, height * health)
+                                record.healthFill.Color = Color3.fromRGB(255, 88, 104):Lerp(Color3.fromRGB(71, 230, 157), health)
+                                record.healthBack.Visible, record.healthFill.Visible = true, true
+                            end
+                        end
+                        if settings.Skeleton then
+                            local seenMap = settings.CoverCheck and not coverLocked and record.coverPartSeen or nil
+                            for _, bone in record.bones do
+                                local a, b = model:FindFirstChild(bone.a), model:FindFirstChild(bone.b)
+                                if a and b and a:IsA("BasePart") and b:IsA("BasePart") then
+                                    local ap, av = camera:WorldToViewportPoint(a.Position)
+                                    local bp, bv = camera:WorldToViewportPoint(b.Position)
+                                    if av and bv then
+                                        local from = Vector2.new(ap.X, ap.Y)
+                                        local to = Vector2.new(bp.X, bp.Y)
+                                        local colorA = (seenMap and seenMap[bone.a]) and settings.CoverColor or color
+                                        local colorB = (seenMap and seenMap[bone.b]) and settings.CoverColor or color
+                                        if colorA ~= colorB then
+                                            -- 只有部分露出且两端颜色不同时才需要第二条线，省掉每目标 19 个常驻 Drawing。
+                                            if not bone.line2 then
+                                                bone.line2 = draw("Line", {Thickness = 1.2, Transparency = 0.75})
+                                                table.insert(record.objects, bone.line2)
+                                            end
+                                            local mid = (from + to) / 2
+                                            bone.line.From, bone.line.To, bone.line.Color, bone.line.Visible = from, mid, colorA, true
+                                            bone.line2.From, bone.line2.To, bone.line2.Color, bone.line2.Visible = mid, to, colorB, true
+                                        else
+                                            bone.line.From, bone.line.To, bone.line.Color, bone.line.Visible = from, to, colorA, true
+                                            if bone.line2 then bone.line2.Visible = false end
+                                        end
+                                    end
+                                end
+                            end
+                        end
+                    elseif settings.Arrows then
+                        local localPosition = camera.CFrame:PointToObjectSpace(record.root.Position)
+                        local direction = Vector2.new(localPosition.X, -localPosition.Y)
+                        if direction.Magnitude < 0.001 then direction = Vector2.new(0, 1) end
+                        direction = direction.Unit
+                        local edge = center + direction * math.min((view.X / 2 - 35) / math.max(math.abs(direction.X), 0.001), (view.Y / 2 - 45) / math.max(math.abs(direction.Y), 0.001))
+                        local side = Vector2.new(-direction.Y, direction.X)
+                        local arrowA = edge + direction * 9
+                        local arrowB = edge - direction * 7 + side * 5
+                        local arrowC = edge - direction * 7 - side * 5
+                        local arrow = record.arrow
+                        arrow[1].From, arrow[1].To, arrow[1].Color, arrow[1].Visible = arrowA, arrowB, color, true
+                        arrow[2].From, arrow[2].To, arrow[2].Color, arrow[2].Visible = arrowB, arrowC, color, true
+                        arrow[3].From, arrow[3].To, arrow[3].Color, arrow[3].Visible = arrowC, arrowA, color, true
+                    end
+                end
+            end
+        end
+        if updateTracers then
+            for _, record in records do
+                if record.tracerShown and record.tracerStamp ~= tracerGeneration then
+                    record.tracer.Visible = false
+                    record.tracerShown = false
+                end
+            end
+        end
+        end
+        stats.targets = count
+        renderVehicles(camera,overlays)
+    end)
+
+    installShotHook = function()
+        local character = localPlayer.Character
+        if not running or not character then return end
+        -- GC also contains hookfunction's original clones after each reload.
+        -- Resolve the exact closure held by the live script's Shoot function.
+        local candidate: any = activeCreateBullet()
+        if type(candidate) ~= "function" or candidate == fireFunction then return end
+        local candidateUp: any = debug.getupvalues(candidate)
+        if candidateUp[6] ~= character or candidateUp[17] ~= localPlayer then return end
+        if fireFunction then
+            pcall(restorefunction, fireFunction)
+            table.clear(hooked)
+            fireFunction = nil
+        end
+        local originalCreate
+        originalCreate = hookfunction(candidate, function(ads)
+            stats.hookCalls += 1
+            if not running then return originalCreate(ads) end
+            local ok, shot = pcall(planShot, originalCreate, ads)
+            if not ok then
+                stats.errors += 1
+                stats.lastError = tostring(shot)
+                warn("[Aster Warfare] aim", shot)
+                return originalCreate(ads)
+            end
+            if not shot then return originalCreate(ads) end
+            local sent, problem = pcall(function()
+                if shot.instant then
+                    -- Register the normal shot before its hit callbacks dispatch damage.
+                    shot.events:FindFirstChild("ServerBullet"):FireServer(shot.origin, shot.direction, shot.serializer.ToArray(shot.data))
+                    stats.synced += 1
+                    if shot.extended then queueExtendedBullet(shot) else resolveInstant(shot) end
+                    stats.assisted += 1
+                    if shot.rpg then rpg.assisted+=1 end
+                else
+                    shot.shoot.fire(localPlayer, shot.origin, shot.direction, shot.data)
+                    stats.assisted += 1
+                    shot.events:FindFirstChild("ServerBullet"):FireServer(shot.origin, shot.direction, shot.serializer.ToArray(shot.data))
+                    stats.synced += 1
+                    if shot.rpg then rpg.assisted+=1 end
+                end
+            end)
+            if not sent then stats.errors += 1; stats.lastError = tostring(problem); warn("[Aster Warfare] shot", problem) end
+            return nil
+        end)
+        fireFunction, shootOriginal, hookCharacter = candidate, originalCreate, character
+        table.insert(hooked, candidate)
+        local up: any = debug.getupvalues(originalCreate)
+        if up[16] and type(up[16].fire) == "function" then
+            local ok = pcall(function()
+                for _, value in debug.getupvalues(up[16].fire) do
+                    if typeof(value) == "Vector3" and value.Y < 0 and value.X == 0 and value.Z == 0 then baseAcceleration = value end
+                end
+            end)
+            if not ok then baseAcceleration = Vector3.new(0, -workspace.Gravity / 2, 0) end
+        end
+    end
+    installShotHook()
+    control.OnInvoke = function(action)
+        if action == "Unload" then shutdown(); return true end
+        if action == "Status" then
+            return {running = running, targets = stats.targets, seen = stats.seen, assisted = stats.assisted, synced = stats.synced, errors = stats.errors,
+                target = selected and selected.model.Name, drawings = drawingCount, gravity = baseAcceleration, silent = settings.Silent,
+                hookCalls = stats.hookCalls, attached = fireFunction ~= nil, mode = "ACS Shoot -> CreateBullet",
+                instant = settings.InstantBullets, instantRays = stats.instantRays, instantContacts = stats.instantContacts,
+                lastError = stats.lastError}
+        end
+        if action == "HookTest" then
+            local up: any = shootOriginal and debug.getupvalues(shootOriginal) or {}
+            return {passed = fireFunction ~= nil and activeCreateBullet() == fireFunction
+                and up[6] == localPlayer.Character and up[17] == localPlayer, binding = "ACS_Framework.Shoot[14]"}
+        end
+        if action == "ShotDiagnostics" then return stats.lastShot end
+        if action == "InstantDiagnostics" then return stats.lastInstant end
+        if action == "ExtensionStatus" then return extensionStatus() end
+        if action == "ExtensionDisabledTest" then
+            if extensionActive() then return {passed=false,reason="Disable Extended hits before this test"} end
+            local before=extension.requests
+            local selections=extension.selections or 0
+            local candidate=chooseExtendedTarget(Vector3.zero)
+            local state=extensionStatus()
+            return {passed=candidate==nil and before==extension.requests and selections==(extension.selections or 0)
+                and not state.hooked and not state.worker and state.pending==0,requests=state.requests,selections=state.selections}
+        end
+        if action == "InstantReady" then return {ready=type(instantDetector)=="table" and type(instantDetector.canRayPierce)=="function"
+            and type(instantDetector.onHit)=="function",enabled=settings.InstantBullets,manualAimSupported=true} end
+        if action == "AviationStatus" then return aircraftStatus() end
+        if action == "AviationTest" then return aircraftTests() end
+        if action == "RocketDiagnostics" then return aviation.lastShot end
+        if action == "VehicleStatus" then return vehicleStatus() end
+        if action == "RPGDiagnostics" then return rpg.lastShot end
+        if action == "VehicleTargets" then
+            local out={}
+            for model,record in vehicles do if #out<40 then table.insert(out,{name=model.Name,kind="Vehicle",health=record.vehicleHealth.Value,own=model==localVehicle()}) end end
+            return out
+        end
+        if action == "Minimize" then window:Minimize(); return true end
+        if action == "BallisticsTest" then
+            local results = {}
+            for _, sample in {
+                {position=Vector3.new(0,0,-100), velocity=Vector3.zero, speed=700},
+                {position=Vector3.new(100,20,-600), velocity=Vector3.new(40,0,10), speed=900},
+                {position=Vector3.new(0,0,-25), velocity=Vector3.new(-70,8,0), speed=300},
+                {position=Vector3.new(0,0,-1000),velocity=Vector3.zero,speed=400},
+                {position=Vector3.new(250,20,-600),velocity=Vector3.new(40,0,10),speed=400},
+            } do
+                local direction, t = intercept(Vector3.zero, sample.position, sample.velocity, sample.speed, baseAcceleration, 15)
+                local errorDistance = direction and (direction * sample.speed * t + baseAcceleration * (0.5*t*t) - (sample.position + sample.velocity*t)).Magnitude or math.huge
+                table.insert(results, {time=t,errorStuds=errorDistance,passed=errorDistance<0.1})
+            end
+            return results
+        end
+        return nil
+    end
+    task.spawn(function()
+        while running do
+            local camera = workspace.CurrentCamera
+            if camera and settings.Silent and not rpgEquipped() then selected = chooseTarget(camera.CFrame.Position) else selected = nil end
+            for id, plan in plans do if os.clock() - plan.time > 2 then plans[id] = nil end end
+            task.wait(0.12)
+        end
+    end)
+    task.spawn(function()
+        while running do
+            installShotHook()
+            for _, humanoid in w:QueryDescendants("Humanoid") do addHumanoid(humanoid) end
+            task.wait(3)
+        end
+    end)
+    task.spawn(function()
+        while running do
+            local ok,problem=pcall(function()
+                refreshVehicles()
+                applyHeliMobility()
+                applyNoCrash()
+            end)
+            if not ok then stats.errors+=1; stats.lastError=tostring(problem) end
+            task.wait(0.75)
+        end
+    end)
+    task.spawn(function()
+        while running do
+            local ok, problem = pcall(function()
+                refreshAircraft()
+                applyFlightTuning()
+                heliAim.deployFlares()
+                local camera=workspace.CurrentCamera
+                if camera and rpgEquipped() and settings.RPGAim then
+                    rpg.target=chooseRPGTarget(camera.CFrame.Position,7000)
+                    rpg.reason= rpg.target and "RPG aim ready" or "No target inside RPG FOV"
+                else rpg.target=nil end
+                local config = rocketWeapon()
+                local origin = config and rocketOrigin(aviation.plane, config)
+                if origin and settings.RocketSilent then
+                    aviation.target = chooseRocketTarget(origin, config.ShellMaxDist or 7000)
+                else aviation.target = nil end
+                heliAim.updatePreview()
+            end)
+            if not ok then
+                aviation.errors += 1
+                if aviation.errors <= 3 then warn("[Aster Warfare] aviation", problem) end
+            end
+            task.wait(0.2)
+        end
+    end)
+    task.spawn(function()
+        local statusCache = setmetatable({}, {__mode = "k"})
+        local function setStatus(label, text)
+            if statusCache[label] ~= text then
+                statusCache[label] = text
+                label:Set(text)
+            end
+        end
+        while running do
+            if window.Open and not window.Minimized then
+            setStatus(statusLabel, string.format("Characters: %d\nAssisted shots: %d\nNetwork synchronized: %d\nInstant rays / contacts: %d / %d\nErrors: %d", stats.targets, stats.assisted, stats.synced, stats.instantRays, stats.instantContacts, stats.errors))
+            setStatus(targetLabel, selected and ((selected.player and selected.player.DisplayName or selected.model.Name) .. "\n" .. (aimPart(selected) and aimPart(selected).Name or settings.AimPart)) or "Waiting for a visible target inside FOV")
+            local extendedState=extensionStatus()
+            setStatus(extensionLabel, string.format("%s\nTarget: %s\nMelee / bullet requests: %d / %d\nErrors: %d",
+                extendedState.reason,extendedState.target or "none",extendedState.meleeRequests,extendedState.bulletRequests,extendedState.errors))
+            local air = aircraftStatus()
+            local vehicleState=vehicleStatus()
+            setStatus(vehicleLabel, string.format("Vehicles tracked: %d\nESP: %s\nRPG target: %s\nAssisted RPG shots: %d\n%s",vehicleState.tracked,
+                vehicleState.espActive and "active in Mig-23" or "waiting for Mig-23 seat",vehicleState.rpgTarget or "none in FOV",rpg.assisted,rpg.reason))
+            setStatus(airStatusLabel, string.format("Plane: %s\nWeapon: %s\nTarget: %s\nAim: %s\nS-8 salvos redirected: %d\nIncoming warnings: %d\nFlares sent / confirmed: %d / %d\nCooldown: %ds\nErrors: %d",
+                air.plane or "not piloting Mig-23", air.weapon or "select S-8 Rockets", air.target or "none inside FOV", air.aimState or "waiting for a shot", air.assisted,
+                air.incoming, air.flaresSent, air.flaresConfirmed, air.cooldownRemaining, air.errors))
+            local tune = flightTuneStatus()
+            if tune.active then
+                local radiusText = tune.radiusBoost
+                    and string.format("转向半径：×%.1f 收紧\n过载上限：%.0f → %.0f G\n失速速度：%.0f → %.0f",
+                        tune.radiusMultiplier, tune.baseGLimit, tune.gLimit, tune.baseStallSpeed, tune.stallSpeed)
+                    or "转向半径：原版"
+                setStatus(flightTuneLabel, string.format("已生效（%s）\n最大速度：%.0f → %.0f\n转向倍率：×%.1f\n俯仰 / 滚转 / 偏航：%.0f / %.0f / %.0f\n%s",
+                    tune.v2 and (tune.energy and "V2 能量" or "V2 标准") or "旧模型",
+                    tune.baseMaxSpeed * (tune.speedBoost and tune.speedMultiplier or 1), tune.maxSpeed,
+                    tune.turnBoost and tune.turnMultiplier or 1, tune.pitchRate, tune.rollRate, tune.yawRate, radiusText))
+            else
+                setStatus(flightTuneLabel, string.format("登上米格-23后生效\n最大速度倍率：×%.1f\n转向速度倍率：×%.1f\n转向半径收紧：×%.1f", settings.FlightSpeedMultiplier, settings.FlightTurnMultiplier, settings.FlightRadiusBoost and settings.FlightRadiusMultiplier or 1))
+            end
+            local mobility = heliMobilityStatus()
+            if not mobility.enabled then
+                setStatus(heliMobilityLabel, "已关闭")
+            elseif mobility.active then
+                local a, l = mobility.attrs, mobility.limits
+                setStatus(heliMobilityLabel, string.format("已生效 ×%.1f\n极速 %.0f · 横向限速 %.0f · 纵向限速 %.0f\n加速系数 %.2f · 转向系数 %.1f · 滚转系数 %.2f",
+                    mobility.multiplier, a.MaxSpeed, l.HorizontalSpeedLimit, l.VerticalSpeedLimit,
+                    a.AccelerationDivisor, a.RotateDivisor, a.RollDivisor))
+            else
+                setStatus(heliMobilityLabel, string.format("已启用 ×%.1f · 已调校 %d 架直升机\n进入直升机后生效", mobility.multiplier, mobility.tuned))
+            end
+            local heliState = heliAim.silentStatus()
+            if not heliState.enabled then
+                setStatus(heliStatusLabel, "已关闭")
+            elseif not heliState.hooked then
+                setStatus(heliStatusLabel, "未挂钩：" .. tostring(heliState.reason))
+            elseif heliState.target then
+                local shot = heliState.lastShot
+                local extra = heliState.assisted > 0 and string.format(" · 瞄准 %d/%d 发 · 网络包 %d", heliState.assisted, heliState.seen, heliState.rewritten)
+                    or " · 准备开火"
+                setStatus(heliStatusLabel, string.format("已锁定：%s\n武器：%s%s\n目标位置：%s", tostring(heliState.target),
+                    tostring(heliState.weapon or ""), extra, shot and string.format("%.0f 格 / %.2f 秒", shot.distance, shot.flight) or "实时跟随"))
+            elseif heliState.assisted > 0 then
+                local shot = heliState.lastShot
+                setStatus(heliStatusLabel, string.format("已挂钩 · 瞄准 %d / %d 发 · 网络包 %d\n最近武器：%s\n目标：%s\n弹速：%.0f · 飞行时间：%.2f 秒",
+                    heliState.assisted, heliState.seen, heliState.rewritten, tostring(shot and shot.weapon or heliState.weapon),
+                    tostring(heliState.target or "无"), shot and shot.speed or 0, shot and shot.flight or 0))
+            else
+                setStatus(heliStatusLabel, heliState.seated and "已挂钩 · 等待 AH-1Z 开火" or "已挂钩 · 进入 AH-1Z 武器位后生效")
+            end
+            end
+            task.wait(0.7)
+        end
+    end)
+    print("[Aster Warfare] ready; players + moving humanoid NPCs; vehicles excluded")
+end
+local ok, err = pcall(initialize)
+if not ok then shutdown(); error("Aster Warfare: " .. tostring(err), 0) end
+    return {Unload = shutdown, Settings = settings, Stats = stats, Teleport = teleportTo, InstantInteract = applyInstantInteract, FlightTuning = applyFlightTuning, FlightStatus = flightTuneStatus, HeliStatus = heliAim.silentStatus, HeliMobilityStatus = heliMobilityStatus, HeliMobilityApply = applyHeliMobility, LandMobilityStatus = landMobilityStatus, LandMobilityApply = applyLandMobility, MassBuyRun = massBuyRun, MassBuyRefresh = massBuyRefresh, MassBuyStatus = massBuyStatus, MassBuyScanPrices = massBuyScanPrices, MassBuyScanTycoon = massBuyScanTycoon, MassBuyOwnTycoon = massBuyOwnTycoon, MassBuyRunCategory = massBuyRunCategory, Window = window,
+        -- 诊断出口：返回当前静默自瞄圆心与是否判定为「在载具内」，便于验证圈位置。
+        AimCenter = function() local cam = workspace.CurrentCamera; return cam and silentAimCenter(cam) or nil end,
+        InAircraft = function() return migSeated() or heliSeated() end,
+        AircraftAimScreen = function() local cam = workspace.CurrentCamera; return cam and aircraftAimScreen(cam) or nil end,
+        NoCrashStatus = noCrashStatus,
+        NoCrashApply = applyNoCrash}
+]========]
+
+local function component(source, name, ...)
+    local chunk, problem = loadstring(source, name)
+    assert(chunk, problem)
+    return chunk(...)
+end
+local ui = component(uiSource, 'Aster/Warfare/UI')
+uiSource = nil
+local bootResult = nil
+local bootOk, bootErr = pcall(function()
+    bootResult = component(runtimeSource, 'Aster/Warfare/Profile', ui, reloadState, loadAsterUI)
+end)
+bootLoadingHide()
+if not bootOk then error(bootErr, 0) end
+local result = bootResult
+
+-- ===== 战争大亨 Aster 界面中文化层（由补丁追加，不改原功能逻辑） =====
+do
+    local exact = {
+        [" px"] = " 像素",
+        [" studs"] = " 格",
+        ["360° target selection"] = "360° 目标选择",
+        ["ASTER / WARFARE"] = "Aster / 战争大亨",
+        ["ESP & precision targeting"] = "透视与精准瞄准",
+        ["Aim point"] = "瞄准部位",
+        ["Aims RPG-7 rockets at live vehicles inside the RPG FOV"] = "用 RPG-7 自动瞄准 RPG 视野内的存活载具",
+        ["Also react to lock warning"] = "被锁定预警时也反应",
+        ["Appearance"] = "外观",
+        ["Automatic flares"] = "自动热诱弹",
+        ["Automatic melee"] = "自动近战",
+        ["Automatically appears while seated in a Mig-23 and hides when you leave"] = "坐在米格-23 驾驶位时自动显示，离开后隐藏",
+        ["Aviation"] = "航空",
+        ["Ballistics"] = "弹道",
+        ["Character ESP"] = "角色透视",
+        ["Character outlines"] = "角色描边",
+        ["Clear all"] = "全部清空",
+        ["Click or press RShift to open"] = "点击或按 RShift 打开",
+        ["Click to open"] = "点击打开",
+        ["Tap to open"] = "点击打开",
+        ["Controls"] = "控制",
+        ["Corner boxes"] = "四角方框",
+        ["Countermeasures"] = "对抗措施",
+        ["Current target"] = "当前目标",
+        ["Disabled"] = "已禁用",
+        ["Distance"] = "距离",
+        ["ESP"] = "透视",
+        ["ESP distance"] = "透视距离",
+        ["Tracers"] = "射线",
+        ["Tracer origin"] = "射线起点",
+        ["Tracer X (%)"] = "射线 X (%)",
+        ["Tracer Y (%)"] = "射线 Y (%)",
+        ["Bottom"] = "底部",
+        ["Center"] = "中心",
+        ["Top"] = "顶部",
+        ["Custom"] = "自定义",
+        ["Teleport"] = "传送",
+        ["Locations"] = "传送地点",
+        ["Custom teleport"] = "自定义传送",
+        ["Base"] = "基地",
+        ["My base"] = "我的基地",
+        ["Instant interact"] = "秒互动",
+        ["Extended Silent Aim"] = "扩展静默瞄准",
+        ["Extended distance"] = "扩展距离",
+        ["Extended hits"] = "扩展命中",
+        ["Extension status"] = "扩展状态",
+        ["FOV circle"] = "视野圈",
+        ["FOV radius"] = "视野半径",
+        ["Flight status"] = "飞行状态",
+        ["AH-1Z Viper"] = "AH-1Z 蝰蛇",
+        ["AH-1Z Silent Aim"] = "AH-1Z 静默瞄准",
+        ["Hydra rockets and 20mm Gatling Gun; Heatseekers keep native lock-on"] = "Hydra 火箭与 20mm 机炮；Heatseekers 保留原生锁定追踪",
+        ["Heli FOV"] = "直升机视野",
+        ["Heli max distance"] = "直升机最大距离",
+        ["Heli status"] = "蝰蛇瞄准状态",
+        ["Enter an AH-1Z Viper weapon seat"] = "进入 AH-1Z 蝰蛇武器位",
+        ["Head"] = "头部",
+        ["Health bars"] = "血条",
+        ["Hide overlays over the menu"] = "打开菜单时隐藏覆盖层",
+        ["Ignore own squad"] = "忽略己方小队",
+        ["Immediate contact for ordinary bullets, including manual aim; no travel time"] = "普通子弹立即命中，包括手动瞄准；没有飞行时间",
+        ["Immediate impact on the selected vehicle; movement prediction is used only with normal flight"] = "立即命中选中的载具；只有普通飞行弹道才使用移动预判",
+        ["Instant RPG impact"] = "RPG 立即命中",
+        ["Instant bullets"] = "子弹瞬击",
+        ["Instant bullets use the target's current position and game hit callbacks. Turn it off to use normal speed, gravity and movement prediction. S-8 has separate Aviation settings."] = "子弹瞬击使用目标当前位置和游戏命中回调。关闭后使用正常速度、重力和移动预判。S-8 在“航空”页单独设置。",
+        ["Label"] = "标签",
+        ["Live status"] = "实时状态",
+        ["Living humanoid characters; no vehicles or decorative mannequins"] = "存活的类人角色；不包含载具和装饰假人",
+        ["Max distance"] = "最大距离",
+        ["Mig-23 / S-8"] = "米格-23 / S-8",
+        ["Mig-23 S-8 Rockets; manual fire, normal ammo and reload"] = "米格-23 的 S-8 火箭；保留手动开火、正常弹药和装填",
+        ["Minimize / restore the Aster window. ESP continues while the menu is minimized."] = "最小化或恢复 Aster 窗口。菜单最小化时透视仍会继续工作。",
+        ["Movement prediction"] = "移动预判",
+        ["NPCs"] = "非玩家角色",
+        ["NPCs / zombies"] = "非玩家角色 / 僵尸",
+        ["Names"] = "名称",
+        ["No results"] = "无结果",
+        ["Nothing here yet"] = "暂无内容",
+        ["Off by default: players from every squad are eligible"] = "默认关闭：所有小队的玩家都可被选中",
+        ["Off: deploy only after launch. On: react as soon as an enemy starts locking"] = "关闭：导弹发射后才释放。开启：敌人刚开始锁定时立即反应",
+        ["Offscreen arrows"] = "屏幕外箭头",
+        ["Offscreen vehicle arrows"] = "屏幕外载具箭头",
+        ["Only while a melee weapon is equipped; uses its normal attack interval"] = "仅在装备近战武器时生效；使用正常攻击间隔",
+        ["Only while holding RMB"] = "仅按住鼠标右键时生效",
+        ["Planes, helicopters and ground vehicles; your own Mig-23 is excluded"] = "飞机、直升机和地面载具；不包含自己的米格-23",
+        ["Players"] = "玩家",
+        ["Profile ready"] = "配置已就绪",
+        ["Projectile compensation"] = "弹道补偿",
+        ["RPG FOV"] = "RPG 视野",
+        ["RPG max distance"] = "RPG 最大距离",
+        ["RPG-7 / vehicles"] = "RPG-7 / 载具",
+        ["RPG-7 Silent Aim"] = "RPG-7 静默瞄准",
+        ["Redirects ordinary weapon bullets; camera stays free"] = "让普通武器子弹转向目标；镜头保持自由",
+        ["Respects the game's 25-second cooldown and client guard. Manual F and automatic deployment share the same timer."] = "遵守游戏 25 秒冷却和客户端限制。手动按 F 与自动释放共用同一计时器。",
+        ["Right Shift"] = "右 Shift",
+        ["Rocket FOV"] = "火箭视野",
+        ["Rocket max distance"] = "火箭最大距离",
+        ["S-8 Silent Aim"] = "S-8 静默瞄准",
+        ["Select all"] = "全选",
+        ["Selected target"] = "选中的目标",
+        ["Selects the nearest character in range; off uses the ordinary FOV"] = "选择范围内最近的角色；关闭后使用普通视野范围",
+        ["Session"] = "会话",
+        ["Shared cooldown"] = "共用冷却",
+        ["Silent Aim"] = "静默瞄准",
+        ["Skeleton"] = "骨骼",
+        ["Starts OFF. Extends melee reach and ordinary bullet targeting"] = "默认关闭。扩展近战距离和普通子弹的目标选择",
+        ["Targeting"] = "目标选择",
+        ["Through obstacles"] = "穿墙",
+        ["Torso"] = "躯干",
+        ["Unload profile"] = "卸载配置",
+        ["Uses the same deployment as F when your Mig-23 receives an incoming missile warning"] = "米格-23 收到来袭导弹预警时，以与按 F 相同的方式释放",
+        ["Vehicle ESP / Mig-23"] = "载具透视 / 米格-23",
+        ["Vehicle ESP in Mig-23"] = "米格-23 内的载具透视",
+        ["Vehicle boxes"] = "载具方框",
+        ["Vehicle color"] = "载具颜色",
+        ["Vehicle distance"] = "载具距离",
+        ["Vehicle health"] = "载具血量",
+        ["Vehicle names"] = "载具名称",
+        ["Vehicle outlines"] = "载具描边",
+        ["Vehicle status"] = "载具状态",
+        ["Vehicles"] = "载具",
+        ["Visibility check"] = "可见性检查",
+        ["Visuals"] = "视觉",
+        ["Waiting for a visible target inside FOV"] = "正在等待视野内的可见目标",
+        ["Waiting for a target inside FOV"] = "正在等待视野内的目标",
+        ["Waiting for vehicles"] = "正在等待载具",
+        ["Enter the pilot seat of a Mig-23"] = "进入米格-23 驾驶位",
+        ["Disabled — enable explicitly for a gameplay test"] = "已禁用 — 需要手动开启进行实战测试",
+        ["Initializing…"] = "正在初始化……",
+        ["Search"] = "搜索",
+        ["None"] = "无",
+        ["running"] = "运行中",
+        ["Equip RPG-7"] = "装备 RPG-7",
+        ["not piloting Mig-23"] = "未驾驶米格-23",
+        ["select S-8 Rockets"] = "选择 S-8 火箭",
+        ["none inside FOV"] = "视野内无目标",
+        ["waiting for a shot"] = "等待开火时机",
+        ["none in FOV"] = "视野内无目标",
+        ["waiting for Mig-23 seat"] = "等待进入米格-23 驾驶位",
+        ["active in Mig-23"] = "米格-23 内已启用",
+        ["none"] = "无",
+        ["Equip a melee weapon"] = "请装备近战武器",
+        ["Equip a melee weapon, or fire an ordinary gun"] = "请装备近战武器，或用普通枪械开火",
+        ["Waiting for a living character"] = "等待存活角色",
+        ["No eligible character in range"] = "范围内没有符合条件的角色",
+        ["Melee contact requests active"] = "近战命中请求运行中",
+        ["disabled"] = "已禁用",
+        ["disabled / not piloting"] = "已禁用 / 未驾驶",
+        ["missing rocket muzzle"] = "找不到火箭发射口",
+        ["no eligible target in rocket FOV"] = "火箭视野内无合格目标",
+        ["no ballistic solution"] = "无可用弹道解",
+        ["aim ready"] = "瞄准就绪",
+        ["not piloting"] = "未驾驶",
+        ["RPG configuration changed"] = "RPG 配置已变化",
+        ["waiting for weapon muzzle"] = "正在等待武器枪口",
+        ["No vehicle inside RPG FOV"] = "RPG 视野内没有载具",
+        ["No ballistic solution"] = "无可用弹道解",
+        ["Vehicle aim ready"] = "载具瞄准就绪",
+    }
+    local prefixes = {
+        {"Instant rays / contacts", "瞬击射线 / 命中"},
+        {"Assisted RPG shots", "辅助 RPG 射击"},
+        {"Vehicles tracked", "已跟踪载具"},
+        {"Network synchronized", "网络同步"},
+        {"Assisted shots", "辅助射击"},
+        {"Melee / bullet requests", "近战 / 子弹请求"},
+        {"S-8 salvos redirected", "S-8 齐射重定向"},
+        {"Incoming warnings", "来袭预警"},
+        {"Flares sent / confirmed", "热诱弹释放 / 命中"},
+        {"RPG target", "RPG 目标"},
+        {"Characters", "角色"},
+        {"Cooldown", "冷却"},
+        {"Errors", "错误"},
+        {"Plane", "飞机"},
+        {"Weapon", "武器"},
+        {"Target", "目标"},
+        {"Aim", "瞄准"},
+        {"ESP", "透视"},
+    }
+
+    local function translateLine(line)
+        local direct = exact[line]
+        if direct then return direct end
+        local n = line:match("^(%d+) px$")
+        if n then return n .. " 像素" end
+        n = line:match("^(%d+) studs$")
+        if n then return n .. " 格" end
+        local r, g, b = line:match("^RGB (%d+), (%d+), (%d+)$")
+        if r then return "颜色 " .. r .. ", " .. g .. ", " .. b end
+        for _, entry in ipairs(prefixes) do
+            local head = entry[1] .. ": "
+            if line:sub(1, #head) == head then
+                local rest = line:sub(#head + 1)
+                local restZh = exact[rest]
+                if not restZh then
+                    local sec = rest:match("^(%d+)s$")
+                    if sec then restZh = sec .. " 秒" end
+                end
+                return entry[2] .. "：" .. (restZh or rest)
+            end
+        end
+        return line
+    end
+
+    local function translateText(text)
+        if type(text) ~= "string" or text == "" then return text end
+        local direct = exact[text]
+        if direct then return direct end
+        if not string.find(text, "\n", 1, true) then return translateLine(text) end
+        local parts, pos = {}, 1
+        while true do
+            local nl = string.find(text, "\n", pos, true)
+            if not nl then
+                parts[#parts + 1] = translateLine(text:sub(pos))
+                break
+            end
+            parts[#parts + 1] = translateLine(text:sub(pos, nl - 1))
+            pos = nl + 1
+        end
+        return table.concat(parts, "\n")
+    end
+
+    local function findAsterGuis()
+        local roots, rootsSeen = {}, {}
+        local function addRoot(root)
+            if typeof(root) == "Instance" and not rootsSeen[root] then
+                rootsSeen[root] = true
+                roots[#roots + 1] = root
+            end
+        end
+        pcall(function() addRoot(game:GetService("CoreGui")) end)
+        pcall(function() if type(gethui) == "function" then addRoot(gethui()) end end)
+        pcall(function()
+            local player = game:GetService("Players").LocalPlayer
+            if player then addRoot(player:FindFirstChild("PlayerGui")) end
+        end)
+        local found, seen = {}, {}
+        local function check(obj)
+            if typeof(obj) == "Instance" and obj:IsA("ScreenGui") and obj.Name == "AsterWarfare" and not seen[obj] then
+                seen[obj] = true
+                found[#found + 1] = obj
+            end
+        end
+        for _, root in ipairs(roots) do
+            check(root)
+            for _, obj in ipairs(root:GetDescendants()) do check(obj) end
+        end
+        return found
+    end
+
+    local function setupLocalization()
+        local guis = findAsterGuis()
+        if #guis == 0 then return end
+        local hooked = setmetatable({}, { __mode = "k" })
+        local function applyLabel(obj)
+            if obj:IsA("TextBox") then return end
+            local value = obj.Text
+            local changed = translateText(value)
+            if changed ~= value then obj.Text = changed end
+        end
+        local function applyPlaceholder(obj)
+            if not obj:IsA("TextBox") then return end
+            local value = obj.PlaceholderText
+            local changed = translateText(value)
+            if changed ~= value then obj.PlaceholderText = changed end
+        end
+        local function hookObject(obj)
+            if hooked[obj] then return end
+            if obj:IsA("TextLabel") or obj:IsA("TextButton") or obj:IsA("TextBox") then
+                hooked[obj] = true
+                applyLabel(obj)
+                applyPlaceholder(obj)
+                if obj:IsA("TextBox") then
+                    obj:GetPropertyChangedSignal("PlaceholderText"):Connect(function()
+                        applyPlaceholder(obj)
+                    end)
+                else
+                    obj:GetPropertyChangedSignal("Text"):Connect(function()
+                        applyLabel(obj)
+                    end)
+                end
+            end
+        end
+        local function scan(root)
+            for _, obj in ipairs(root:GetDescendants()) do hookObject(obj) end
+        end
+        for _, sg in ipairs(guis) do
+            scan(sg)
+            sg.DescendantAdded:Connect(function(obj)
+                task.defer(function()
+                    hookObject(obj)
+                    if obj:IsA("Instance") then scan(obj) end
+                end)
+            end)
+        end
+    end
+
+    local ok, problem = pcall(setupLocalization)
+    if not ok then warn("[中文化] " .. tostring(problem)) end
+end
+
+
+return result
