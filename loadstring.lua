@@ -3,11 +3,11 @@
 	一键 loadstring 脚本
 
 	用法（Roblox 执行器）：
-	1) 先执行本文件，会自动下载并运行完整脚本；
+	1) 执行本文件即可自动下载并运行完整脚本；
 	2) 或手动执行：
 	   loadstring(game:HttpGet("https://raw.githubusercontent.com/langu0721/aster-warfare-cn/main/aster-warfare-cn.luau"))()
 
-	设置持久化需要 state.onCleanup，完整加载器见 README。
+	说明：设置持久化需要 state.onCleanup，因此这里用完整加载器而不是一行 loadstring。
 ]]
 
 local URL = "https://raw.githubusercontent.com/langu0721/aster-warfare-cn/main/aster-warfare-cn.luau"
@@ -21,7 +21,7 @@ end
 g.__AsterStop = nil
 g.__Aster = nil
 
--- 设置状态（含 onCleanup，脚本内部会调用它）
+-- 设置状态（脚本内部会调用 state.onCleanup）
 local state = g.__AsterState
 if type(state) ~= "table" then
 	state = { Settings = {} }
