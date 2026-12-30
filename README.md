@@ -23,21 +23,23 @@
 
 > 仓库通过 `.gitattributes` 保留了脚本的 CRLF 原始换行，下载后与本地文件逐字节一致。
 
-### 方式一：直接执行本地文件
+### 方式一：一键脚本
+
+直接执行仓库里的 [`loadstring.lua`](loadstring.lua)，它会自动下载并运行主脚本（含设置持久化所需的 `onCleanup`）。
+
+### 方式二：直接执行本地文件
 
 ```luau
 loadstring(readfile("aster-warfare-cn.luau"))()
 ```
 
-### 方式二：从本仓库加载
+### 方式三：从本仓库加载
 
 ```luau
-loadstring(game:HttpGet("https://raw.githubusercontent.com/<你的用户名>/<仓库名>/main/aster-warfare-cn.luau"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/langu0721/aster-warfare-cn/main/aster-warfare-cn.luau"))()
 ```
 
-> 使用方式二时请把脚本执行器指向自己的仓库地址，或使用本仓库提供的 `loadstring` 一键脚本。
-
-### 加载器（配合 settings 持久化）
+### 完整加载器（推荐，启用设置持久化）
 
 ```luau
 local g = getgenv()
@@ -48,7 +50,7 @@ local state = g.__AsterState
 if type(state) ~= "table" then state = { Settings = {} } end
 state.onCleanup = function(stop) g.__AsterStop = stop end
 g.__AsterState = state
-local f = loadstring(game:HttpGet("https://raw.githubusercontent.com/<你的用户名>/<仓库名>/main/aster-warfare-cn.luau"), "@aster-warfare-cn.luau")
+local f = loadstring(game:HttpGet("https://raw.githubusercontent.com/langu0721/aster-warfare-cn/main/aster-warfare-cn.luau"), "@aster-warfare-cn.luau")
 local ok, res = pcall(f, state)
 if ok then g.__Aster = res end
 ```
